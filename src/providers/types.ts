@@ -1,0 +1,165 @@
+import { z } from "zod";
+import type { HttpClient } from "../core/http.js";
+
+/**
+ * The provider contract.
+ *
+ * Every shape here is a zod schema with its TypeScript type inferred from it,
+ * so the same definition is checked at compile time in the adapters and at run
+ * time on what they return. The rule carried over from extension-stores-api:
+ * a value the provider did not give is `null`, never a missing key, so a
+ * caller can tell "not said" from "forgot to map".
+ */
+
+const countryCode = z.string().regex(/^[A-Z]{2}$/, "ISO 3166-1 alpha-2, upper case");
+const currencyCode = z.string().regex(/^[A-Z]{3}$/, "ISO 4217, upper case");
+
+export const ShippingSchema = z.object({
+  /** Where the stock ships from, ISO-2: "TR", "US", "CN", "DE". */
+  warehouseCountry: countryCode,
+  /** Countries delivered to, or "*" for worldwide. */
+  shipsTo: z.union([z.array(countryCode).min(1), z.literal("*")]),
+  /**
+   * LOCAL: domestic sale, no customs. DDP: duties paid by the seller and in
+   * the price. DAP: duties and import VAT paid by the buyer on arrival.
+   */
+  customsModel: z.enum(["LOCAL", "DDP", "DAP"]),
+  estimatedDeliveryDays: z.object({ min: z.number().int().nonnegative(), max: z.number().int().nonnegative() }).nullable(),
+});
+export type Shipping = z.infer<typeof ShippingSchema>;
+
+/** What a price includes. Prices on different bases are not comparable as they stand. */
+export const PriceBasisSchema = z.object({
+  vat: z.enum(["included", "excluded", "unknown"]),
+  duties: z.enum(["included", "excluded", "n/a"]),
+});
+export type PriceBasis = z.infer<typeof PriceBasisSchema>;
+
+export const PriceBreakSchema = z.object({
+  /** Unit price applies from this quantity up. */
+  quantity: z.number().int().positive(),
+  unitPrice: z.number().nonnegative(),
+  currency: currencyCode,
+});
+export type PriceBreak = z.infer<typeof PriceBreakSchema>;
+
+export const LIFECYCLES = ["active", "nrnd", "eol", "obsolete"] as const;
+
+export const OfferSchema = z.object({
+  provider: z.string().min(1),
+  /** The provider's own part code. */
+  sku: z.string().min(1).nullable(),
+  /** Manufacturer part number. Modules and kits in maker shops often have none. */
+  mpn: z.string().min(1).nullable(),
+  manufacturer: z.string().min(1).nullable(),
+  /** Product name or description as the provider gives it. */
+  description: z.string().nullable(),
+  /** null: the provider did not say. 0: out of stock. */
+  stock: z.number().int().nonnegative().nullable(),
+  moq: z.number().int().positive().nullable(),
+  orderMultiple: z.number().int().positive().nullable(),
+  /** Cut Tape, Reel, Tray, ... */
+  packaging: z.string().nullable(),
+  /** Ascending by quantity. Empty when the provider shows no price. */
+  priceBreaks: z.array(PriceBreakSchema),
+  leadTimeDays: z.number().int().nonnegative().nullable(),
+  lifecycle: z.enum(LIFECYCLES).nullable(),
+  datasheetUrl: z.url().nullable(),
+  url: z.url(),
+  shipping: ShippingSchema,
+  priceBasis: PriceBasisSchema,
+  /** Provider-specific fields that have no place above. */
+  extra: z.record(z.string(), z.unknown()),
+  fetchedAt: z.iso.datetime(),
+});
+export type Offer = z.infer<typeof OfferSchema>;
+
+export const PROVIDER_KINDS = ["distributor", "maker-shop", "marketplace", "aggregator"] as const;
+export const PROVIDER_ACCESS = ["official-api", "public-endpoints", "scrape"] as const;
+export const CAPABILITIES = ["search", "byMpn", "bySku"] as const;
+export type Capability = (typeof CAPABILITIES)[number];
+
+export const ProviderMetaSchema = z.object({
+  /** Folder name under src/providers: lower case, digits and dashes. */
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/),
+  name: z.string().min(1),
+  homepage: z.url(),
+  kind: z.enum(PROVIDER_KINDS),
+  access: z.enum(PROVIDER_ACCESS),
+  /** Variables that enable this provider; empty when it works without any. Read as one group. */
+  env: z.array(
+    z.object({
+      name: z.string().regex(/^[A-Z][A-Z0-9_]*$/),
+      secret: z.boolean(),
+      description: z.string().min(1),
+    })
+  ),
+  /** One company can sell to different countries through different sites and currencies. */
+  storefronts: z.array(z.object({ country: countryCode, currency: currencyCode, url: z.url() })).min(1),
+  /** Default logistics; an offer may override it. */
+  shipping: ShippingSchema,
+  priceBasis: PriceBasisSchema,
+  capabilities: z.partialRecord(z.enum(CAPABILITIES), z.enum(["yes", "planned"])),
+  /** docs/providers/<id>.md */
+  docs: z.string().regex(/^docs\/providers\/[a-z0-9-]+\.md$/),
+  /**
+   * A query that should always find something here, used by the live contract
+   * check (`pnpm contract`) to notice a format change before users do.
+   */
+  contract: z.object({ query: z.string().min(1), mpn: z.string().min(1).optional() }),
+});
+export type ProviderMeta = z.infer<typeof ProviderMetaSchema>;
+
+export interface SearchOptions {
+  /** Most offers to return. The service passes its own limit; adapters may stop fetching early. */
+  limit: number;
+}
+
+export type LookupOptions = SearchOptions;
+
+/**
+ * A provider's answer had parts its adapter could not read. Shown to the
+ * caller as a warning next to the offers that could be read, with a link that
+ * opens a pre-filled issue.
+ */
+export interface ProviderWarning {
+  code: "provider_schema_changed" | "adapter_output_invalid";
+  provider: string;
+  /** What was being read, e.g. "search response" or "search item". */
+  subject: string;
+  message: string;
+  /** Paths and expectations, never values. */
+  issues: string[];
+  /** Items left out because of this; "all" when the response as a whole could not be read. */
+  skipped: number | "all";
+  reportIssueUrl: string;
+}
+
+export interface ProviderAnswer {
+  offers: Offer[];
+  warnings: ProviderWarning[];
+}
+
+export interface Provider {
+  readonly meta: ProviderMeta;
+  search(query: string, options: SearchOptions): Promise<ProviderAnswer>;
+  /** Exact manufacturer part number match; no offers when not found. One MPN can come in several packagings. */
+  byMpn?(mpn: string, options: LookupOptions): Promise<ProviderAnswer>;
+  bySku?(sku: string): Promise<ProviderAnswer>;
+}
+
+export interface ProviderContext {
+  http: HttpClient;
+  /** Values of the variables in meta.env, by name. Empty when the provider declares none. */
+  credentials: Record<string, string>;
+  /** Injected in tests for a stable fetchedAt. */
+  now?: () => Date;
+}
+
+/** What each provider folder exports and the registry lists. */
+export interface ProviderModule {
+  meta: ProviderMeta;
+  /** Minimum spacing between requests per host, in ms. Scraped shops need one. */
+  hostIntervals?: Record<string, number>;
+  create(context: ProviderContext): Provider;
+}

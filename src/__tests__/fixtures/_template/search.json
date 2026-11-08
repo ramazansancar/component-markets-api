@@ -1,0 +1,29 @@
+{
+  "total": 2,
+  "currency": "try",
+  "products": [
+    {
+      "code": "EX-1001",
+      "mpn": "NE555P",
+      "brand": "Texas Instruments",
+      "name": "NE555P Timer IC DIP-8",
+      "stock": 1520,
+      "url": "/urun/ne555p",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+      "prices": [
+        { "qty": 10, "price": 7.9 },
+        { "qty": 1, "price": 9.5 }
+      ],
+      "promoBadge": "new field the adapter ignores"
+    },
+    {
+      "code": "EX-1002",
+      "mpn": null,
+      "brand": "",
+      "name": "555 timer module",
+      "stock": null,
+      "url": "https://parts.example.com/urun/555-module",
+      "prices": []
+    }
+  ]
+}

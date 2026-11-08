@@ -1,0 +1,9 @@
+{
+  "total": 3,
+  "currency": "TRY",
+  "products": [
+    { "code": "EX-1001", "name": "NE555P", "url": "/urun/ne555p", "prices": [{ "qty": 1, "price": "9,50" }] },
+    { "name": "no code", "url": "/urun/x", "prices": [] },
+    { "code": "EX-1003", "name": "LM358", "url": "/urun/lm358", "stock": 4, "prices": [{ "qty": 1, "price": 3.2 }] }
+  ]
+}
