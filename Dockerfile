@@ -27,6 +27,8 @@ FROM deps AS source
 COPY tsconfig.json tsconfig.test.json biome.json ./
 # Provider docs: the tests check every registered provider has one.
 COPY docs/providers ./docs/providers
+# The README lists every provider; a test checks it against the registry.
+COPY README.md ./
 COPY src ./src
 
 

@@ -15,6 +15,5 @@ Dockerfile
 .mcp.json
 docs
 !docs/providers
-README.md
 LICENSE
 x
