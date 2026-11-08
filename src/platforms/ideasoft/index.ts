@@ -1,3 +1,4 @@
+import { isNoBrand } from "../../core/brand.js";
 import { parseEnvelope, parseItems } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "../../providers/types.js";
 import { objectLiteralToJson, pageParamsLiteral, RawCatalogProduct, RawCatalogSearch, RawPageProduct } from "./api.js";
@@ -20,9 +21,6 @@ const DEFAULT_DETAIL_LIMIT = 5;
 
 /** Key added to each parsed product page to pair it with the listed product it was read for. */
 const LISTED_INDEX = "__listedIndex";
-
-/** Brand names shops use for "no brand"; not a manufacturer. */
-const NO_BRAND = new Set(["diğer", "diger", "other", "markasız", "markasiz", "genel"]);
 
 const clean = (value: string | null | undefined): string | null => {
   const text = value?.replace(/\s+/g, " ").trim();
@@ -72,7 +70,7 @@ export const toIdeasoftOffer = (shop: IdeasoftShop, listed: RawCatalogProduct, p
     provider: shop.meta.id,
     sku: clean(page.sku),
     mpn: null,
-    manufacturer: brand && !NO_BRAND.has(brand.toLocaleLowerCase("tr")) ? brand : null,
+    manufacturer: brand && !isNoBrand(brand) ? brand : null,
     description: clean(listed.name) ?? clean(page.fullName),
     stock: Math.floor(listed.stockAmount),
     moq: null,
