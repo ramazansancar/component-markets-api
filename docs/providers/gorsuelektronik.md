@@ -1,6 +1,6 @@
 # Görsu Elektronik
 
-Electronic components and robotics shop in Istanbul, <https://gorsuelektronik.com>. Id: `gorsu`. Runs on T-Soft, read through the [T-Soft platform adapter](../../src/platforms/tsoft/api.ts).
+Electronic components and robotics shop in Istanbul, <https://gorsuelektronik.com>. Id: `gorsuelektronik`. Runs on T-Soft, read through the [T-Soft platform adapter](../../src/platforms/tsoft/api.ts).
 
 ## Access
 

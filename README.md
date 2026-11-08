@@ -23,13 +23,13 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `ozdisan` | [Özdisan](https://www.ozdisan.com) | Distributor | TR | Site endpoints | None | Count | [ozdisan.md](docs/providers/ozdisan.md) |
 | `robotistan` | [Robotistan](https://www.robotistan.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robotistan.md](docs/providers/robotistan.md) |
 | `direnc` | [Direnç.net](https://www.direnc.net) | Maker shop | TR | Search page (T-Soft) | None | Count, or in stock | [direnc.md](docs/providers/direnc.md) |
-| `robolink` | [Robolink Market](https://www.robolinkmarket.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robolink.md](docs/providers/robolink.md) |
+| `robolinkmarket` | [Robolink Market](https://www.robolinkmarket.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robolinkmarket.md](docs/providers/robolinkmarket.md) |
 | `motorobit` | [Motorobit](https://www.motorobit.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [motorobit.md](docs/providers/motorobit.md) |
 | `e-komponent` | [e-komponent](https://www.e-komponent.com) | Distributor | TR | Search page (T-Soft) | None | In stock only | [e-komponent.md](docs/providers/e-komponent.md) |
 | `robo90` | [Robo90](https://www.robo90.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robo90.md](docs/providers/robo90.md) |
 | `robotikdepo` | [RobotikDepo](https://robotikdepo.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robotikdepo.md](docs/providers/robotikdepo.md) |
-| `gorsu` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | TR | Search page (T-Soft) | None | Count, or in stock | [gorsu.md](docs/providers/gorsu.md) |
-| `arkotek` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | TR | Search page (T-Soft) | None | Count | [arkotek.md](docs/providers/arkotek.md) |
+| `gorsuelektronik` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | TR | Search page (T-Soft) | None | Count, or in stock | [gorsuelektronik.md](docs/providers/gorsuelektronik.md) |
+| `arkotekelektronik` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | TR | Search page (T-Soft) | None | Count | [arkotekelektronik.md](docs/providers/arkotekelektronik.md) |
 | `hatfonelektronik` | [Hatfon Elektronik](https://www.hatfon.com) | Distributor | TR | Suggestions + product pages (IdeaSoft) | None | Count | [hatfonelektronik.md](docs/providers/hatfonelektronik.md) |
 | `robotzade` | [Robotzade](https://www.robotzade.com) | Maker shop | TR | Suggestions + product pages (IdeaSoft) | None | Count | [robotzade.md](docs/providers/robotzade.md) |
 | `elektrodepo` | [Elektrodepo](https://www.elektrodepo.com) | Maker shop | TR | Suggestions + product pages (IdeaSoft) | None | Count | [elektrodepo.md](docs/providers/elektrodepo.md) |

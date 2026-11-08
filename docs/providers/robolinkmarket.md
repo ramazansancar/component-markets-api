@@ -1,6 +1,6 @@
 # Robolink Market
 
-Turkish maker, robotics and 3D printing shop, <https://www.robolinkmarket.com>. Id: `robolink`. Runs on T-Soft, read through the [T-Soft platform adapter](../../src/platforms/tsoft/api.ts).
+Turkish maker, robotics and 3D printing shop, <https://www.robolinkmarket.com>. Id: `robolinkmarket`. Runs on T-Soft, read through the [T-Soft platform adapter](../../src/platforms/tsoft/api.ts).
 
 ## Access
 

@@ -2,7 +2,7 @@ import { createTsoftProvider } from "../../platforms/tsoft/index.js";
 import type { ProviderMeta } from "../types.js";
 
 export const meta: ProviderMeta = {
-  id: "robolink",
+  id: "robolinkmarket",
   name: "Robolink Market",
   homepage: "https://www.robolinkmarket.com",
   kind: "maker-shop",
@@ -13,8 +13,8 @@ export const meta: ProviderMeta = {
   // Prices are read without VAT (sale_price); the price with VAT comes from the shop as well.
   priceBasis: { vat: "excluded", duties: "n/a" },
   capabilities: { search: "yes" },
-  docs: "docs/providers/robolink.md",
+  docs: "docs/providers/robolinkmarket.md",
   contract: { query: "arduino uno" },
 };
 
-export const robolinkProvider = createTsoftProvider({ meta, baseUrl: "https://www.robolinkmarket.com" });
+export const robolinkmarketProvider = createTsoftProvider({ meta, baseUrl: "https://www.robolinkmarket.com" });

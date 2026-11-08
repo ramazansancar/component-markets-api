@@ -1,6 +1,6 @@
 # Arkotek Elektronik
 
-Turkish electronic components shop, <https://arkotekelektronik.com>. Id: `arkotek`. Runs on T-Soft, read through the [T-Soft platform adapter](../../src/platforms/tsoft/api.ts).
+Turkish electronic components shop, <https://arkotekelektronik.com>. Id: `arkotekelektronik`. Runs on T-Soft, read through the [T-Soft platform adapter](../../src/platforms/tsoft/api.ts).
 
 ## Access
 

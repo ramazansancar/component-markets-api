@@ -1,5 +1,5 @@
 import { altanelektronikProvider } from "./altanelektronik/index.js";
-import { arkotekProvider } from "./arkotek/index.js";
+import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
 import { cakirelektronikProvider } from "./cakirelektronik/index.js";
 import { direncProvider } from "./direnc/index.js";
 import { eKomponentProvider } from "./e-komponent/index.js";
@@ -7,7 +7,7 @@ import { elektrodepoProvider } from "./elektrodepo/index.js";
 import { elektrovadiProvider } from "./elektrovadi/index.js";
 import { entegredunyasiProvider } from "./entegredunyasi/index.js";
 import { f1depoProvider } from "./f1depo/index.js";
-import { gorsuProvider } from "./gorsu/index.js";
+import { gorsuelektronikProvider } from "./gorsuelektronik/index.js";
 import { hatfonelektronikProvider } from "./hatfonelektronik/index.js";
 import { karakoyelektronikProvider } from "./karakoyelektronik/index.js";
 import { kartalotomasyonProvider } from "./kartalotomasyon/index.js";
@@ -15,7 +15,7 @@ import { komponentstoreProvider } from "./komponentstore/index.js";
 import { motorobitProvider } from "./motorobit/index.js";
 import { ozdisanProvider } from "./ozdisan/index.js";
 import { robo90Provider } from "./robo90/index.js";
-import { robolinkProvider } from "./robolink/index.js";
+import { robolinkmarketProvider } from "./robolinkmarket/index.js";
 import { robotikdepoProvider } from "./robotikdepo/index.js";
 import { robotistanProvider } from "./robotistan/index.js";
 import { robotzadeProvider } from "./robotzade/index.js";
@@ -33,13 +33,13 @@ export const PROVIDERS: readonly ProviderModule[] = [
   ozdisanProvider,
   robotistanProvider,
   direncProvider,
-  robolinkProvider,
+  robolinkmarketProvider,
   motorobitProvider,
   eKomponentProvider,
   robo90Provider,
   robotikdepoProvider,
-  gorsuProvider,
-  arkotekProvider,
+  gorsuelektronikProvider,
+  arkotekelektronikProvider,
   hatfonelektronikProvider,
   robotzadeProvider,
   elektrodepoProvider,
