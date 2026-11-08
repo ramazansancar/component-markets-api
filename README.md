@@ -68,10 +68,12 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 
 | Platform | Shops |
 | --- | --- |
-| WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page) |
-| OpenCart | Acil Komponent, Öztürk Elektronik |
-| Ticimax | Merter Elektronik |
-| Not identified yet | Bayrak Elektronik, Akımla, Malzemeiste, Robotik Programlama, Deneystore, Sinepar Elektronik |
+| Ticimax | Merter Elektronik, TLS Robotik, Anka Online, e2onlinemarket, Karaköy Depo |
+| OpenCart | Acil Komponent, Öztürk Elektronik, Robiz, Faz Nötr |
+| WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page), Robot Elektronik, Watel Otomasyon |
+| PlatinMarket | Teknoloji Pazar, Proof Teknoloji, Enerji Paneli |
+| T-Soft | Elektrix |
+| Not identified yet | Bayrak Elektronik, Akımla, Malzemeiste, Robotik Programlama, Deneystore, Sinepar Elektronik, ALPGEN Robotics, Robotronik, BBC Elektronik |
 | Official APIs | Mouser, DigiKey, LCSC (global) |
 
 Your shop is missing? Open an issue, or add it: a shop on a supported platform is a provider of a few lines (see [src/platforms](src/platforms/README.md) and [src/providers/_template](src/providers/_template/index.ts)).
