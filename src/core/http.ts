@@ -23,6 +23,12 @@ export interface RequestOptions extends Omit<RequestInit, "signal"> {
    * for what is a read; those pass `retries` explicitly.
    */
   retries?: number;
+  /**
+   * Error statuses whose response is returned instead of thrown, for APIs
+   * that explain a rejected request in the body: a GraphQL server answers a
+   * query it no longer accepts with 400 and the reason in `errors`.
+   */
+  okStatuses?: readonly number[];
 }
 
 export interface HttpClientOptions {
@@ -97,7 +103,7 @@ export class HttpClient {
 
   /** Returns the successful response; anything else throws ProviderApiError. */
   async request(provider: string, url: string, options: RequestOptions = {}): Promise<Response> {
-    const { timeoutMs, retries, headers, ...init } = options;
+    const { timeoutMs, retries, headers, okStatuses, ...init } = options;
     const method = (init.method ?? "GET").toUpperCase();
     const maxRetries = retries ?? (IDEMPOTENT_METHODS.has(method) ? 3 : 0);
     const host = new URL(url).host;
@@ -127,7 +133,7 @@ export class HttpClient {
         throw new ProviderApiError(provider, `${method} ${this.safeUrl(url)} failed: ${reason}`, 0);
       }
 
-      if (response.ok) return response;
+      if (response.ok || okStatuses?.includes(response.status)) return response;
 
       if (RETRYABLE_STATUS.has(response.status) && attempt < maxRetries) {
         // Drain the body so the connection can be reused.

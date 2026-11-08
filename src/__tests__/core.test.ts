@@ -9,6 +9,14 @@ import { Redactor } from "../core/redact.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
 describe("HttpClient", () => {
+  it("returns an error response whose status the caller reads itself, without retrying", async () => {
+    const { impl, calls } = fakeFetch(() => Response.json({ errors: [{ message: "Cannot query field" }] }, { status: 400 }));
+    const http = new HttpClient({ fetch: impl, sleep: noSleep });
+    const { body } = await http.text("ikas", "https://a.test/graphql", { method: "POST", okStatuses: [400] });
+    assert.match(body, /Cannot query field/);
+    assert.equal(calls.length, 1);
+  });
+
   it("sends the project User-Agent with the repository link", async () => {
     const { impl, calls } = fakeFetch(() => Response.json({ ok: true }));
     await new HttpClient({ fetch: impl, sleep: noSleep }).json("ozdisan", "https://a.test/x");
