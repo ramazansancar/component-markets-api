@@ -45,6 +45,18 @@ export interface HttpClientOptions {
 
 const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+/** Decodes a body with the charset of its content type, UTF-8 when none is given or the label is unknown. */
+export const decodeBody = (body: ArrayBuffer, contentType: string | null): string => {
+  const charset = /charset\s*=\s*"?([\w.:-]+)/i.exec(contentType ?? "")?.[1];
+  let decoder: TextDecoder;
+  try {
+    decoder = new TextDecoder(charset ?? "utf-8");
+  } catch {
+    decoder = new TextDecoder("utf-8");
+  }
+  return decoder.decode(body);
+};
+
 /** Reads Retry-After as seconds or as an HTTP date. */
 export const parseRetryAfter = (value: string | null, now = Date.now()): number | undefined => {
   if (!value) return undefined;
@@ -164,10 +176,14 @@ export class HttpClient {
     }
   }
 
-  /** Text body plus the final URL after redirects, which scrapers need. */
+  /**
+   * Text body plus the final URL after redirects, which scrapers need. The
+   * body is decoded with the charset the response declares: some shops still
+   * send ISO-8859-9 (PlatinMarket), which `Response.text()` would garble.
+   */
   async text(provider: string, url: string, options: RequestOptions = {}): Promise<{ body: string; url: string }> {
     const response = await this.request(provider, url, options);
-    return { body: await response.text(), url: response.url || url };
+    return { body: decodeBody(await response.arrayBuffer(), response.headers.get("content-type")), url: response.url || url };
   }
 
   private async toError(provider: string, method: string, url: string, response: Response): Promise<ProviderApiError> {

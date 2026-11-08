@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { ResponseCache, cacheKey } from "../core/cache.js";
 import { loadConfig } from "../core/config.js";
 import { ConfigError, ProviderApiError } from "../core/errors.js";
-import { HttpClient, parseRetryAfter, USER_AGENT } from "../core/http.js";
+import { decodeBody, HttpClient, parseRetryAfter, USER_AGENT } from "../core/http.js";
 import { providerChangeIssueUrl, REPO_URL } from "../core/project.js";
 import { Redactor } from "../core/redact.js";
 import { fakeFetch, noSleep } from "./helpers.js";
@@ -15,6 +15,15 @@ describe("HttpClient", () => {
     const { body } = await http.text("ikas", "https://a.test/graphql", { method: "POST", okStatuses: [400] });
     assert.match(body, /Cannot query field/);
     assert.equal(calls.length, 1);
+  });
+
+  it("decodes a page in the charset it declares", async () => {
+    // "Sepete Ekle - Ürün Şık" in ISO-8859-9: Ü = 0xDC, Ş = 0xDE, ı = 0xFD.
+    const latin5 = new Uint8Array([0x55, 0x72, 0xfd, 0x6e, 0x20, 0xdc, 0x20, 0xde]);
+    const { impl } = fakeFetch(() => new Response(latin5, { headers: { "content-type": "text/html; Charset=ISO-8859-9" } }));
+    const { body } = await new HttpClient({ fetch: impl, sleep: noSleep }).text("platin", "https://a.test/arama");
+    assert.equal(body, "Urın Ü Ş");
+    assert.equal(decodeBody(new TextEncoder().encode("ğ").buffer as ArrayBuffer, "text/html; charset=no-such-thing"), "ğ");
   });
 
   it("sends the project User-Agent with the repository link", async () => {
