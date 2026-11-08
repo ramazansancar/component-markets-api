@@ -1,0 +1,107 @@
+import { ProviderSchemaError } from "../../core/errors.js";
+import { parseItems } from "../../providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
+import { decodeJsString, PRODUCT_DATA_MARKER, PRODUCT_DATA_PUSH, RawTsoftProduct, TSOFT_UNCOUNTED_STOCK } from "./api.js";
+
+export interface TsoftShop {
+  meta: ProviderMeta;
+  /** Origin of the storefront, e.g. https://www.robotistan.com */
+  baseUrl: string;
+  /** Spacing between requests to the shop, in ms. Search pages are heavy; default 1500. */
+  intervalMs?: number;
+}
+
+/** T-Soft writes the lira as "TL". */
+const currencyCode = (value: string): string => {
+  const upper = value.trim().toUpperCase();
+  return upper === "TL" || upper === "YTL" ? "TRY" : upper;
+};
+
+const nonEmpty = (value: string | null | undefined): string | null => (value?.trim() ? value.trim() : null);
+
+/** Products from a search page, each decoded on its own; one that will not decode is kept as text so the schema reports it. */
+export const extractProducts = (provider: string, html: string): unknown[] => {
+  if (!PRODUCT_DATA_MARKER.test(html)) {
+    throw new ProviderSchemaError(provider, "search page", [
+      "window['PRODUCT_DATA']: declaration not found; the storefront no longer embeds product data the way T-Soft did",
+    ]);
+  }
+  return [...html.matchAll(PRODUCT_DATA_PUSH)].map((match) => {
+    const text = decodeJsString(match[1]!);
+    try {
+      return JSON.parse(text) as unknown;
+    } catch {
+      return text;
+    }
+  });
+};
+
+export const toTsoftOffer = (shop: TsoftShop, raw: RawTsoftProduct, fetchedAt: string): Offer => {
+  const currency = currencyCode(raw.currency_target);
+  const uncounted = raw.quantity >= TSOFT_UNCOUNTED_STOCK;
+  return {
+    provider: shop.meta.id,
+    sku: raw.code,
+    // Maker shops rarely give a manufacturer part number; "model" is empty on both shops seen.
+    mpn: nonEmpty(raw.model),
+    manufacturer: nonEmpty(raw.brand),
+    description: nonEmpty(raw.name),
+    stock: uncounted ? null : Math.max(0, Math.floor(raw.quantity)),
+    moq: null,
+    orderMultiple: null,
+    packaging: null,
+    // Both views come from the shop itself: no rate arithmetic, no rounding drift.
+    // Out-of-stock products come without prices.
+    priceBreaks:
+      raw.sale_price != null && raw.sale_price > 0
+        ? [
+            {
+              quantity: 1,
+              unitPrice: raw.sale_price,
+              unitPriceExVat: raw.sale_price,
+              unitPriceIncVat: raw.total_sale_price ?? null,
+              currency,
+            },
+          ]
+        : [],
+    vat: { rate: raw.vat, source: "provider" },
+    leadTimeDays: null,
+    lifecycle: null,
+    datasheetUrl: null,
+    url: new URL(raw.url.replace(/^\/*/, "/"), shop.baseUrl).toString(),
+    shipping: shop.meta.shipping,
+    priceBasis: shop.meta.priceBasis,
+    extra: {
+      ...(raw.total_base_price != null && raw.total_sale_price != null && raw.total_base_price > raw.total_sale_price
+        ? { listPriceWithVat: raw.total_base_price }
+        : {}),
+      inStock: raw.available ?? raw.quantity > 0,
+      ...(uncounted ? { stockNote: "the shop lists this as in stock without a count" } : {}),
+      category: [raw.category_path?.replace(/\s*>\s*$/, ""), raw.category].filter(Boolean).join(" > ") || null,
+      productId: raw.id,
+    },
+    fetchedAt,
+  };
+};
+
+/**
+ * A provider for one T-Soft storefront. The shop's provider folder only
+ * passes its meta and address:
+ *
+ *   export const robotistanProvider = createTsoftProvider({ meta, baseUrl: "https://www.robotistan.com" });
+ */
+export const createTsoftProvider = (shop: TsoftShop): ProviderModule => ({
+  meta: shop.meta,
+  hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
+  create: ({ http, now = () => new Date() }: ProviderContext) => ({
+    meta: shop.meta,
+    async search(query, { limit }) {
+      const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${new URLSearchParams({ q: query })}`, {
+        headers: { accept: "text/html", "accept-language": "tr" },
+      });
+      const { items, warnings } = parseItems(shop.meta.id, "search result product", RawTsoftProduct, extractProducts(shop.meta.id, body));
+      const fetchedAt = now().toISOString();
+      return { offers: items.slice(0, limit).map((item) => toTsoftOffer(shop, item, fetchedAt)), warnings };
+    },
+  }),
+});

@@ -1,0 +1,113 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import type { ProviderSchemaError } from "../core/errors.js";
+import { HttpClient } from "../core/http.js";
+import { decodeJsString } from "../platforms/tsoft/api.js";
+import { extractProducts } from "../platforms/tsoft/index.js";
+import { direncProvider } from "../providers/direnc/index.js";
+import { robotistanProvider } from "../providers/robotistan/index.js";
+import { OfferSchema, type ProviderModule } from "../providers/types.js";
+import { fakeFetch, noSleep } from "./helpers.js";
+
+const NOW = () => new Date("2026-11-08T10:00:00.000Z");
+const page = (name: string) => readFileSync(new URL(`./fixtures/tsoft/${name}`, import.meta.url), "utf8");
+
+const shopWith = (module: ProviderModule, html: string) => {
+  const { impl, calls } = fakeFetch(() => new Response(html, { headers: { "content-type": "text/html" } }));
+  return { provider: module.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW }), calls };
+};
+
+describe("T-Soft platform", () => {
+  it("reads Direnç.net search results: prices without VAT in TRY, placeholder stock as unknown", async () => {
+    const { provider, calls } = shopWith(direncProvider, page("direnc-search-ne555.html"));
+    const answer = await provider.search("NE555 timer", { limit: 10 });
+
+    assert.equal(calls[0]!.url, "https://www.direnc.net/arama?q=NE555+timer");
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 4);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const first = answer.offers[0]!;
+    assert.equal(first.sku, "T21760");
+    assert.equal(first.description, "NE555G SMD SOP8 Zamanlayıcı Entegresi");
+    assert.equal(first.manufacturer, "UTC");
+    // Both views straight from the shop: 6.18 is what the page shows.
+    assert.deepEqual(first.priceBreaks, [
+      { quantity: 1, unitPrice: 5.151902, unitPriceExVat: 5.151902, unitPriceIncVat: 6.18, currency: "TRY" },
+    ]);
+    assert.deepEqual(first.vat, { rate: 20, source: "provider" });
+    assert.equal(first.stock, null, "99999 is the shop's 'in stock', not a count");
+    assert.equal(first.extra.inStock, true);
+    assert.equal(first.url, "https://www.direnc.net/ne555g-sop8-zamanlayici-entegresi");
+    assert.equal(first.mpn, null);
+
+    const counted = answer.offers.find((offer) => offer.sku === "T12953")!;
+    assert.equal(counted.stock, 261);
+  });
+
+  it("reads Robotistan, whose product paths have no leading slash and which sends no availability flag", async () => {
+    const { provider } = shopWith(robotistanProvider, page("robotistan-search-arduino-uno.html"));
+    const answer = await provider.search("arduino uno", { limit: 2 });
+    assert.equal(answer.offers.length, 2);
+    const [first] = answer.offers;
+    assert.equal(first!.url, "https://www.robotistan.com/arduino-uno-q-2-gb");
+    assert.equal(first!.stock, 25);
+    assert.equal(first!.extra.inStock, true);
+    assert.match(String(first!.extra.category), /Geliştirme Kartları > Arduino/);
+  });
+
+  it("finds nothing on a page with no results", async () => {
+    const { provider } = shopWith(robotistanProvider, page("robotistan-search-empty.html"));
+    assert.deepEqual(await provider.search("NE555", { limit: 5 }), { offers: [], warnings: [] });
+  });
+
+  it("calls a page without the product data declaration a format change", async () => {
+    const { provider } = shopWith(direncProvider, "<html><body>redesigned</body></html>");
+    await assert.rejects(
+      provider.search("NE555", { limit: 5 }),
+      (error: ProviderSchemaError) => error.code === "provider_schema_changed" && error.subject === "search page"
+    );
+  });
+
+  it("skips a product whose fields changed type and warns", async () => {
+    const html = page("direnc-search-ne555.html").replace('\\"sale_price\\":5.151902', '\\"sale_price\\":\\"5,15\\"');
+    const { provider } = shopWith(direncProvider, html);
+    const answer = await provider.search("NE555", { limit: 10 });
+    assert.equal(answer.offers.length, 3);
+    assert.equal(answer.warnings[0]!.subject, "search result product");
+    assert.equal(answer.warnings[0]!.skipped, 1);
+    assert.ok(answer.warnings[0]!.issues.every((issue) => issue.startsWith("[].sale_price")));
+  });
+
+  it("takes a price written as text, and no price on an out-of-stock product, as the shop's normal output", async () => {
+    const { provider } = shopWith(robotistanProvider, page("robotistan-search-arduino-uno-odd.html"));
+    const answer = await provider.search("arduino uno", { limit: 10 });
+    assert.deepEqual(answer.warnings, []);
+    const [label, box] = answer.offers;
+    assert.deepEqual(label!.priceBreaks, [{ quantity: 1, unitPrice: 10, unitPriceExVat: 10, unitPriceIncVat: 12, currency: "TRY" }]);
+    assert.equal(box!.stock, 0);
+    assert.deepEqual(box!.priceBreaks, []);
+    assert.equal(box!.extra.inStock, false);
+  });
+
+  it("still calls a product in stock without a price a format change", async () => {
+    const html = page("robotistan-search-arduino-uno.html").replace('\\"sale_price\\":3029.588835,', "");
+    const { provider } = shopWith(robotistanProvider, html);
+    const answer = await provider.search("arduino uno", { limit: 10 });
+    assert.equal(answer.offers.length, 3);
+    assert.deepEqual(answer.warnings[0]!.issues, ["[].sale_price: expected a price for a product in stock"]);
+  });
+
+  it("decodes JavaScript string escapes the way the browser does", () => {
+    // One layer: the JavaScript literal. The JSON escapes inside it are left for JSON.parse.
+    assert.equal(
+      decodeJsString(String.raw`{\"a\":\"Zamanlay\\u0131c\\u0131\",\"b\":\"https:\\/\\/x\",\"c\":\"it\'s\"}`),
+      String.raw`{"a":"Zamanlay\u0131c\u0131","b":"https:\/\/x","c":"it's"}`
+    );
+    assert.equal(decodeJsString(String.raw`®\x41\n`), "®A\n");
+    assert.deepEqual(extractProducts("x", `window['PRODUCT_DATA'] = []; PRODUCT_DATA.push(JSON.parse('{\\"n\\":\\"\\\\u00ae\\"}'));`), [
+      { n: "®" },
+    ]);
+  });
+});

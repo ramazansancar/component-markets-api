@@ -19,8 +19,14 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | Id | Provider | Region | Access | Keys | Guide |
 | --- | --- | --- | --- | --- | --- |
 | `ozdisan` | [Özdisan](https://www.ozdisan.com) | TR | Site endpoints | None | [ozdisan.md](docs/providers/ozdisan.md) |
+| `robotistan` | [Robotistan](https://www.robotistan.com) | TR | Search page (T-Soft) | None | [robotistan.md](docs/providers/robotistan.md) |
+| `direnc` | [Direnç.net](https://www.direnc.net) | TR | Search page (T-Soft) | None | [direnc.md](docs/providers/direnc.md) |
 
-Planned next: Robotistan, Direnç.net, Samm Market, then Mouser, DigiKey, LCSC. Proposals for more are welcome.
+Planned next: Samm Market, then Mouser, DigiKey, LCSC. Proposals for more are welcome.
+
+## Prices with and without VAT
+
+Every price break carries both `unitPriceExVat` and `unitPriceIncVat`, and each offer says which VAT rate is behind them and whether the provider stated it (`vat.source: "provider"`) or the country's standard rate was assumed (`"standard-rate"`). A company that reclaims VAT compares prices without VAT; an individual buyer compares prices with VAT. The MCP server tells the model to use one of the two for every offer in a comparison and to say which.
 
 ## Run with Docker
 
