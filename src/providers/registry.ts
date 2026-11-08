@@ -1,13 +1,26 @@
+import { altanelektronikProvider } from "./altanelektronik/index.js";
 import { arkotekProvider } from "./arkotek/index.js";
+import { cakirelektronikProvider } from "./cakirelektronik/index.js";
 import { direncProvider } from "./direnc/index.js";
 import { eKomponentProvider } from "./e-komponent/index.js";
+import { elektrodepoProvider } from "./elektrodepo/index.js";
+import { elektrovadiProvider } from "./elektrovadi/index.js";
+import { entegredunyasiProvider } from "./entegredunyasi/index.js";
+import { f1depoProvider } from "./f1depo/index.js";
 import { gorsuProvider } from "./gorsu/index.js";
+import { hatfonelektronikProvider } from "./hatfonelektronik/index.js";
+import { karakoyelektronikProvider } from "./karakoyelektronik/index.js";
+import { kartalotomasyonProvider } from "./kartalotomasyon/index.js";
+import { komponentstoreProvider } from "./komponentstore/index.js";
 import { motorobitProvider } from "./motorobit/index.js";
 import { ozdisanProvider } from "./ozdisan/index.js";
 import { robo90Provider } from "./robo90/index.js";
 import { robolinkProvider } from "./robolink/index.js";
 import { robotikdepoProvider } from "./robotikdepo/index.js";
 import { robotistanProvider } from "./robotistan/index.js";
+import { robotzadeProvider } from "./robotzade/index.js";
+import { sersateknolojiProvider } from "./sersateknoloji/index.js";
+import { ulutaselektronikProvider } from "./ulutaselektronik/index.js";
 import type { ProviderModule } from "./types.js";
 
 /**
@@ -27,6 +40,19 @@ export const PROVIDERS: readonly ProviderModule[] = [
   robotikdepoProvider,
   gorsuProvider,
   arkotekProvider,
+  hatfonelektronikProvider,
+  robotzadeProvider,
+  elektrodepoProvider,
+  cakirelektronikProvider,
+  entegredunyasiProvider,
+  kartalotomasyonProvider,
+  altanelektronikProvider,
+  elektrovadiProvider,
+  f1depoProvider,
+  ulutaselektronikProvider,
+  komponentstoreProvider,
+  karakoyelektronikProvider,
+  sersateknolojiProvider,
 ];
 
 /** Minimum spacing between requests to each host, collected from the providers. */

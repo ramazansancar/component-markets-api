@@ -1,0 +1,56 @@
+[
+  {
+    "type": "category",
+    "id": 4,
+    "url": "/kategori/sensorler",
+    "name": "Sensörler",
+    "isCombine": 0
+  },
+  {
+    "type": "category",
+    "id": 43,
+    "url": "/kategori/coklu-sensor-karti-imu",
+    "name": "Çoklu Sensör Kartı - IMU",
+    "isCombine": 0
+  },
+  {
+    "type": "category",
+    "id": 44,
+    "url": "/kategori/diger-sensorler",
+    "name": "Diğer Sensörler",
+    "isCombine": 0
+  },
+  {
+    "type": "product",
+    "id": 2824,
+    "image": "//www.robotzade.com/idea/cd/40/myassets/products/824/acs712_min.jpg?revision=1697143329",
+    "url": "/urun/20-ila-20a-acs712-akim-sensoru",
+    "label": "-20 ila +20A ACS712 Akım Sensörü",
+    "stockAmount": 110,
+    "name": "-20 ila +20A ACS712 Akım Sensörü",
+    "primary_image_original_path": "//www.robotzade.com/idea/cd/40/myassets/products/824/acs712.jpg?revision=1697143329",
+    "primary_image_thumb_path": "//www.robotzade.com/idea/cd/40/myassets/products/824/acs712_min.jpg?revision=1697143329"
+  },
+  {
+    "type": "product",
+    "id": 490,
+    "image": "//www.robotzade.com/idea/cd/40/myassets/products/490/wave-10dof_min.jpg?revision=1697143329",
+    "url": "/urun/10-dof-imu-sensor-gyro-ivme-olcer-pusula-ve-yukseklik-sensoru-mpu9255-bmp180",
+    "label": "10-DOF IMU Sensör - Gyro, İvme Ölçer, Pusula ve Yükseklik Sensörü - MPU9255 + BMP180",
+    "stockAmount": 0,
+    "name": "10-DOF IMU Sensör - Gyro, İvme Ölçer, Pusula ve Yükseklik Sensörü - MPU9255 + BMP180",
+    "primary_image_original_path": "//www.robotzade.com/idea/cd/40/myassets/products/490/wave-10dof.jpg?revision=1697143329",
+    "primary_image_thumb_path": "//www.robotzade.com/idea/cd/40/myassets/products/490/wave-10dof_min.jpg?revision=1697143329"
+  },
+  {
+    "type": "product",
+    "id": 3128,
+    "image": "//www.robotzade.com/idea/cd/40/myassets/products/128/100k-ntc-sensor-termistor-fiyat_min.jpeg?revision=1697143329",
+    "url": "/urun/100k-ntc-sensor-termistor-konnektor-kablolu-ramps-uyumlu",
+    "label": "100K NTC Sensör Termistör Konnektör Kablolu Ramps Uyumlu",
+    "stockAmount": 499,
+    "name": "100K NTC Sensör Termistör Konnektör Kablolu Ramps Uyumlu",
+    "primary_image_original_path": "//www.robotzade.com/idea/cd/40/myassets/products/128/100k-ntc-sensor-termistor-fiyat.jpeg?revision=1697143329",
+    "primary_image_thumb_path": "//www.robotzade.com/idea/cd/40/myassets/products/128/100k-ntc-sensor-termistor-fiyat_min.jpeg?revision=1697143329"
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "type": "category",
+    "id": 391,
+    "url": "/kategori/sensorler-transduserler",
+    "name": "Sensörler & Transdüserler",
+    "isCombine": 0
+  },
+  {
+    "type": "category",
+    "id": 393,
+    "url": "/kategori/sensorler",
+    "name": "Sensörler",
+    "isCombine": 0
+  },
+  {
+    "type": "category",
+    "id": 394,
+    "url": "/kategori/akim-sensorleri",
+    "name": "Akım Sensörleri",
+    "isCombine": 0
+  },
+  {
+    "type": "brand",
+    "id": 1697,
+    "url": "/marka/bosch-sensortec",
+    "name": "BOSCH SENSORTEC"
+  },
+  {
+    "type": "product",
+    "id": 2328,
+    "image": "//www.komponentstore.com/idea/jj/44/myassets/products/328/100k-ntc-sensor-termistor-nem-ve-sicaklik-sensorleri-china-5705-84-o_min.jpg?revision=1697143329",
+    "url": "/urun/100k-ntc-sensor-termistor",
+    "label": "100K NTC Sensör / Termistör",
+    "stockAmount": 35,
+    "name": "100K NTC Sensör / Termistör",
+    "primary_image_original_path": "//www.komponentstore.com/idea/jj/44/myassets/products/328/100k-ntc-sensor-termistor-nem-ve-sicaklik-sensorleri-china-5705-84-o.jpg?revision=1697143329",
+    "primary_image_thumb_path": "//www.komponentstore.com/idea/jj/44/myassets/products/328/100k-ntc-sensor-termistor-nem-ve-sicaklik-sensorleri-china-5705-84-o_min.jpg?revision=1697143329"
+  },
+  {
+    "type": "product",
+    "id": 4885,
+    "image": "//www.komponentstore.com/idea/jj/44/myassets/products/885/resim-2025-01-30-205217439_min.png?revision=1776415443",
+    "url": "/urun/25mm-2-4mhz-ultrasonik-sis-buhar-yapici-sensor",
+    "label": "25mm 2.4mhz Ultrasonik Sis Buhar Yapıcı Sensör",
+    "stockAmount": 0,
+    "name": "25mm 2.4mhz Ultrasonik Sis Buhar Yapıcı Sensör",
+    "primary_image_original_path": "//www.komponentstore.com/idea/jj/44/myassets/products/885/resim-2025-01-30-205217439.png?revision=1776415443",
+    "primary_image_thumb_path": "//www.komponentstore.com/idea/jj/44/myassets/products/885/resim-2025-01-30-205217439_min.png?revision=1776415443"
+  }
+]

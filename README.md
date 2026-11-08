@@ -2,7 +2,7 @@
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
-> **Status:** early development. The HTTP API, MCP server, provider contract and format-change checks are in place, and ten Turkish providers work; more are being added. See [docs/PLAN.md](docs/PLAN.md).
+> **Status:** early development. The HTTP API, MCP server, provider contract and format-change checks are in place, and twenty-three Turkish providers work; more are being added. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Why
 
@@ -30,6 +30,19 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `robotikdepo` | [RobotikDepo](https://robotikdepo.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robotikdepo.md](docs/providers/robotikdepo.md) |
 | `gorsu` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | TR | Search page (T-Soft) | None | Count, or in stock | [gorsu.md](docs/providers/gorsu.md) |
 | `arkotek` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | TR | Search page (T-Soft) | None | Count | [arkotek.md](docs/providers/arkotek.md) |
+| `hatfonelektronik` | [Hatfon Elektronik](https://www.hatfon.com) | Distributor | TR | Suggestions + product pages (IdeaSoft) | None | Count | [hatfonelektronik.md](docs/providers/hatfonelektronik.md) |
+| `robotzade` | [Robotzade](https://www.robotzade.com) | Maker shop | TR | Suggestions + product pages (IdeaSoft) | None | Count | [robotzade.md](docs/providers/robotzade.md) |
+| `elektrodepo` | [Elektrodepo](https://www.elektrodepo.com) | Maker shop | TR | Suggestions + product pages (IdeaSoft) | None | Count | [elektrodepo.md](docs/providers/elektrodepo.md) |
+| `cakirelektronik` | [Çakır Elektronik](https://www.cakirelektronik.com) | Distributor | TR | Suggestions + product pages (IdeaSoft) | None | Count | [cakirelektronik.md](docs/providers/cakirelektronik.md) |
+| `entegredunyasi` | [Entegre Dünyası](https://www.entegredunyasi.com.tr) | Distributor | TR | Suggestions + product pages (IdeaSoft) | None | Count | [entegredunyasi.md](docs/providers/entegredunyasi.md) |
+| `kartalotomasyon` | [Kartal Otomasyon](https://www.kartalotomasyon.com.tr) | Distributor | TR | Suggestions + product pages (IdeaSoft) | None | Count | [kartalotomasyon.md](docs/providers/kartalotomasyon.md) |
+| `altanelektronik` | [Altan Elektronik](https://www.altanelektronik.net) | Distributor | TR | Suggestions + product pages (IdeaSoft) | None | Count | [altanelektronik.md](docs/providers/altanelektronik.md) |
+| `elektrovadi` | [Elektrovadi](https://www.elektrovadi.com) | Maker shop | TR | Suggestions + product pages (IdeaSoft) | None | Count | [elektrovadi.md](docs/providers/elektrovadi.md) |
+| `f1depo` | [F1Depo](https://www.f1depo.com) | Maker shop | TR | Suggestions + product pages (IdeaSoft) | None | Count | [f1depo.md](docs/providers/f1depo.md) |
+| `ulutaselektronik` | [Ulutaş Elektronik](https://www.ulutaselektronik.com) | Distributor | TR | Suggestions + product pages (IdeaSoft) | None | Count | [ulutaselektronik.md](docs/providers/ulutaselektronik.md) |
+| `komponentstore` | [Komponent Store](https://www.komponentstore.com) | Distributor | TR | Suggestions + product pages (IdeaSoft) | None | Count | [komponentstore.md](docs/providers/komponentstore.md) |
+| `karakoyelektronik` | [Karaköy Elektronik](https://www.karakoyelektronik.com) | Distributor | TR | Suggestions + product pages (IdeaSoft) | None | Count | [karakoyelektronik.md](docs/providers/karakoyelektronik.md) |
+| `sersateknoloji` | [Sersa Teknoloji](https://www.sersateknoloji.com) | Maker shop | TR | Suggestions + product pages (IdeaSoft) | None | Count | [sersateknoloji.md](docs/providers/sersateknoloji.md) |
 
 All of them answer one search together; `GET /providers` and the MCP tool `providers_list` show the same list with each provider's shipping, customs model and price basis.
 
@@ -39,12 +52,14 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 
 | Platform | Shops |
 | --- | --- |
-| IdeaSoft | Robotzade, Modül Elektronik, Elektrodepo, Hatfon Elektronik, Entegre Dünyası, Karaköy Elektronik, Sersa Teknoloji, Komponent Store, Ulutaş Elektronik, Kartal Otomasyon, Altan Elektronik, Elektrovadi, F1Depo, Deltaset |
+| IdeaSoft | Modül Elektronik (search page not found, to check) |
 | ikas | Samm Market, Robocombo |
-| WooCommerce | Entegreci |
+| WooCommerce | Entegreci, Robotik Devre, Devre Marketi |
 | OpenCart | Acil Komponent, Öztürk Elektronik |
 | Ticimax | Merter Elektronik |
-| Not identified yet | Komponentci, Bayrak Elektronik, Akımla, Malzemeiste, Robotik Programlama, Devremarkt, Deneystore, Sinepar Elektronik |
+| PlatinMarket | Komponentci, Domirobot |
+| Own software | Devremarkt |
+| Not identified yet | Bayrak Elektronik, Akımla, Malzemeiste, Robotik Programlama, Deneystore, Sinepar Elektronik |
 | Official APIs | Mouser, DigiKey, LCSC (global) |
 
 Your shop is missing? Open an issue, or add it: a shop on a supported platform is a provider of a few lines (see [src/platforms](src/platforms/README.md) and [src/providers/_template](src/providers/_template/index.ts)).

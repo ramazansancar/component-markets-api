@@ -1,0 +1,53 @@
+[
+  {
+    "type": "category",
+    "id": 331918,
+    "url": "/kategori/arduino-iot",
+    "name": "Arduino ve Iot",
+    "isCombine": 0
+  },
+  {
+    "type": "product",
+    "id": 11609026,
+    "image": "//www.hatfon.com/idea/av/30/myassets/products/026/arduino-parmak-nabiz-olcer-sensoru-modulu-49553_min.jpeg?revision=1793972988",
+    "url": "/urun/arduino-kalp-atisi-ritim-algilama-sensoru-modulu-ky-039",
+    "label": "Arduino  Parmak Nabız Ölçer Sensörü Modülü",
+    "stockAmount": 3,
+    "name": "Arduino  Parmak Nabız Ölçer Sensörü Modülü",
+    "primary_image_original_path": "//www.hatfon.com/idea/av/30/myassets/products/026/arduino-parmak-nabiz-olcer-sensoru-modulu-49553.jpeg?revision=1793972988",
+    "primary_image_thumb_path": "//www.hatfon.com/idea/av/30/myassets/products/026/arduino-parmak-nabiz-olcer-sensoru-modulu-49553_min.jpeg?revision=1793972988"
+  },
+  {
+    "type": "product",
+    "id": 11629598,
+    "image": "//www.hatfon.com/idea/av/30/myassets/products/598/arduino-0-96-4-pin-blue-i2c-iic-oled-lcd-modulu-48828_min.jpeg?revision=1793979777",
+    "url": "/urun/arduino-0-96-4-pin-blue-i2c-iic-oled-lcd-modulu",
+    "label": "Arduino 0,96'' 4 Pin Blue I2C IIC Oled Lcd Modülü",
+    "stockAmount": 5,
+    "name": "Arduino 0,96'' 4 Pin Blue I2C IIC Oled Lcd Modülü",
+    "primary_image_original_path": "//www.hatfon.com/idea/av/30/myassets/products/598/arduino-0-96-4-pin-blue-i2c-iic-oled-lcd-modulu-48828.jpeg?revision=1793979777",
+    "primary_image_thumb_path": "//www.hatfon.com/idea/av/30/myassets/products/598/arduino-0-96-4-pin-blue-i2c-iic-oled-lcd-modulu-48828_min.jpeg?revision=1793979777"
+  },
+  {
+    "type": "product",
+    "id": 11609082,
+    "image": "//www.hatfon.com/idea/av/30/myassets/products/082/arduino-1-6-inc-nokia-5110-lcd-ekran-41238_min.jpeg?revision=1793973122",
+    "url": "/urun/arduino-1-6-inc-nokia-5110-lcd-ekran",
+    "label": "Arduino 1.6 inç Nokia 5110 Lcd Ekran",
+    "stockAmount": 49,
+    "name": "Arduino 1.6 inç Nokia 5110 Lcd Ekran",
+    "primary_image_original_path": "//www.hatfon.com/idea/av/30/myassets/products/082/arduino-1-6-inc-nokia-5110-lcd-ekran-41238.jpeg?revision=1793973122",
+    "primary_image_thumb_path": "//www.hatfon.com/idea/av/30/myassets/products/082/arduino-1-6-inc-nokia-5110-lcd-ekran-41238_min.jpeg?revision=1793973122"
+  },
+  {
+    "type": "product",
+    "id": 11629847,
+    "image": "//www.hatfon.com/idea/av/30/myassets/products/847/arduino-125khz-rfid-anahtarlik-44578_min.jpeg?revision=1793980934",
+    "url": "/urun/arduino-125khz-rfid-anahtarlik-ah-b081",
+    "label": "Arduino 125 Khz RFID Anahtarlık",
+    "stockAmount": 318,
+    "name": "Arduino 125 Khz RFID Anahtarlık",
+    "primary_image_original_path": "//www.hatfon.com/idea/av/30/myassets/products/847/arduino-125khz-rfid-anahtarlik-44578.jpeg?revision=1793980934",
+    "primary_image_thumb_path": "//www.hatfon.com/idea/av/30/myassets/products/847/arduino-125khz-rfid-anahtarlik-44578_min.jpeg?revision=1793980934"
+  }
+]

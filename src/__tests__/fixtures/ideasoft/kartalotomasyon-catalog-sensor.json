@@ -1,0 +1,56 @@
+[
+  {
+    "type": "category",
+    "id": 2360,
+    "url": "/kategori/sensorler-1",
+    "name": "Sensörler",
+    "isCombine": 0
+  },
+  {
+    "type": "category",
+    "id": 1202,
+    "url": "/kategori/sensorler",
+    "name": "Sensörler",
+    "isCombine": 0
+  },
+  {
+    "type": "category",
+    "id": 9828,
+    "url": "/kategori/agirlik-basinc-sensorleri",
+    "name": "Ağırlık-Basınç Sensörleri",
+    "isCombine": 0
+  },
+  {
+    "type": "product",
+    "id": 156915,
+    "image": "//www.kartalotomasyon.com.tr/shop/ah/60/myassets/products/915/1-5mpa-01-500x500_min.jpg?revision=1783063919",
+    "url": "/urun/1-5mpa-basinc-sensoru-0-15-bar-0-5-4-5v-g1-4-analog-basinc-transduseri",
+    "label": "1.5MPa Basınç Sensörü 0-15 Bar 0.5-4.5V G1/4 Analog Basınç Transdüseri",
+    "stockAmount": 100,
+    "name": "1.5MPa Basınç Sensörü 0-15 Bar 0.5-4.5V G1/4 Analog Basınç Transdüseri",
+    "primary_image_original_path": "//www.kartalotomasyon.com.tr/shop/ah/60/myassets/products/915/1-5mpa-01-500x500.jpg?revision=1783063919",
+    "primary_image_thumb_path": "//www.kartalotomasyon.com.tr/shop/ah/60/myassets/products/915/1-5mpa-01-500x500_min.jpg?revision=1783063919"
+  },
+  {
+    "type": "product",
+    "id": 146123,
+    "image": "//www.kartalotomasyon.com.tr/shop/ah/60/myassets/products/123/37-li-sensor-seti-kutulu-arduino_min.jpg?revision=1697143329",
+    "url": "/urun/37-li-sensor-seti-kutulu-arduino",
+    "label": "37 li Sensör Seti Kutulu Arduino",
+    "stockAmount": 0,
+    "name": "37 li Sensör Seti Kutulu Arduino",
+    "primary_image_original_path": "//www.kartalotomasyon.com.tr/shop/ah/60/myassets/products/123/37-li-sensor-seti-kutulu-arduino.jpg?revision=1697143329",
+    "primary_image_thumb_path": "//www.kartalotomasyon.com.tr/shop/ah/60/myassets/products/123/37-li-sensor-seti-kutulu-arduino_min.jpg?revision=1697143329"
+  },
+  {
+    "type": "product",
+    "id": 146205,
+    "image": "//www.kartalotomasyon.com.tr/shop/ah/60/myassets/products/205/cizgi-izleyen-sensor_min.jpg?revision=1751277587",
+    "url": "/urun/4-lu-cizgi-izleyen-sensor",
+    "label": "4 lü Çizgi İzleyen Sensör",
+    "stockAmount": 3,
+    "name": "4 lü Çizgi İzleyen Sensör",
+    "primary_image_original_path": "//www.kartalotomasyon.com.tr/shop/ah/60/myassets/products/205/cizgi-izleyen-sensor.jpg?revision=1751277587",
+    "primary_image_thumb_path": "//www.kartalotomasyon.com.tr/shop/ah/60/myassets/products/205/cizgi-izleyen-sensor_min.jpg?revision=1751277587"
+  }
+]
