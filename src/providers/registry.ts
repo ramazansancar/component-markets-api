@@ -6,7 +6,9 @@ import { direncProvider } from "./direnc/index.js";
 import { domirobotProvider } from "./domirobot/index.js";
 import { eKomponentProvider } from "./e-komponent/index.js";
 import { elektrodepoProvider } from "./elektrodepo/index.js";
+import { elektronikportProvider } from "./elektronikport/index.js";
 import { elektrovadiProvider } from "./elektrovadi/index.js";
+import { emosmarketingProvider } from "./emosmarketing/index.js";
 import { entegreciProvider } from "./entegreci/index.js";
 import { entegredunyasiProvider } from "./entegredunyasi/index.js";
 import { f1depoProvider } from "./f1depo/index.js";
@@ -16,14 +18,19 @@ import { karakoyelektronikProvider } from "./karakoyelektronik/index.js";
 import { kartalotomasyonProvider } from "./kartalotomasyon/index.js";
 import { komponentciProvider } from "./komponentci/index.js";
 import { komponentstoreProvider } from "./komponentstore/index.js";
+import { meonotomasyonProvider } from "./meonotomasyon/index.js";
+import { modulelektronikProvider } from "./modulelektronik/index.js";
 import { motorobitProvider } from "./motorobit/index.js";
 import { ozdisanProvider } from "./ozdisan/index.js";
+import { robiduckProvider } from "./robiduck/index.js";
+import { robitshopProvider } from "./robitshop/index.js";
 import { robo90Provider } from "./robo90/index.js";
 import { robocomboProvider } from "./robocombo/index.js";
 import { robolinkmarketProvider } from "./robolinkmarket/index.js";
 import { robotikdepoProvider } from "./robotikdepo/index.js";
 import { robotikdevreProvider } from "./robotikdevre/index.js";
 import { robotistanProvider } from "./robotistan/index.js";
+import { robotnomProvider } from "./robotnom/index.js";
 import { robotzadeProvider } from "./robotzade/index.js";
 import { sammProvider } from "./samm/index.js";
 import { sersateknolojiProvider } from "./sersateknoloji/index.js";
@@ -45,7 +52,9 @@ export const PROVIDERS: readonly ProviderModule[] = [
   domirobotProvider,
   eKomponentProvider,
   elektrodepoProvider,
+  elektronikportProvider,
   elektrovadiProvider,
+  emosmarketingProvider,
   entegreciProvider,
   entegredunyasiProvider,
   f1depoProvider,
@@ -55,14 +64,19 @@ export const PROVIDERS: readonly ProviderModule[] = [
   kartalotomasyonProvider,
   komponentciProvider,
   komponentstoreProvider,
+  meonotomasyonProvider,
+  modulelektronikProvider,
   motorobitProvider,
   ozdisanProvider,
+  robiduckProvider,
+  robitshopProvider,
   robo90Provider,
   robocomboProvider,
   robolinkmarketProvider,
   robotikdepoProvider,
   robotikdevreProvider,
   robotistanProvider,
+  robotnomProvider,
   robotzadeProvider,
   sammProvider,
   sersateknolojiProvider,

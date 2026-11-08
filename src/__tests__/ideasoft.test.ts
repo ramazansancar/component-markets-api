@@ -174,6 +174,10 @@ describe("IdeaSoft platform", () => {
     assert.equal(pageParamsLiteral(html), `{product: {id: "7",fullName: "Kablo 0,96'' {x}",n: 1.50,q: 'it\\'s "ok"',$k: null}}`);
     assert.deepEqual(extractPageProduct(html), { id: "7", fullName: "Kablo 0,96'' {x}", n: 1.5, q: `it's "ok"`, $k: null });
     assert.equal(objectLiteralToJson(`{a: "b: c", d: [1, {e: 2}]}`), `{"a": "b: c", "d": [1, {"e": 2}]}`);
+    // Meon Otomasyon sends a raw tab at the end of a category name.
+    const meon = extractPageProduct(file("meonotomasyon-product-8337.html")) as Record<string, unknown>;
+    assert.equal(meon.categoryName, "Basınç Sensörleri-Transmitter\t");
+    assert.equal(meon.sku, "sk1610");
     assert.equal(extractPageProduct("<html></html>"), "pageParams not found on the product page");
   });
 

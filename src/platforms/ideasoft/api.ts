@@ -128,8 +128,13 @@ export const objectLiteralToJson = (source: string): string => {
           const next = source[++j] ?? "";
           // JSON has no \' escape; a double quote inside a single-quoted string needs one.
           body += next === "'" ? "'" : `\\${next}`;
+        } else if (source[j] === '"') {
+          body += '\\"';
+        } else if (source.charCodeAt(j) < 0x20) {
+          // A raw tab or line break inside a name (Meon Otomasyon, 2026-11-08): fine for the browser, not for JSON.
+          body += `\\u${source.charCodeAt(j).toString(16).padStart(4, "0")}`;
         } else {
-          body += source[j] === '"' ? '\\"' : source[j];
+          body += source[j];
         }
       }
       out += `"${body}"`;
