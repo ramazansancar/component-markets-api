@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "component-markets": {
+      "command": "docker",
+      "args": ["compose", "--progress", "quiet", "run", "--rm", "-T", "mcp"]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+# Development without Node on the host. Sources are mounted, so edits are
+# picked up without rebuilding; rebuild only when dependencies change.
+#
+#   docker compose -f docker-compose.dev.yml up dev              HTTP API with reload
+#   docker compose -f docker-compose.dev.yml run --rm check      typecheck + lint + tests
+#   docker compose -f docker-compose.dev.yml run --rm test       tests only
+#   docker compose -f docker-compose.dev.yml run --rm contract   live format check against real providers
+#
+# A project name of its own keeps these containers apart from
+# docker-compose.yml's, which sits in the same folder.
+
+name: component-markets-api-dev
+
+x-dev: &dev
+  build:
+    context: ./
+    dockerfile: Dockerfile
+    target: source
+  image: component-markets-api:dev
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    # Bind mounts from Windows and macOS do not deliver file events reliably.
+    CHOKIDAR_USEPOLLING: "true"
+  volumes:
+    - ./src:/app/src
+    - ./docs/providers:/app/docs/providers:ro
+    - ./biome.json:/app/biome.json:ro
+
+services:
+  dev:
+    <<: *dev
+    container_name: component-markets-api-dev
+    command: ["pnpm", "exec", "tsx", "watch", "src/main.ts"]
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+      HOST: 0.0.0.0
+      RUNNING_IN_CONTAINER: "true"
+      PORT: "8792"
+    ports:
+      - "127.0.0.1:8792:8792"
+
+  check:
+    <<: *dev
+    command: ["sh", "-c", "pnpm typecheck && pnpm lint && pnpm test"]
+
+  test:
+    <<: *dev
+    command: ["pnpm", "test"]
+
+  contract:
+    <<: *dev
+    entrypoint: ["pnpm", "exec", "tsx", "src/contract/run.ts"]
+    command: []

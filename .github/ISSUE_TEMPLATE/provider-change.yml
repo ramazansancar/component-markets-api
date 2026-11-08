@@ -1,0 +1,34 @@
+name: Provider format change
+description: A provider changed its response format and results are missing or wrong. Search results link here with the fields filled in.
+title: "<provider>: response format changed"
+labels: ["provider-change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. If you came here from a `provider_schema_changed` warning, the fields below are already filled in: check them and submit. Please do not paste API keys or personal data.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider id
+      description: As in providers_list, e.g. ozdisan, mouser.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: The warning's subject and schema problems (paths and expectations).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: What you searched for (optional)
+      description: A part number or query that shows the problem helps reproduce it.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From GET /health or the MCP server info.

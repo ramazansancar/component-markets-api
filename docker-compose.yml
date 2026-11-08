@@ -1,0 +1,41 @@
+# HTTP API:     docker compose up -d --build
+# MCP (stdio):  docker compose run --rm -T mcp      (build first; .mcp.json does this)
+
+x-app: &app
+  build:
+    context: ./
+    dockerfile: Dockerfile
+  image: component-markets-api:latest
+  # Provider keys live in .env (git-ignored). Start from .env.example.
+  env_file:
+    - path: .env
+      required: false
+
+services:
+  component-markets-api:
+    <<: *app
+    container_name: component-markets-api
+    restart: unless-stopped
+    # Published on loopback only. Change to "8792:8792" to expose it on the
+    # network - and set API_TOKEN in .env before you do.
+    ports:
+      - "127.0.0.1:8792:8792"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # MCP over stdio, started per session by the MCP client. -T on `run` keeps
+  # stdout a clean JSON-RPC stream; nothing else may write to it.
+  mcp:
+    <<: *app
+    profiles: ["mcp"]
+    stdin_open: true
+    command: ["node", "dist/mcp/stdio.js"]
+    environment:
+      # Tool calls are relayed to the HTTP container's log when it runs. The
+      # relay is best-effort, so nothing breaks when it does not.
+      MCP_LOG_URL: http://component-markets-api:8792
+    healthcheck:
+      disable: true
