@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules
+dist
+
+# Any package manager works locally; the repository tracks pnpm's lockfile
+# only, so installs in Docker and CI stay reproducible from one source.
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
+
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Secrets: .env holds real API keys, .env.example is the tracked template.
+.env
+.env.*
+!.env.example
+.secrets/
+
+x/
