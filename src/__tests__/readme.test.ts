@@ -44,4 +44,31 @@ describe("README", () => {
       assert.ok(section.includes(`(${module.meta.docs})`), `README row for ${module.meta.id} should link ${module.meta.docs}`);
     }
   });
+
+  it("orders providers alphabetically by id, in the registry and in the table", () => {
+    const registry = PROVIDERS.map((module) => module.meta.id);
+    assert.deepEqual(
+      registry,
+      [...registry].sort((a, b) => a.localeCompare(b))
+    );
+    const section = readme.slice(readme.indexOf("### Supported"), readme.indexOf("### Coming"));
+    assert.deepEqual(
+      [...section.matchAll(/^\| `([a-z0-9-]+)` \|/gm)].map((match) => match[1]),
+      registry
+    );
+  });
+
+  it("names each provider's platform in the table as its meta does", () => {
+    const section = readme.slice(readme.indexOf("### Supported"), readme.indexOf("### Coming"));
+    const header = section.split("\n").find((line) => line.startsWith("| Id |"))!;
+    const column = header
+      .split("|")
+      .map((cell) => cell.trim())
+      .indexOf("Platform");
+    assert.ok(column > 0, "the Supported table has a Platform column");
+    for (const module of PROVIDERS) {
+      const row = section.split("\n").find((line) => line.startsWith(`| \`${module.meta.id}\` |`))!;
+      assert.equal(row.split("|")[column]!.trim(), module.meta.platform ?? "Own software", `platform of ${module.meta.id}`);
+    }
+  });
 });

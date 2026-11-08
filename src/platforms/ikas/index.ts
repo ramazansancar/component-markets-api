@@ -131,7 +131,7 @@ interface Cached {
  *   export const sammProvider = createIkasProvider({ meta, baseUrl: "https://market.samm.com" });
  */
 export const createIkasProvider = (shop: IkasShop): ProviderModule => ({
-  meta: shop.meta,
+  meta: { ...shop.meta, platform: "ikas" },
   hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500, [new URL(DEFAULT_IKAS_API_URL).host]: API_INTERVAL_MS },
   create: ({ http, now = () => new Date() }: ProviderContext) => {
     const id = shop.meta.id;
@@ -191,7 +191,7 @@ export const createIkasProvider = (shop: IkasShop): ProviderModule => ({
     };
 
     return {
-      meta: shop.meta,
+      meta: { ...shop.meta, platform: "ikas" },
       async search(query, { limit }) {
         const perPage = Math.min(limit, MAX_PER_PAGE);
         let settings = await config();

@@ -106,10 +106,10 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
  *   export const komponentciProvider = createPlatinProvider({ meta, baseUrl: "https://www.komponentci.net" });
  */
 export const createPlatinProvider = (shop: PlatinShop): ProviderModule => ({
-  meta: shop.meta,
+  meta: { ...shop.meta, platform: "PlatinMarket" },
   hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
   create: ({ http, now = () => new Date() }: ProviderContext) => ({
-    meta: shop.meta,
+    meta: { ...shop.meta, platform: "PlatinMarket" },
     async search(query, { limit }) {
       const params = new URLSearchParams({ tip: "1", kat: "0", word: query });
       const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${params}`, {

@@ -102,10 +102,10 @@ export const toTsoftOffer = (shop: TsoftShop, raw: RawTsoftProduct, fetchedAt: s
  *   export const robotistanProvider = createTsoftProvider({ meta, baseUrl: "https://www.robotistan.com" });
  */
 export const createTsoftProvider = (shop: TsoftShop): ProviderModule => ({
-  meta: shop.meta,
+  meta: { ...shop.meta, platform: "T-Soft" },
   hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
   create: ({ http, now = () => new Date() }: ProviderContext) => ({
-    meta: shop.meta,
+    meta: { ...shop.meta, platform: "T-Soft" },
     async search(query, { limit }) {
       const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${new URLSearchParams({ q: query })}`, {
         headers: { accept: "text/html", "accept-language": "tr" },

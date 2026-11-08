@@ -31,42 +31,42 @@ import { ulutaselektronikProvider } from "./ulutaselektronik/index.js";
 import type { ProviderModule } from "./types.js";
 
 /**
- * Every provider this project ships, in the order results are listed.
+ * Every provider this project ships, in alphabetical order of id, which is also the order results are listed in.
  *
  * Adding one is one line here plus its folder; see src/providers/_template.
  * `_template` itself is deliberately not listed.
  */
 export const PROVIDERS: readonly ProviderModule[] = [
-  ozdisanProvider,
-  robotistanProvider,
-  direncProvider,
-  robolinkmarketProvider,
-  motorobitProvider,
-  eKomponentProvider,
-  robo90Provider,
-  robotikdepoProvider,
-  gorsuelektronikProvider,
-  arkotekelektronikProvider,
-  hatfonelektronikProvider,
-  robotzadeProvider,
-  elektrodepoProvider,
-  cakirelektronikProvider,
-  entegredunyasiProvider,
-  kartalotomasyonProvider,
   altanelektronikProvider,
-  elektrovadiProvider,
-  f1depoProvider,
-  ulutaselektronikProvider,
-  komponentstoreProvider,
-  karakoyelektronikProvider,
-  sersateknolojiProvider,
-  sammProvider,
-  robocomboProvider,
-  entegreciProvider,
-  robotikdevreProvider,
-  komponentciProvider,
-  domirobotProvider,
+  arkotekelektronikProvider,
+  cakirelektronikProvider,
   devremarktProvider,
+  direncProvider,
+  domirobotProvider,
+  eKomponentProvider,
+  elektrodepoProvider,
+  elektrovadiProvider,
+  entegreciProvider,
+  entegredunyasiProvider,
+  f1depoProvider,
+  gorsuelektronikProvider,
+  hatfonelektronikProvider,
+  karakoyelektronikProvider,
+  kartalotomasyonProvider,
+  komponentciProvider,
+  komponentstoreProvider,
+  motorobitProvider,
+  ozdisanProvider,
+  robo90Provider,
+  robocomboProvider,
+  robolinkmarketProvider,
+  robotikdepoProvider,
+  robotikdevreProvider,
+  robotistanProvider,
+  robotzadeProvider,
+  sammProvider,
+  sersateknolojiProvider,
+  ulutaselektronikProvider,
 ];
 
 /** Minimum spacing between requests to each host, collected from the providers. */

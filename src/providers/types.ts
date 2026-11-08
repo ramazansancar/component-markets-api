@@ -120,6 +120,11 @@ export const ProviderMetaSchema = z.object({
   shipping: ShippingSchema,
   priceBasis: PriceBasisSchema,
   capabilities: z.partialRecord(z.enum(CAPABILITIES), z.enum(["yes", "planned"])),
+  /**
+   * The e-commerce platform the shop runs on ("T-Soft", "IdeaSoft", ...), set
+   * by the platform adapter; absent for a provider with its own software.
+   */
+  platform: z.string().min(1).optional(),
   /** docs/providers/<id>.md */
   docs: z.string().regex(/^docs\/providers\/[a-z0-9-]+\.md$/),
   /**

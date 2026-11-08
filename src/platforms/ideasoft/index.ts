@@ -107,10 +107,10 @@ export const toIdeasoftOffer = (shop: IdeasoftShop, listed: RawCatalogProduct, p
  * matching products (price, VAT, stock code, brand).
  */
 export const createIdeasoftProvider = (shop: IdeasoftShop): ProviderModule => ({
-  meta: shop.meta,
+  meta: { ...shop.meta, platform: "IdeaSoft" },
   hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1000 },
   create: ({ http, now = () => new Date() }: ProviderContext) => ({
-    meta: shop.meta,
+    meta: { ...shop.meta, platform: "IdeaSoft" },
     async search(query, { limit }) {
       const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/catalog/search?${new URLSearchParams({ q: query })}`, {
         headers: { accept: "application/json", "accept-language": "tr", "x-requested-with": "XMLHttpRequest" },

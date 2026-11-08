@@ -79,10 +79,10 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
  *   export const entegreciProvider = createWooProvider({ meta, baseUrl: "https://www.entegreci.com" });
  */
 export const createWooProvider = (shop: WooShop): ProviderModule => ({
-  meta: shop.meta,
+  meta: { ...shop.meta, platform: "WooCommerce" },
   hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1000 },
   create: ({ http, now = () => new Date() }: ProviderContext) => ({
-    meta: shop.meta,
+    meta: { ...shop.meta, platform: "WooCommerce" },
     async search(query, { limit }) {
       const params = new URLSearchParams({ search: query, per_page: String(Math.min(limit, MAX_PER_PAGE)) });
       const data = await http.json(shop.meta.id, `${shop.baseUrl}${STORE_API_PATH}?${params}`, { headers: { "accept-language": "tr" } });
