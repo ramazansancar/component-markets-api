@@ -21,6 +21,9 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `ozdisan` | [Özdisan](https://www.ozdisan.com) | TR | Site endpoints | None | [ozdisan.md](docs/providers/ozdisan.md) |
 | `robotistan` | [Robotistan](https://www.robotistan.com) | TR | Search page (T-Soft) | None | [robotistan.md](docs/providers/robotistan.md) |
 | `direnc` | [Direnç.net](https://www.direnc.net) | TR | Search page (T-Soft) | None | [direnc.md](docs/providers/direnc.md) |
+| `robolink` | [Robolink Market](https://www.robolinkmarket.com) | TR | Search page (T-Soft) | None | [robolink.md](docs/providers/robolink.md) |
+| `motorobit` | [Motorobit](https://www.motorobit.com) | TR | Search page (T-Soft) | None | [motorobit.md](docs/providers/motorobit.md) |
+| `e-komponent` | [e-komponent](https://www.e-komponent.com) | TR | Search page (T-Soft) | None | [e-komponent.md](docs/providers/e-komponent.md) |
 
 Planned next: Samm Market, then Mouser, DigiKey, LCSC. Proposals for more are welcome.
 

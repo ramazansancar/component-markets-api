@@ -9,6 +9,12 @@ export interface TsoftShop {
   baseUrl: string;
   /** Spacing between requests to the shop, in ms. Search pages are heavy; default 1500. */
   intervalMs?: number;
+  /**
+   * false for a shop whose quantity is only an in-stock flag (e-komponent
+   * sends 1 for every product): stock is then null and extra.inStock says
+   * whether it is available. Default true.
+   */
+  stockIsCounted?: boolean;
 }
 
 /** T-Soft writes the lira as "TL". */
@@ -38,7 +44,7 @@ export const extractProducts = (provider: string, html: string): unknown[] => {
 
 export const toTsoftOffer = (shop: TsoftShop, raw: RawTsoftProduct, fetchedAt: string): Offer => {
   const currency = currencyCode(raw.currency_target);
-  const uncounted = raw.quantity >= TSOFT_UNCOUNTED_STOCK;
+  const uncounted = shop.stockIsCounted === false || raw.quantity >= TSOFT_UNCOUNTED_STOCK;
   return {
     provider: shop.meta.id,
     sku: raw.code,
@@ -76,7 +82,7 @@ export const toTsoftOffer = (shop: TsoftShop, raw: RawTsoftProduct, fetchedAt: s
         ? { listPriceWithVat: raw.total_base_price }
         : {}),
       inStock: raw.available ?? raw.quantity > 0,
-      ...(uncounted ? { stockNote: "the shop lists this as in stock without a count" } : {}),
+      ...(uncounted && raw.quantity > 0 ? { stockNote: "the shop lists this as in stock without a count" } : {}),
       category: [raw.category_path?.replace(/\s*>\s*$/, ""), raw.category].filter(Boolean).join(" > ") || null,
       productId: raw.id,
     },

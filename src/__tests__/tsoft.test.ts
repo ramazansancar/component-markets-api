@@ -6,6 +6,7 @@ import { HttpClient } from "../core/http.js";
 import { decodeJsString } from "../platforms/tsoft/api.js";
 import { extractProducts } from "../platforms/tsoft/index.js";
 import { direncProvider } from "../providers/direnc/index.js";
+import { eKomponentProvider } from "../providers/e-komponent/index.js";
 import { robotistanProvider } from "../providers/robotistan/index.js";
 import { OfferSchema, type ProviderModule } from "../providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
@@ -55,6 +56,18 @@ describe("T-Soft platform", () => {
     assert.equal(first!.stock, 25);
     assert.equal(first!.extra.inStock, true);
     assert.match(String(first!.extra.category), /Geliştirme Kartları > Arduino/);
+  });
+
+  it("treats e-komponent's quantity as an in-stock flag, not a count", async () => {
+    const { provider } = shopWith(eKomponentProvider, page("e-komponent-search-arduino.html"));
+    const answer = await provider.search("arduino", { limit: 3 });
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 3);
+    for (const offer of answer.offers) {
+      assert.equal(offer.stock, null);
+      assert.equal(offer.extra.inStock, true);
+      assert.ok(offer.priceBreaks[0]!.unitPriceIncVat! > offer.priceBreaks[0]!.unitPriceExVat!);
+    }
   });
 
   it("finds nothing on a page with no results", async () => {
