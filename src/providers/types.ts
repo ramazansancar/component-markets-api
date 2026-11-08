@@ -35,13 +35,31 @@ export const PriceBasisSchema = z.object({
 });
 export type PriceBasis = z.infer<typeof PriceBasisSchema>;
 
-export const PriceBreakSchema = z.object({
-  /** Unit price applies from this quantity up. */
-  quantity: z.number().int().positive(),
-  unitPrice: z.number().nonnegative(),
-  currency: currencyCode,
-});
+export const PriceBreakSchema = z
+  .object({
+    /** Unit price applies from this quantity up. */
+    quantity: z.number().int().positive(),
+    /** As the provider quotes it, on the offer's priceBasis. */
+    unitPrice: z.number().nonnegative(),
+    /** Without VAT: what a business that reclaims VAT compares. null when it cannot be known. */
+    unitPriceExVat: z.number().nonnegative().nullable(),
+    /** With VAT: what an individual pays. null when it cannot be known. */
+    unitPriceIncVat: z.number().nonnegative().nullable(),
+    currency: currencyCode,
+  })
+  .refine((price) => price.unitPriceExVat == null || price.unitPriceIncVat == null || price.unitPriceIncVat >= price.unitPriceExVat, {
+    message: "unitPriceIncVat must not be below unitPriceExVat",
+    path: ["unitPriceIncVat"],
+  });
 export type PriceBreak = z.infer<typeof PriceBreakSchema>;
+
+export const VatSchema = z.object({
+  /** Percent, e.g. 20. null when unknown. */
+  rate: z.number().nonnegative().max(100).nullable(),
+  /** provider: the provider states the rate. standard-rate: the country's standard rate, assumed. */
+  source: z.enum(["provider", "standard-rate"]).nullable(),
+});
+export type Vat = z.infer<typeof VatSchema>;
 
 export const LIFECYCLES = ["active", "nrnd", "eol", "obsolete"] as const;
 
@@ -62,6 +80,8 @@ export const OfferSchema = z.object({
   packaging: z.string().nullable(),
   /** Ascending by quantity. Empty when the provider shows no price. */
   priceBreaks: z.array(PriceBreakSchema),
+  /** The VAT rate behind unitPriceExVat / unitPriceIncVat. */
+  vat: VatSchema,
   leadTimeDays: z.number().int().nonnegative().nullable(),
   lifecycle: z.enum(LIFECYCLES).nullable(),
   datasheetUrl: z.url().nullable(),

@@ -18,6 +18,7 @@ The endpoints were found by [mert-ozkul/ozdisan-mcp](https://github.com/mert-ozk
 ## Prices and stock
 
 - Prices are guest list prices **without VAT**, in TRY. Business accounts may see different prices. (Per ozdisan-mcp, which derives it from the site's own price breakdown; checked 2026-11-08.)
+- `unitPriceExVat` is the quoted price. The list endpoint gives no VAT rate, so `unitPriceIncVat` uses Turkey's standard 20% and the offer says so with `vat.source: "standard-rate"`.
 - Price breaks, stock, minimum order quantity, order multiple, packaging and MPQ come from the list endpoint. When the site hides prices (`availability.isShowPrice: false`, seen on out-of-stock items) the `prices` field is left out of the response and the offer has no price breaks; hidden stock gives `stock: null`. A missing `prices` field on a product whose price is shown is reported as a format change.
 - `sku` is Özdisan's product code (the number ending product URLs); `mpn` is the manufacturer part number.
 - Lead time and lifecycle are only on product pages and are `null` in search results.

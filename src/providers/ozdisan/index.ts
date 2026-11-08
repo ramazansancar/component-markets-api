@@ -1,5 +1,6 @@
+import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
 import { parseEnvelope, parseItems } from "../schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../types.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../types.js";
 import { type RawCategoryNode, RawCategorySearch, RawListResponse, RawVariant } from "./api.js";
 
 export const meta: ProviderMeta = {
@@ -20,6 +21,9 @@ export const meta: ProviderMeta = {
 
 const BASE_URL = "https://www.ozdisan.com";
 const CDN_URL = "https://cdn.ozdisan.com/public";
+
+/** The list endpoint gives no VAT rate; the price-with-VAT view uses Turkey's standard rate. */
+const VAT: Vat = { rate: TR_STANDARD_VAT, source: "standard-rate" };
 
 /** Categories searched per query, most matches first. Each one is a request. */
 const MAX_CATEGORIES = 3;
@@ -72,13 +76,10 @@ export const toOffer = (raw: RawVariant, category: string[], fetchedAt: string):
     packaging: nonEmpty(raw.variantPackageType),
     priceBreaks: showPrice
       ? (raw.prices ?? [])
-          .map((price) => ({
-            quantity: price.breakQuantity,
-            unitPrice: price.price,
-            currency: (price.currencyCode ?? "TRY").toUpperCase(),
-          }))
+          .map((price) => priceBreak(price.breakQuantity, price.price, (price.currencyCode ?? "TRY").toUpperCase(), meta.priceBasis, VAT))
           .sort((a, b) => a.quantity - b.quantity)
       : [],
+    vat: VAT,
     leadTimeDays: null,
     lifecycle: null,
     datasheetUrl: datasheetUrl(raw.medias?.pdfPath),

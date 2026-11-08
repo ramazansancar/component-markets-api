@@ -46,7 +46,14 @@ describe("ozdisan", () => {
     assert.equal(first.moq, 1);
     assert.equal(first.orderMultiple, 1);
     assert.equal(first.packaging, "TAPE&REEL");
-    assert.deepEqual(first.priceBreaks[0], { quantity: 1, unitPrice: 4.97463, currency: "TRY" });
+    assert.deepEqual(first.priceBreaks[0], {
+      quantity: 1,
+      unitPrice: 4.97463,
+      unitPriceExVat: 4.97463,
+      unitPriceIncVat: 5.969556,
+      currency: "TRY",
+    });
+    assert.deepEqual(first.vat, { rate: 20, source: "standard-rate" });
     assert.equal(first.url, "https://www.ozdisan.com/p/programlanabilir-zamanlayici-ve-osilator-entegreleri-211/utc-ne555g-s08-r-502896");
     assert.equal(first.datasheetUrl, "https://cdn.ozdisan.com/public/product/assets/NE555.pdf");
     assert.deepEqual(first.priceBasis, { vat: "excluded", duties: "n/a" });

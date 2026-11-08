@@ -76,6 +76,10 @@ describe("MCP over Streamable HTTP", () => {
     const names = (await client.listTools()).tools.map((tool) => tool.name).sort();
     assert.deepEqual(names, ["part_search", "providers_list"]);
     assert.match(client.getInstructions() ?? "", /reportIssueUrl/);
+    assert.match(
+      client.getInstructions() ?? "",
+      /company that reclaims VAT compares unitPriceExVat; an individual buyer compares unitPriceIncVat/
+    );
 
     const search = text(await client.callTool({ name: "part_search", arguments: { query: "NE555" } }));
     assert.equal(search.results[0].provider, "demo");

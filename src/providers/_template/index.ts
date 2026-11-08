@@ -1,5 +1,6 @@
+import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
 import { parseEnvelope, parseItems } from "../schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../types.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../types.js";
 import { RawProduct, RawSearchResponse } from "./api.js";
 
 /**
@@ -31,6 +32,13 @@ export const meta: ProviderMeta = {
 
 const BASE_URL = "https://parts.example.com/api/v1";
 
+/**
+ * The VAT rate behind the with/without-VAT prices. Use the provider's own rate
+ * per product when it gives one ({ rate, source: "provider" }); otherwise the
+ * country's standard rate, marked as assumed.
+ */
+const VAT: Vat = { rate: TR_STANDARD_VAT, source: "standard-rate" };
+
 const nonEmpty = (value: string | null | undefined): string | null => (value?.trim() ? value.trim() : null);
 
 /** Relative links made absolute against the shop; anything unparseable becomes null. */
@@ -50,12 +58,14 @@ const toOffer = (raw: RawProduct, currency: string, fetchedAt: string): Offer =>
   manufacturer: nonEmpty(raw.brand),
   description: nonEmpty(raw.name),
   stock: raw.stock == null ? null : Math.max(0, raw.stock),
-  moq: raw.prices[0]?.qty ?? null,
+  moq: raw.prices.length ? Math.min(...raw.prices.map((price) => price.qty)) : null,
   orderMultiple: null,
   packaging: null,
+  // priceBreak fills in the price with and without VAT from the quoted one.
   priceBreaks: raw.prices
-    .map((price) => ({ quantity: price.qty, unitPrice: price.price, currency: currency.toUpperCase() }))
+    .map((price) => priceBreak(price.qty, price.price, currency.toUpperCase(), meta.priceBasis, VAT))
     .sort((a, b) => a.quantity - b.quantity),
+  vat: VAT,
   leadTimeDays: null,
   lifecycle: null,
   datasheetUrl: absolute(raw.datasheet),

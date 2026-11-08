@@ -116,15 +116,21 @@ describe("schema helpers", () => {
 
   it("checkOffers drops adapter output that breaks the contract and calls it an adapter bug", () => {
     const good = offerFor("x");
-    const badCurrency = offerFor("x", { priceBreaks: [{ quantity: 1, unitPrice: 1, currency: "tl" }] });
+    const badCurrency = offerFor("x", {
+      priceBreaks: [{ quantity: 1, unitPrice: 1, unitPriceExVat: 1, unitPriceIncVat: 1.2, currency: "tl" }],
+    });
+    const vatBelowNet = offerFor("x", {
+      priceBreaks: [{ quantity: 1, unitPrice: 2, unitPriceExVat: 2, unitPriceIncVat: 1, currency: "TRY" }],
+    });
     const missingKey = { ...offerFor("x") } as Record<string, unknown>;
     delete missingKey.stock;
     const wrongProvider = offerFor("y");
 
-    const { offers, warnings } = checkOffers("x", [good, badCurrency, missingKey, wrongProvider]);
+    const { offers, warnings } = checkOffers("x", [good, badCurrency, vatBelowNet, missingKey, wrongProvider]);
     assert.equal(offers.length, 1);
     assert.equal(warnings[0]!.code, "adapter_output_invalid");
-    assert.equal(warnings[0]!.skipped, 3);
+    assert.equal(warnings[0]!.skipped, 4);
+    assert.ok(warnings[0]!.issues.some((issue) => issue.includes("unitPriceIncVat must not be below unitPriceExVat")));
     assert.ok(warnings[0]!.issues.some((issue) => issue.startsWith("[].stock")));
     assert.ok(warnings[0]!.issues.some((issue) => issue.includes('expected "x"')));
   });

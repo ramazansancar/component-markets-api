@@ -17,9 +17,14 @@ export interface McpServerOptions {
 const BASE_INSTRUCTIONS =
   "Electronic component markets: distributors and maker shops in Turkey and worldwide. Start with " +
   "providers_list to see which providers are installed and configured, then part_search to search them in " +
-  "parallel. A provider that fails is listed with its error; the others still answer. Prices are on the " +
-  "provider's own basis - read priceBasis (VAT, duties) and shipping (warehouse country, customs model) " +
-  "before calling one offer cheaper than another. A value of null means the provider did not say. " +
+  "parallel. A provider that fails is listed with its error; the others still answer. " +
+  "VAT: every price break has unitPriceExVat (without VAT) and unitPriceIncVat (with VAT); offer.vat says " +
+  "the rate and whether the provider stated it (provider) or the country's standard rate was assumed " +
+  "(standard-rate). A company that reclaims VAT compares unitPriceExVat; an individual buyer compares " +
+  "unitPriceIncVat. Use the same one for every offer in a comparison and say which one you used; if you do " +
+  "not know whether the user buys as a company or as an individual, ask, or show both. " +
+  "Duties are separate: read priceBasis.duties and shipping (warehouse country, customs model) before " +
+  "calling an imported offer cheaper than a local one. A value of null means the provider did not say. " +
   "If a result has warnings with code provider_schema_changed, a provider changed its response format: tell " +
   "the user plainly that the provider's format (types) changed and some results may be missing, and suggest " +
   "reporting it.";
@@ -92,8 +97,9 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
       title: "Search parts",
       description:
         "Free-text or part-number search across providers in parallel. Returns each provider's offers (stock, " +
-        "price breaks, MOQ, links), providers skipped because they are not configured, and warnings when a " +
-        "provider's response format has changed.",
+        "price breaks with and without VAT, MOQ, links), providers skipped because they are not configured, and " +
+        "warnings when a provider's response format has changed. Companies compare unitPriceExVat, individuals " +
+        "unitPriceIncVat.",
       inputSchema: {
         query: z.string().min(1).max(MAX_QUERY_LENGTH).describe("Part number (e.g. NE555P) or words (e.g. DHT22 sensor module)."),
         providers: z.array(z.string().min(1)).optional().describe("Provider ids from providers_list. Default: every configured one."),
