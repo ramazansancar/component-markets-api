@@ -10,7 +10,7 @@ export const meta: ProviderMeta = {
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://robotikdevre.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
-  // Taken to be with VAT, as consumer prices in Turkey are; the shop does not say (see the guide).
+  // With VAT: prices carry no label, and the cart adds no VAT line on top of them (see the guide).
   priceBasis: { vat: "included", duties: "n/a" },
   capabilities: { search: "yes" },
   docs: "docs/providers/robotikdevre.md",

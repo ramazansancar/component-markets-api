@@ -10,7 +10,7 @@ Only the first result page is read (up to 50 products). The shop's search matche
 
 ## Prices and stock
 
-- One price per product, no quantity breaks, in TRY. Taken to be with VAT, as consumer prices in Turkey are, but the shop does not say so on product, delivery or returns pages **(verify)**. The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`).
+- One price per product, no quantity breaks, in TRY, with VAT. The shop does not label its prices, but the cart adds no VAT line on top of them (checked by adding a product to the cart, 2026-11-08). The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`).
 - Stock is the shop's count, read from the order limit (`add_to_cart.maximum`); a product in stock whose count the shop does not keep has `stock: null` and `extra.inStock: true`.
 - No manufacturer part numbers: `mpn` is `null`.
 
