@@ -2,7 +2,7 @@
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
-> **Status:** early development. The HTTP API, MCP server, provider contract and format-change checks are in place, and twenty-five Turkish providers work; more are being added. See [docs/PLAN.md](docs/PLAN.md).
+> **Status:** early development. The HTTP API, MCP server, provider contract and format-change checks are in place, and twenty-seven Turkish providers work; more are being added. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Why
 
@@ -45,6 +45,8 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `sersateknoloji` | [Sersa Teknoloji](https://www.sersateknoloji.com) | Maker shop | TR | Suggestions + product pages (IdeaSoft) | None | Count | [sersateknoloji.md](docs/providers/sersateknoloji.md) |
 | `samm` | [Samm Market](https://market.samm.com) | Distributor | TR | Storefront API (ikas) | None | Count | [samm.md](docs/providers/samm.md) |
 | `robocombo` | [Robocombo](https://robocombo.com) | Maker shop | TR | Storefront API (ikas) | None | Count | [robocombo.md](docs/providers/robocombo.md) |
+| `entegreci` | [Entegreci](https://www.entegreci.com) | Distributor | TR | Store API (WooCommerce) | None | Count, or in stock | [entegreci.md](docs/providers/entegreci.md) |
+| `robotikdevre` | [Robotik Devre](https://robotikdevre.com) | Maker shop | TR | Store API (WooCommerce) | None | Count, or in stock | [robotikdevre.md](docs/providers/robotikdevre.md) |
 
 All of them answer one search together; `GET /providers` and the MCP tool `providers_list` show the same list with each provider's shipping, customs model and price basis.
 
@@ -55,7 +57,7 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 | Platform | Shops |
 | --- | --- |
 | IdeaSoft | Modül Elektronik (search page not found, to check) |
-| WooCommerce | Entegreci, Robotik Devre, Devre Marketi |
+| WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page) |
 | OpenCart | Acil Komponent, Öztürk Elektronik |
 | Ticimax | Merter Elektronik |
 | PlatinMarket | Komponentci, Domirobot |

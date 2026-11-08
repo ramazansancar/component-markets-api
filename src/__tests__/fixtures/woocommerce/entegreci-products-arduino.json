@@ -1,0 +1,714 @@
+[
+ {
+  "id": 14676,
+  "name": "Arduino Nano 328 (Klon) &#8211; (USB Kablolu)",
+  "slug": "arduino-nano-328-klon-usb-kablolu",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://www.entegreci.com/urun/arduino-nano-328-klon-usb-kablolu/",
+  "sku": "CV0015",
+  "short_description": "<p>Arduino Nano; Atmega328 temelli bir mikrodenetleyici kartıdır.</p>",
+  "description": "<div><strong>Ürün içeriği:</strong></div>\n<ul>\n<li>Arduino&nbsp;Nano&nbsp;</li>\n<li>Mini-B Usb Kablo</li>\n</ul>\n<p>Ardui…",
+  "on_sale": false,
+  "prices": {
+   "price": "35654",
+   "regular_price": "35654",
+   "sale_price": "35654",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "TL",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "TL ",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">356,54&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">TL</span></span> <small class=\"woocommerce-price-suffix\">KDV Dahil</small>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 14679,
+    "src": "https://www.entegreci.com/wp-content/uploads/2019/04/1-7.jpg",
+    "thumbnail": "https://www.entegreci.com/wp-content/uploads/2019/04/1-7.jpg",
+    "srcset": "https://www.entegreci.com/wp-content/uploads/2019/04/1-7.jpg 384w, https://www.entegreci.com/wp-content/uploads/2019/04/1-7-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2019/04/1-7-160x160.jpg 160w",
+    "sizes": "(max-width: 384px) 100vw, 384px",
+    "thumbnail_srcset": "https://www.entegreci.com/wp-content/uploads/2019/04/1-7.jpg 384w, https://www.entegreci.com/wp-content/uploads/2019/04/1-7-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2019/04/1-7-160x160.jpg 160w",
+    "thumbnail_sizes": "(max-width: 384px) 100vw, 384px",
+    "name": "1",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 6903,
+    "name": "Geliştirme Kartları - Gömülü - MCU, DSP",
+    "slug": "gelistirme-kartlari-gomulu-mcu",
+    "link": "https://www.entegreci.com/urun-kategori/development-boards-kits-programmers/gelistirme-kartlari-gomulu-mcu/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 22115,
+    "name": "Made In China",
+    "slug": "made-in-china",
+    "link": "https://www.entegreci.com/uretici/made-in-china/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Üretici",
+    "taxonomy": "pa_uretici",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8718,
+      "name": "Made In China",
+      "slug": "made-in-china"
+     }
+    ]
+   },
+   {
+    "id": 436,
+    "name": "Board Type",
+    "taxonomy": "pa_board-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 7044,
+      "name": "Evaluation Platform",
+      "slug": "evaluation-platform"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Type",
+    "taxonomy": "pa_type-2",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 9383,
+      "name": "MCU 8-Bit",
+      "slug": "mcu-8-bit"
+     }
+    ]
+   },
+   {
+    "id": 208,
+    "name": "Core Processor",
+    "taxonomy": "pa_core-processor",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4939,
+      "name": "AVR",
+      "slug": "avr"
+     }
+    ]
+   },
+   {
+    "id": 437,
+    "name": "Operating System",
+    "taxonomy": "pa_operating-system",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6908,
+      "name": "-",
+      "slug": "6908"
+     }
+    ]
+   },
+   {
+    "id": 438,
+    "name": "Platform",
+    "taxonomy": "pa_platform",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11278,
+      "name": "Arduino Nano",
+      "slug": "arduino-nano"
+     }
+    ]
+   },
+   {
+    "id": 404,
+    "name": "Utilized IC / Part",
+    "taxonomy": "pa_utilized-ic-part",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11279,
+      "name": "ATmega328",
+      "slug": "atmega328"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "name": "Mounting Type",
+    "taxonomy": "pa_montaj-tipi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 7049,
+      "name": "Fixed",
+      "slug": "fixed"
+     }
+    ]
+   },
+   {
+    "id": 322,
+    "name": "Contents",
+    "taxonomy": "pa_contents",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6041,
+      "name": "Board(s)",
+      "slug": "boards"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 9,
+  "stock_availability": {
+   "text": "9 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “Arduino Nano 328 (Klon) &#8211; (USB Kablolu)”",
+   "url": "/wp-json/wc/store/v1/products?search=arduino&#038;per_page=4&#038;add-to-cart=14676",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 9,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ },
+ {
+  "id": 14677,
+  "name": "Arduino Nano Sensor Shield",
+  "slug": "arduino-nano-sensor-shield",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://www.entegreci.com/urun/arduino-nano-sensor-shield/",
+  "sku": "CV0018",
+  "short_description": "<p>Arduino Nano için tasarlanmış bu shield ile Arduino Nano&#8217;nun pinlerini standart shield yapısına sokarak daha ra…",
+  "description": "<div>Arduino Nano için tasarlanmış bu shield ile Arduino Nano&#8217;nun pinlerini standart shield yapısına sokarak daha …",
+  "on_sale": false,
+  "prices": {
+   "price": "15646",
+   "regular_price": "15646",
+   "sale_price": "15646",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "TL",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "TL ",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">156,46&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">TL</span></span> <small class=\"woocommerce-price-suffix\">KDV Dahil</small>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 14678,
+    "src": "https://www.entegreci.com/wp-content/uploads/2019/04/1-6.jpg",
+    "thumbnail": "https://www.entegreci.com/wp-content/uploads/2019/04/1-6.jpg",
+    "srcset": "https://www.entegreci.com/wp-content/uploads/2019/04/1-6.jpg 384w, https://www.entegreci.com/wp-content/uploads/2019/04/1-6-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2019/04/1-6-160x160.jpg 160w",
+    "sizes": "(max-width: 384px) 100vw, 384px",
+    "thumbnail_srcset": "https://www.entegreci.com/wp-content/uploads/2019/04/1-6.jpg 384w, https://www.entegreci.com/wp-content/uploads/2019/04/1-6-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2019/04/1-6-160x160.jpg 160w",
+    "thumbnail_sizes": "(max-width: 384px) 100vw, 384px",
+    "name": "1",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 7401,
+    "name": "Geliştirme Kartları - Harici Kartlar",
+    "slug": "gelistirme-kartlari-harici-kartlar",
+    "link": "https://www.entegreci.com/urun-kategori/development-boards-kits-programmers/gelistirme-kartlari-harici-kartlar/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 22115,
+    "name": "Made In China",
+    "slug": "made-in-china",
+    "link": "https://www.entegreci.com/uretici/made-in-china/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Üretici",
+    "taxonomy": "pa_uretici",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8718,
+      "name": "Made In China",
+      "slug": "made-in-china"
+     }
+    ]
+   },
+   {
+    "id": 438,
+    "name": "Platform",
+    "taxonomy": "pa_platform",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11280,
+      "name": "Gravity",
+      "slug": "gravity"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Type",
+    "taxonomy": "pa_type-2",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11281,
+      "name": "Connectivity",
+      "slug": "connectivity"
+     }
+    ]
+   },
+   {
+    "id": 141,
+    "name": "Function",
+    "taxonomy": "pa_function",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11282,
+      "name": "GPIO",
+      "slug": "gpio"
+     }
+    ]
+   },
+   {
+    "id": 404,
+    "name": "Utilized IC / Part",
+    "taxonomy": "pa_utilized-ic-part",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6536,
+      "name": "-",
+      "slug": "6536"
+     }
+    ]
+   },
+   {
+    "id": 322,
+    "name": "Contents",
+    "taxonomy": "pa_contents",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6041,
+      "name": "Board(s)",
+      "slug": "boards"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 4,
+  "stock_availability": {
+   "text": "4 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “Arduino Nano Sensor Shield”",
+   "url": "/wp-json/wc/store/v1/products?search=arduino&#038;per_page=4&#038;add-to-cart=14677",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 4,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ },
+ {
+  "id": 14659,
+  "name": "Arduino Sensör Seti &#8211; Arduino Uyumlu 37-in-1 Sensör",
+  "slug": "arduino-sensor-seti-arduino-uyumlu-37-in-1-sensor",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://www.entegreci.com/urun/arduino-sensor-seti-arduino-uyumlu-37-in-1-sensor/",
+  "sku": "CV0003",
+  "short_description": "<p>DIY projeleri için eşsiz bir seçenek.</p>",
+  "description": "<div>Arduino uno ve diğer tüm board&#8217;larla kullanabileceğiniz içerisinde çeşit çeşit sensör ve devre modülleri bula…",
+  "on_sale": false,
+  "prices": {
+   "price": "99292",
+   "regular_price": "99292",
+   "sale_price": "99292",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "TL",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "TL ",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">992,92&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">TL</span></span> <small class=\"woocommerce-price-suffix\">KDV Dahil</small>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 14660,
+    "src": "https://www.entegreci.com/wp-content/uploads/2019/04/1-1.jpg",
+    "thumbnail": "https://www.entegreci.com/wp-content/uploads/2019/04/1-1.jpg",
+    "srcset": "https://www.entegreci.com/wp-content/uploads/2019/04/1-1.jpg 600w, https://www.entegreci.com/wp-content/uploads/2019/04/1-1-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2019/04/1-1-160x160.jpg 160w",
+    "sizes": "(max-width: 600px) 100vw, 600px",
+    "thumbnail_srcset": "https://www.entegreci.com/wp-content/uploads/2019/04/1-1.jpg 600w, https://www.entegreci.com/wp-content/uploads/2019/04/1-1-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2019/04/1-1-160x160.jpg 160w",
+    "thumbnail_sizes": "(max-width: 600px) 100vw, 600px",
+    "name": "1",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 11128,
+    "name": "Eğitici Setler",
+    "slug": "egitici-setler",
+    "link": "https://www.entegreci.com/urun-kategori/maker-diy-egitici-urunler/egitici-setler/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 665,
+    "name": "Kit Type",
+    "taxonomy": "pa_kit-type",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11272,
+      "name": "Starter Kit",
+      "slug": "starter-kit"
+     }
+    ]
+   },
+   {
+    "id": 458,
+    "name": "Main Purpose",
+    "taxonomy": "pa_main-purpose",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11712,
+      "name": "Sensor Kit",
+      "slug": "sensor-kit"
+     }
+    ]
+   },
+   {
+    "id": 666,
+    "name": "Interconnect System",
+    "taxonomy": "pa_interconnect-system",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11713,
+      "name": "-",
+      "slug": "11713"
+     }
+    ]
+   },
+   {
+    "id": 668,
+    "name": "Suggested Programming Environment",
+    "taxonomy": "pa_suggested-programming-envi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11714,
+      "name": "-",
+      "slug": "11714"
+     }
+    ]
+   },
+   {
+    "id": 404,
+    "name": "Utilized IC / Part",
+    "taxonomy": "pa_utilized-ic-part",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6536,
+      "name": "-",
+      "slug": "6536"
+     }
+    ]
+   },
+   {
+    "id": 667,
+    "name": "Included MCU/MPU Board(s)",
+    "taxonomy": "pa_included-mcu-mpu-boards",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 11715,
+      "name": "-",
+      "slug": "11715"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "1 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “Arduino Sensör Seti &#8211; Arduino Uyumlu 37-in-1 Sensör”",
+   "url": "/wp-json/wc/store/v1/products?search=arduino&#038;per_page=4&#038;add-to-cart=14659",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 1,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ },
+ {
+  "id": 14476,
+  "name": "KY-008 Arduino Lazer Sensör Modülü",
+  "slug": "ky-008-arduino-lazer-sensor-modulu",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://www.entegreci.com/urun/ky-008-arduino-lazer-sensor-modulu/",
+  "sku": "CV0002",
+  "short_description": "<p>ARDUINO ACCES. LASER SENSOR MODULE</p>",
+  "description": "<p>Arduino gibi platformlarda kullanabileceğiniz pratik lazer modülüdür. Karşılık olarak LDR ile devre kurularak hırsız …",
+  "on_sale": false,
+  "prices": {
+   "price": "4076",
+   "regular_price": "4076",
+   "sale_price": "4076",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "TL",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "TL ",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">40,76&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">TL</span></span> <small class=\"woocommerce-price-suffix\">KDV Dahil</small>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 14477,
+    "src": "https://www.entegreci.com/wp-content/uploads/2019/03/ky-008.jpg",
+    "thumbnail": "https://www.entegreci.com/wp-content/uploads/2019/03/ky-008.jpg",
+    "srcset": "https://www.entegreci.com/wp-content/uploads/2019/03/ky-008.jpg 500w, https://www.entegreci.com/wp-content/uploads/2019/03/ky-008-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2019/03/ky-008-160x160.jpg 160w",
+    "sizes": "(max-width: 500px) 100vw, 500px",
+    "thumbnail_srcset": "https://www.entegreci.com/wp-content/uploads/2019/03/ky-008.jpg 500w, https://www.entegreci.com/wp-content/uploads/2019/03/ky-008-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2019/03/ky-008-160x160.jpg 160w",
+    "thumbnail_sizes": "(max-width: 500px) 100vw, 500px",
+    "name": "ky-008",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 7401,
+    "name": "Geliştirme Kartları - Harici Kartlar",
+    "slug": "gelistirme-kartlari-harici-kartlar",
+    "link": "https://www.entegreci.com/urun-kategori/development-boards-kits-programmers/gelistirme-kartlari-harici-kartlar/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 22060,
+    "name": "IMRAD",
+    "slug": "imrad",
+    "link": "https://www.entegreci.com/uretici/imrad/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Üretici",
+    "taxonomy": "pa_uretici",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 10880,
+      "name": "IMRAD",
+      "slug": "imrad"
+     }
+    ]
+   },
+   {
+    "id": 438,
+    "name": "Platform",
+    "taxonomy": "pa_platform",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 10881,
+      "name": "Arduino",
+      "slug": "arduino"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Type",
+    "taxonomy": "pa_type-2",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 10821,
+      "name": "Sensor",
+      "slug": "sensor"
+     }
+    ]
+   },
+   {
+    "id": 141,
+    "name": "Function",
+    "taxonomy": "pa_function",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4929,
+      "name": "-",
+      "slug": "4929"
+     }
+    ]
+   },
+   {
+    "id": 404,
+    "name": "Utilized IC / Part",
+    "taxonomy": "pa_utilized-ic-part",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6536,
+      "name": "-",
+      "slug": "6536"
+     }
+    ]
+   },
+   {
+    "id": 322,
+    "name": "Contents",
+    "taxonomy": "pa_contents",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 6041,
+      "name": "Board(s)",
+      "slug": "boards"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 9,
+  "stock_availability": {
+   "text": "9 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “KY-008 Arduino Lazer Sensör Modülü”",
+   "url": "/wp-json/wc/store/v1/products?search=arduino&#038;per_page=4&#038;add-to-cart=14476",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 9,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ }
+]

@@ -1,0 +1,262 @@
+[
+ {
+  "id": 7419,
+  "name": "NE555N",
+  "slug": "ne555n",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://www.entegreci.com/urun/ne555n/",
+  "sku": "CV2-1-3",
+  "short_description": "<p>IC OSC SINGLE TIMER 500KHZ 8-DIP</p>",
+  "description": "<p>555 Type, Timer/Oscillator (Single) IC 500kHz 8-DIP</p>",
+  "on_sale": false,
+  "prices": {
+   "price": "601",
+   "regular_price": "601",
+   "sale_price": "601",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "TL",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "TL ",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">6,01&nbsp;<span class=\"woocommerce-Price-currencySymbol\" dir=\"auto\">TL</span></span> <small class=\"woocommerce-price-suffix\">KDV Dahil</small>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 11747,
+    "src": "https://www.entegreci.com/wp-content/uploads/2017/02/8-pdip.jpg",
+    "thumbnail": "https://www.entegreci.com/wp-content/uploads/2017/02/8-pdip.jpg",
+    "srcset": "https://www.entegreci.com/wp-content/uploads/2017/02/8-pdip.jpg 640w, https://www.entegreci.com/wp-content/uploads/2017/02/8-pdip-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2017/02/8-pdip-160x160.jpg 160w",
+    "sizes": "(max-width: 640px) 100vw, 640px",
+    "thumbnail_srcset": "https://www.entegreci.com/wp-content/uploads/2017/02/8-pdip.jpg 640w, https://www.entegreci.com/wp-content/uploads/2017/02/8-pdip-320x320.jpg 320w, https://www.entegreci.com/wp-content/uploads/2017/02/8-pdip-160x160.jpg 160w",
+    "thumbnail_sizes": "(max-width: 640px) 100vw, 640px",
+    "name": "8-DIP (0.300&#8243;, 7.62mm) &#8211; 8-pdip 8dip 8 dip 8 dip-8 pdip-8 8-dip",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 5413,
+    "name": "Saat/Zamanlama - Programlanabilir Zamanlayıcılar ve Osilatörler",
+    "slug": "clock-timing-programmable-timers-and-oscillators",
+    "link": "https://www.entegreci.com/urun-kategori/integrated-circuits-ics/clock-timing-programmable-timers-and-oscillators/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 13385,
+    "name": "555N",
+    "slug": "555n",
+    "link": "https://www.entegreci.com/urun-etiketi/555n/"
+   },
+   {
+    "id": 13383,
+    "name": "NE 555",
+    "slug": "ne-555",
+    "link": "https://www.entegreci.com/urun-etiketi/ne-555/"
+   },
+   {
+    "id": 13382,
+    "name": "NE555",
+    "slug": "ne555",
+    "link": "https://www.entegreci.com/urun-etiketi/ne555/"
+   },
+   {
+    "id": 13384,
+    "name": "NE555N",
+    "slug": "ne555n",
+    "link": "https://www.entegreci.com/urun-etiketi/ne555n/"
+   }
+  ],
+  "brands": [
+   {
+    "id": 22115,
+    "name": "Made In China",
+    "slug": "made-in-china",
+    "link": "https://www.entegreci.com/uretici/made-in-china/"
+   }
+  ],
+  "attributes": [
+   {
+    "id": 1,
+    "name": "Üretici",
+    "taxonomy": "pa_uretici",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 8718,
+      "name": "Made In China",
+      "slug": "made-in-china"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Type",
+    "taxonomy": "pa_type-2",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5414,
+      "name": "555 Type, Timer/Oscillator (Single)",
+      "slug": "555-type-timer-oscillator-single"
+     }
+    ]
+   },
+   {
+    "id": 302,
+    "name": "Count",
+    "taxonomy": "pa_count",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5415,
+      "name": "-",
+      "slug": "5415"
+     }
+    ]
+   },
+   {
+    "id": 303,
+    "name": "Frequency",
+    "taxonomy": "pa_frequency",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5418,
+      "name": "500kHz",
+      "slug": "500khz"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "Voltage - Supply",
+    "taxonomy": "pa_voltage-supply",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5469,
+      "name": "4.5 V ~ 16 V",
+      "slug": "4-5-v-16-v"
+     }
+    ]
+   },
+   {
+    "id": 62,
+    "name": "Current - Supply",
+    "taxonomy": "pa_current-supply",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5470,
+      "name": "10mA",
+      "slug": "10ma"
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "name": "Operating Temperature",
+    "taxonomy": "pa_operating-temperature",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4461,
+      "name": "0°C ~ 70°C",
+      "slug": "0c-70c"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "name": "Mounting Type",
+    "taxonomy": "pa_montaj-tipi",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4476,
+      "name": "Through Hole",
+      "slug": "through-hole"
+     }
+    ]
+   },
+   {
+    "id": 11,
+    "name": "Package / Case",
+    "taxonomy": "pa_package-case",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4694,
+      "name": "8-DIP (0.300\", 7.62mm)",
+      "slug": "8-dip-0-300-7-62mm"
+     }
+    ]
+   },
+   {
+    "id": 50,
+    "name": "Supplier Device Package",
+    "taxonomy": "pa_supplier-device-package",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 4730,
+      "name": "8-DIP",
+      "slug": "8-dip"
+     }
+    ]
+   },
+   {
+    "id": 64,
+    "name": "Base Part Number",
+    "taxonomy": "pa_base-part-number",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 5471,
+      "name": "NE555",
+      "slug": "ne555"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "643 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "0",
+   "width": "0",
+   "height": "0"
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “NE555N”",
+   "url": "/wp-json/wc/store/v1/products?search=ne555&#038;per_page=5&#038;add-to-cart=7419",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 643,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ }
+]

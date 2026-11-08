@@ -1,0 +1,592 @@
+[
+ {
+  "id": 5738,
+  "name": "TTP229 16 Kanal Dijital Dokunmatik Sensör Modülü",
+  "slug": "ttp229-16-kanal-dijital-dokunmatik-sensor-modulu",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://robotikdevre.com/product/ttp229-16-kanal-dijital-dokunmatik-sensor-modulu/",
+  "sku": "T1315",
+  "short_description": "<p>Projelerinize tuş girişi eklemenizi sağlayan TTP229 16 Kanal Dijital Dokunmatik Sensör Modülü.</p>",
+  "description": "<p>Projelerinize tuş girişi eklemenizi sağlayan TTP229 16 Kanal Dijital Dokunmatik Sensör Modülü.</p>\n<p>Şifre girişi, m…",
+  "on_sale": false,
+  "prices": {
+   "price": "8410",
+   "regular_price": "8410",
+   "sale_price": "8410",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₺",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#8378;</span>84.10</span></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 5737,
+    "src": "https://robotikdevre.com/wp-content/uploads/2026/08/1779.jpg",
+    "thumbnail": "https://robotikdevre.com/wp-content/uploads/2026/08/1779-300x300.jpg",
+    "srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/1779.jpg 540w, https://robotikdevre.com/wp-content/uploads/2026/08/1779-300x300.jpg 300w, https://robotikdevre.com/wp-content/uploads/2026/08/1779-150x150.jpg 150w, https://robotikdevre.com/wp-content/uploads/2026/08/1779-100x100.jpg 100w",
+    "sizes": "(max-width: 540px) 100vw, 540px",
+    "thumbnail_srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/1779-300x300.jpg 300w, https://robotikdevre.com/wp-content/uploads/2026/08/1779-150x150.jpg 150w, https://robotikdevre.com/wp-content/uploads/2026/08/1779-100x100.jpg 100w, https://robotikdevre.com/wp-content/uploads/2026/08/1779.jpg 540w",
+    "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+    "name": "1779.jpg",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 225,
+    "name": "Elektronik Komponent",
+    "slug": "elektronik-komponent",
+    "link": "https://robotikdevre.com/product-category/elektronik-komponent/"
+   },
+   {
+    "id": 759,
+    "name": "Keypad (Tuş Takımı)",
+    "slug": "keypad-tus-takimi",
+    "link": "https://robotikdevre.com/product-category/elektronik-komponent/keypad-tus-takimi/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "25 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “TTP229 16 Kanal Dijital Dokunmatik Sensör Modülü”",
+   "url": "/wp-json/wc/store/v1/products?search=sens%C3%B6r&#038;per_page=5&#038;add-to-cart=5738",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 25,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ },
+ {
+  "id": 5568,
+  "name": "Arduino için IO Genişletme Shield &#8211; Sensör Shield V5.0",
+  "slug": "arduino-icin-io-genisletme-shield-sensor-shield-v5-0",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://robotikdevre.com/product/arduino-icin-io-genisletme-shield-sensor-shield-v5-0/",
+  "sku": "ARD-SHD-1103",
+  "short_description": "",
+  "description": "<p data-start=\"194\" data-end=\"416\"><strong data-start=\"194\" data-end=\"247\">Arduino IO Genişletme Shield &#8211; Sensör S…",
+  "on_sale": false,
+  "prices": {
+   "price": "9720",
+   "regular_price": "9720",
+   "sale_price": "9720",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₺",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#8378;</span>97.20</span></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 5566,
+    "src": "https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K.jpg",
+    "thumbnail": "https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K-300x300.jpg",
+    "srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K.jpg 540w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K-300x300.jpg 300w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K-150x150.jpg 150w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K-100x100.jpg 100w",
+    "sizes": "(max-width: 540px) 100vw, 540px",
+    "thumbnail_srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K-300x300.jpg 300w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K-150x150.jpg 150w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K-100x100.jpg 100w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K.jpg 540w",
+    "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+    "name": "arduino-icin-io-genisletme-shield-sensor-shield-v50-arduino-gelistirme-kartlari-878-83-K.jpg",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 228,
+    "name": "Arduino",
+    "slug": "arduino",
+    "link": "https://robotikdevre.com/product-category/arduino/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 675,
+    "name": "analog pin",
+    "slug": "analog-pin",
+    "link": "https://robotikdevre.com/product-tag/analog-pin/"
+   },
+   {
+    "id": 500,
+    "name": "arduino",
+    "slug": "arduino",
+    "link": "https://robotikdevre.com/product-tag/arduino/"
+   },
+   {
+    "id": 665,
+    "name": "arduino genişletme kartı",
+    "slug": "arduino-genisletme-karti",
+    "link": "https://robotikdevre.com/product-tag/arduino-genisletme-karti/"
+   },
+   {
+    "id": 666,
+    "name": "arduino io genişletme shield",
+    "slug": "arduino-io-genisletme-shield",
+    "link": "https://robotikdevre.com/product-tag/arduino-io-genisletme-shield/"
+   },
+   {
+    "id": 678,
+    "name": "arduino modül",
+    "slug": "arduino-modul",
+    "link": "https://robotikdevre.com/product-tag/arduino-modul/"
+   },
+   {
+    "id": 667,
+    "name": "arduino sensör shield v5",
+    "slug": "arduino-sensor-shield-v5",
+    "link": "https://robotikdevre.com/product-tag/arduino-sensor-shield-v5/"
+   },
+   {
+    "id": 429,
+    "name": "arduino shield",
+    "slug": "arduino-shield",
+    "link": "https://robotikdevre.com/product-tag/arduino-shield/"
+   },
+   {
+    "id": 670,
+    "name": "arduino uno sensör shield",
+    "slug": "arduino-uno-sensor-shield",
+    "link": "https://robotikdevre.com/product-tag/arduino-uno-sensor-shield/"
+   },
+   {
+    "id": 430,
+    "name": "arduino uno shield",
+    "slug": "arduino-uno-shield",
+    "link": "https://robotikdevre.com/product-tag/arduino-uno-shield/"
+   },
+   {
+    "id": 676,
+    "name": "dijital pin",
+    "slug": "dijital-pin",
+    "link": "https://robotikdevre.com/product-tag/dijital-pin/"
+   },
+   {
+    "id": 390,
+    "name": "diy elektronik",
+    "slug": "diy-elektronik",
+    "link": "https://robotikdevre.com/product-tag/diy-elektronik/"
+   },
+   {
+    "id": 679,
+    "name": "eğitim seti",
+    "slug": "egitim-seti",
+    "link": "https://robotikdevre.com/product-tag/egitim-seti/"
+   },
+   {
+    "id": 617,
+    "name": "elektronik modül",
+    "slug": "elektronik-modul",
+    "link": "https://robotikdevre.com/product-tag/elektronik-modul/"
+   },
+   {
+    "id": 664,
+    "name": "genişletme kartı",
+    "slug": "genisletme-karti",
+    "link": "https://robotikdevre.com/product-tag/genisletme-karti/"
+   },
+   {
+    "id": 677,
+    "name": "gnd vcc sinyal",
+    "slug": "gnd-vcc-sinyal",
+    "link": "https://robotikdevre.com/product-tag/gnd-vcc-sinyal/"
+   },
+   {
+    "id": 663,
+    "name": "io genişletme",
+    "slug": "io-genisletme",
+    "link": "https://robotikdevre.com/product-tag/io-genisletme/"
+   },
+   {
+    "id": 533,
+    "name": "io shield",
+    "slug": "io-shield",
+    "link": "https://robotikdevre.com/product-tag/io-shield/"
+   },
+   {
+    "id": 673,
+    "name": "modül bağlantı kartı",
+    "slug": "modul-baglanti-karti",
+    "link": "https://robotikdevre.com/product-tag/modul-baglanti-karti/"
+   },
+   {
+    "id": 674,
+    "name": "pin genişletme",
+    "slug": "pin-genisletme",
+    "link": "https://robotikdevre.com/product-tag/pin-genisletme/"
+   },
+   {
+    "id": 591,
+    "name": "prototipleme kartı",
+    "slug": "prototipleme-karti",
+    "link": "https://robotikdevre.com/product-tag/prototipleme-karti/"
+   },
+   {
+    "id": 546,
+    "name": "robotik shield",
+    "slug": "robotik-shield",
+    "link": "https://robotikdevre.com/product-tag/robotik-shield/"
+   },
+   {
+    "id": 587,
+    "name": "sensör kartı",
+    "slug": "sensor-karti",
+    "link": "https://robotikdevre.com/product-tag/sensor-karti/"
+   },
+   {
+    "id": 532,
+    "name": "sensör shield",
+    "slug": "sensor-shield",
+    "link": "https://robotikdevre.com/product-tag/sensor-shield/"
+   },
+   {
+    "id": 668,
+    "name": "sensor shield v5.0",
+    "slug": "sensor-shield-v5-0",
+    "link": "https://robotikdevre.com/product-tag/sensor-shield-v5-0/"
+   },
+   {
+    "id": 672,
+    "name": "servo bağlantı kartı",
+    "slug": "servo-baglanti-karti",
+    "link": "https://robotikdevre.com/product-tag/servo-baglanti-karti/"
+   },
+   {
+    "id": 671,
+    "name": "servo shield",
+    "slug": "servo-shield",
+    "link": "https://robotikdevre.com/product-tag/servo-shield/"
+   },
+   {
+    "id": 524,
+    "name": "shield",
+    "slug": "shield",
+    "link": "https://robotikdevre.com/product-tag/shield/"
+   },
+   {
+    "id": 669,
+    "name": "v5.0 shield",
+    "slug": "v5-0-shield",
+    "link": "https://robotikdevre.com/product-tag/v5-0-shield/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "50 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “Arduino için IO Genişletme Shield &#8211; Sensör Shield V5.0”",
+   "url": "/wp-json/wc/store/v1/products?search=sens%C3%B6r&#038;per_page=5&#038;add-to-cart=5568",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 50,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ },
+ {
+  "id": 5547,
+  "name": "Arduino XBee ve IO Genişleme Shieldi &#8211; XBEE Sensör Shield V5",
+  "slug": "arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://robotikdevre.com/product/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5/",
+  "sku": "Aİ-XBEE-5",
+  "short_description": "",
+  "description": "<p class=\"isSelectedEnd\">Arduino XBee ve IO Genişleme Shieldi, Arduino projelerinde dijital/analog giriş çıkışları geniş…",
+  "on_sale": false,
+  "prices": {
+   "price": "18296",
+   "regular_price": "18296",
+   "sale_price": "18296",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₺",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#8378;</span>182.96</span></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 5545,
+    "src": "https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K.webp",
+    "thumbnail": "https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K-300x300.webp",
+    "srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K.webp 540w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K-300x300.webp 300w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K-150x150.webp 150w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K-100x100.webp 100w",
+    "sizes": "(max-width: 540px) 100vw, 540px",
+    "thumbnail_srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K-300x300.webp 300w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K-150x150.webp 150w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K-100x100.webp 100w, https://robotikdevre.com/wp-content/uploads/2026/08/arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K.webp 540w",
+    "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+    "name": "arduino-xbee-ve-io-genisleme-shieldi-xbee-sensor-shield-v5-arduino-shield-1490-11-K.webp",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 228,
+    "name": "Arduino",
+    "slug": "arduino",
+    "link": "https://robotikdevre.com/product-category/arduino/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 550,
+    "name": "apc220",
+    "slug": "apc220",
+    "link": "https://robotikdevre.com/product-tag/apc220/"
+   },
+   {
+    "id": 541,
+    "name": "apc220 shield",
+    "slug": "apc220-shield",
+    "link": "https://robotikdevre.com/product-tag/apc220-shield/"
+   },
+   {
+    "id": 500,
+    "name": "arduino",
+    "slug": "arduino",
+    "link": "https://robotikdevre.com/product-tag/arduino/"
+   },
+   {
+    "id": 535,
+    "name": "arduino genişleme kartı",
+    "slug": "arduino-genisleme-karti",
+    "link": "https://robotikdevre.com/product-tag/arduino-genisleme-karti/"
+   },
+   {
+    "id": 544,
+    "name": "arduino haberleşme kartı",
+    "slug": "arduino-haberlesme-karti",
+    "link": "https://robotikdevre.com/product-tag/arduino-haberlesme-karti/"
+   },
+   {
+    "id": 538,
+    "name": "arduino io shield",
+    "slug": "arduino-io-shield",
+    "link": "https://robotikdevre.com/product-tag/arduino-io-shield/"
+   },
+   {
+    "id": 545,
+    "name": "arduino modül shield",
+    "slug": "arduino-modul-shield",
+    "link": "https://robotikdevre.com/product-tag/arduino-modul-shield/"
+   },
+   {
+    "id": 539,
+    "name": "arduino sensör kartı",
+    "slug": "arduino-sensor-karti",
+    "link": "https://robotikdevre.com/product-tag/arduino-sensor-karti/"
+   },
+   {
+    "id": 429,
+    "name": "arduino shield",
+    "slug": "arduino-shield",
+    "link": "https://robotikdevre.com/product-tag/arduino-shield/"
+   },
+   {
+    "id": 531,
+    "name": "arduino xbee shield",
+    "slug": "arduino-xbee-shield",
+    "link": "https://robotikdevre.com/product-tag/arduino-xbee-shield/"
+   },
+   {
+    "id": 534,
+    "name": "genişleme shield",
+    "slug": "genisleme-shield",
+    "link": "https://robotikdevre.com/product-tag/genisleme-shield/"
+   },
+   {
+    "id": 551,
+    "name": "i2c",
+    "slug": "i2c",
+    "link": "https://robotikdevre.com/product-tag/i2c/"
+   },
+   {
+    "id": 542,
+    "name": "i2c shield",
+    "slug": "i2c-shield",
+    "link": "https://robotikdevre.com/product-tag/i2c-shield/"
+   },
+   {
+    "id": 533,
+    "name": "io shield",
+    "slug": "io-shield",
+    "link": "https://robotikdevre.com/product-tag/io-shield/"
+   },
+   {
+    "id": 546,
+    "name": "robotik shield",
+    "slug": "robotik-shield",
+    "link": "https://robotikdevre.com/product-tag/robotik-shield/"
+   },
+   {
+    "id": 549,
+    "name": "rs485",
+    "slug": "rs485",
+    "link": "https://robotikdevre.com/product-tag/rs485/"
+   },
+   {
+    "id": 540,
+    "name": "rs485 shield",
+    "slug": "rs485-shield",
+    "link": "https://robotikdevre.com/product-tag/rs485-shield/"
+   },
+   {
+    "id": 552,
+    "name": "sd kart",
+    "slug": "sd-kart",
+    "link": "https://robotikdevre.com/product-tag/sd-kart/"
+   },
+   {
+    "id": 543,
+    "name": "sd kart shield",
+    "slug": "sd-kart-shield",
+    "link": "https://robotikdevre.com/product-tag/sd-kart-shield/"
+   },
+   {
+    "id": 548,
+    "name": "sensör",
+    "slug": "sensor",
+    "link": "https://robotikdevre.com/product-tag/sensor/"
+   },
+   {
+    "id": 532,
+    "name": "sensör shield",
+    "slug": "sensor-shield",
+    "link": "https://robotikdevre.com/product-tag/sensor-shield/"
+   },
+   {
+    "id": 553,
+    "name": "servo",
+    "slug": "servo",
+    "link": "https://robotikdevre.com/product-tag/servo/"
+   },
+   {
+    "id": 524,
+    "name": "shield",
+    "slug": "shield",
+    "link": "https://robotikdevre.com/product-tag/shield/"
+   },
+   {
+    "id": 547,
+    "name": "xbee",
+    "slug": "xbee",
+    "link": "https://robotikdevre.com/product-tag/xbee/"
+   },
+   {
+    "id": 536,
+    "name": "xbee sensör shield",
+    "slug": "xbee-sensor-shield",
+    "link": "https://robotikdevre.com/product-tag/xbee-sensor-shield/"
+   },
+   {
+    "id": 537,
+    "name": "xbee sensör shield v5",
+    "slug": "xbee-sensor-shield-v5",
+    "link": "https://robotikdevre.com/product-tag/xbee-sensor-shield-v5/"
+   },
+   {
+    "id": 530,
+    "name": "xbee shield",
+    "slug": "xbee-shield",
+    "link": "https://robotikdevre.com/product-tag/xbee-shield/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "5 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “Arduino XBee ve IO Genişleme Shieldi &#8211; XBEE Sensör Shield V5”",
+   "url": "/wp-json/wc/store/v1/products?search=sens%C3%B6r&#038;per_page=5&#038;add-to-cart=5547",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 5,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ }
+]

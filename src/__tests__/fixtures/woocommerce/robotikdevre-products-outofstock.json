@@ -1,0 +1,424 @@
+[
+ {
+  "id": 5613,
+  "name": "ESP32 WiFi Bluetooth Geliştirme Kartı &#8211; 38 Pin",
+  "slug": "esp32-wifi-bluetooth-gelistirme-karti-38-pin",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://robotikdevre.com/product/esp32-wifi-bluetooth-gelistirme-karti-38-pin/",
+  "sku": "EKT-ESP-1106",
+  "short_description": "",
+  "description": "<p class=\"isSelectedEnd\"><strong>ESP32 WiFi Bluetooth Geliştirme Kartı</strong>, IoT, robotik, otomasyon ve kablosuz hab…",
+  "on_sale": false,
+  "prices": {
+   "price": "38878",
+   "regular_price": "38878",
+   "sale_price": "38878",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₺",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#8378;</span>388.78</span></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 5611,
+    "src": "https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K.webp",
+    "thumbnail": "https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K-300x300.webp",
+    "srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K.webp 540w, https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K-300x300.webp 300w, https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K-150x150.webp 150w, https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K-100x100.webp 100w",
+    "sizes": "(max-width: 540px) 100vw, 540px",
+    "thumbnail_srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K-300x300.webp 300w, https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K-150x150.webp 150w, https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K-100x100.webp 100w, https://robotikdevre.com/wp-content/uploads/2026/08/esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K.webp 540w",
+    "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+    "name": "esp32-wifi-bluetooth-gelistirme-karti-38-pin-nodemcu-esp-1116-94-K.webp",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 689,
+    "name": "NodeMCU &amp; ESP",
+    "slug": "nodemcu-esp",
+    "link": "https://robotikdevre.com/product-category/elektronik-kartlar/nodemcu-esp/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 727,
+    "name": "38 pin esp32",
+    "slug": "38-pin-esp32",
+    "link": "https://robotikdevre.com/product-tag/38-pin-esp32/"
+   },
+   {
+    "id": 741,
+    "name": "akıllı ev",
+    "slug": "akilli-ev",
+    "link": "https://robotikdevre.com/product-tag/akilli-ev/"
+   },
+   {
+    "id": 732,
+    "name": "arduino esp32",
+    "slug": "arduino-esp32",
+    "link": "https://robotikdevre.com/product-tag/arduino-esp32/"
+   },
+   {
+    "id": 730,
+    "name": "bluetooth geliştirme kartı",
+    "slug": "bluetooth-gelistirme-karti",
+    "link": "https://robotikdevre.com/product-tag/bluetooth-gelistirme-karti/"
+   },
+   {
+    "id": 735,
+    "name": "devkit esp32",
+    "slug": "devkit-esp32",
+    "link": "https://robotikdevre.com/product-tag/devkit-esp32/"
+   },
+   {
+    "id": 569,
+    "name": "elektronik kart",
+    "slug": "elektronik-kart",
+    "link": "https://robotikdevre.com/product-tag/elektronik-kart/"
+   },
+   {
+    "id": 724,
+    "name": "esp32",
+    "slug": "esp32",
+    "link": "https://robotikdevre.com/product-tag/esp32/"
+   },
+   {
+    "id": 728,
+    "name": "esp32 38 pin",
+    "slug": "esp32-38-pin",
+    "link": "https://robotikdevre.com/product-tag/esp32-38-pin/"
+   },
+   {
+    "id": 733,
+    "name": "esp32 arduino",
+    "slug": "esp32-arduino",
+    "link": "https://robotikdevre.com/product-tag/esp32-arduino/"
+   },
+   {
+    "id": 736,
+    "name": "esp32 devkit",
+    "slug": "esp32-devkit",
+    "link": "https://robotikdevre.com/product-tag/esp32-devkit/"
+   },
+   {
+    "id": 725,
+    "name": "esp32 kart",
+    "slug": "esp32-kart",
+    "link": "https://robotikdevre.com/product-tag/esp32-kart/"
+   },
+   {
+    "id": 726,
+    "name": "esp32 modül",
+    "slug": "esp32-modul",
+    "link": "https://robotikdevre.com/product-tag/esp32-modul/"
+   },
+   {
+    "id": 565,
+    "name": "geliştirme kartı",
+    "slug": "gelistirme-karti",
+    "link": "https://robotikdevre.com/product-tag/gelistirme-karti/"
+   },
+   {
+    "id": 737,
+    "name": "iot kartı",
+    "slug": "iot-karti",
+    "link": "https://robotikdevre.com/product-tag/iot-karti/"
+   },
+   {
+    "id": 738,
+    "name": "iot modül",
+    "slug": "iot-modul",
+    "link": "https://robotikdevre.com/product-tag/iot-modul/"
+   },
+   {
+    "id": 742,
+    "name": "kablosuz haberleşme",
+    "slug": "kablosuz-haberlesme",
+    "link": "https://robotikdevre.com/product-tag/kablosuz-haberlesme/"
+   },
+   {
+    "id": 564,
+    "name": "mikrodenetleyici",
+    "slug": "mikrodenetleyici",
+    "link": "https://robotikdevre.com/product-tag/mikrodenetleyici/"
+   },
+   {
+    "id": 739,
+    "name": "mqtt",
+    "slug": "mqtt",
+    "link": "https://robotikdevre.com/product-tag/mqtt/"
+   },
+   {
+    "id": 734,
+    "name": "nodemcu esp32",
+    "slug": "nodemcu-esp32",
+    "link": "https://robotikdevre.com/product-tag/nodemcu-esp32/"
+   },
+   {
+    "id": 568,
+    "name": "robotik kart",
+    "slug": "robotik-kart",
+    "link": "https://robotikdevre.com/product-tag/robotik-kart/"
+   },
+   {
+    "id": 261,
+    "name": "robotikdepo",
+    "slug": "robotikdepo",
+    "link": "https://robotikdevre.com/product-tag/robotikdepo/"
+   },
+   {
+    "id": 740,
+    "name": "web server",
+    "slug": "web-server",
+    "link": "https://robotikdevre.com/product-tag/web-server/"
+   },
+   {
+    "id": 731,
+    "name": "wifi bluetooth kart",
+    "slug": "wifi-bluetooth-kart",
+    "link": "https://robotikdevre.com/product-tag/wifi-bluetooth-kart/"
+   },
+   {
+    "id": 729,
+    "name": "wifi geliştirme kartı",
+    "slug": "wifi-gelistirme-karti",
+    "link": "https://robotikdevre.com/product-tag/wifi-gelistirme-karti/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": 0,
+  "stock_availability": {
+   "text": "Stokta yok",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Devamını oku",
+   "description": "&ldquo;ESP32 WiFi Bluetooth Geliştirme Kartı &#8211; 38 Pin&rdquo; hakkında daha fazla bilgi edinin",
+   "url": "https://robotikdevre.com/product/esp32-wifi-bluetooth-gelistirme-karti-38-pin/",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 9999,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ },
+ {
+  "id": 5610,
+  "name": "NodeMCU V3 ESP8266 Geliştirme Kartı &#8211; CH340",
+  "slug": "nodemcu-v3-esp8266-gelistirme-karti-ch340",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://robotikdevre.com/product/nodemcu-v3-esp8266-gelistirme-karti-ch340/",
+  "sku": "T1366",
+  "short_description": "",
+  "description": "<p><!-- NodeMCU V3 ESP8266 Geliştirme Kartı (CH340) ürün açıklaması – T-Soft açıklama alanına HTML modunda yapıştır.    …",
+  "on_sale": false,
+  "prices": {
+   "price": "17724",
+   "regular_price": "17724",
+   "sale_price": "17724",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ".",
+   "currency_thousand_separator": ",",
+   "currency_prefix": "₺",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"electro-price\"><span class=\"woocommerce-Price-amount amount\"><span class=\"woocommerce-Price-currencySymbol\">&#8378;</span>177.24</span></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 5609,
+    "src": "https://robotikdevre.com/wp-content/uploads/2026/08/1885.jpg",
+    "thumbnail": "https://robotikdevre.com/wp-content/uploads/2026/08/1885-300x300.jpg",
+    "srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/1885.jpg 540w, https://robotikdevre.com/wp-content/uploads/2026/08/1885-300x300.jpg 300w, https://robotikdevre.com/wp-content/uploads/2026/08/1885-150x150.jpg 150w, https://robotikdevre.com/wp-content/uploads/2026/08/1885-100x100.jpg 100w",
+    "sizes": "(max-width: 540px) 100vw, 540px",
+    "thumbnail_srcset": "https://robotikdevre.com/wp-content/uploads/2026/08/1885-300x300.jpg 300w, https://robotikdevre.com/wp-content/uploads/2026/08/1885-150x150.jpg 150w, https://robotikdevre.com/wp-content/uploads/2026/08/1885-100x100.jpg 100w, https://robotikdevre.com/wp-content/uploads/2026/08/1885.jpg 540w",
+    "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+    "name": "1885.jpg",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 689,
+    "name": "NodeMCU &amp; ESP",
+    "slug": "nodemcu-esp",
+    "link": "https://robotikdevre.com/product-category/elektronik-kartlar/nodemcu-esp/"
+   }
+  ],
+  "tags": [
+   {
+    "id": 715,
+    "name": "ch340 nodemcu",
+    "slug": "ch340-nodemcu",
+    "link": "https://robotikdevre.com/product-tag/ch340-nodemcu/"
+   },
+   {
+    "id": 714,
+    "name": "esp8266 ch340",
+    "slug": "esp8266-ch340",
+    "link": "https://robotikdevre.com/product-tag/esp8266-ch340/"
+   },
+   {
+    "id": 710,
+    "name": "esp8266 geliştirme kartı",
+    "slug": "esp8266-gelistirme-karti",
+    "link": "https://robotikdevre.com/product-tag/esp8266-gelistirme-karti/"
+   },
+   {
+    "id": 709,
+    "name": "esp8266 nodemcu",
+    "slug": "esp8266-nodemcu",
+    "link": "https://robotikdevre.com/product-tag/esp8266-nodemcu/"
+   },
+   {
+    "id": 712,
+    "name": "esp8266 wifi kartı",
+    "slug": "esp8266-wifi-karti",
+    "link": "https://robotikdevre.com/product-tag/esp8266-wifi-karti/"
+   },
+   {
+    "id": 718,
+    "name": "esp8266 wifi modül",
+    "slug": "esp8266-wifi-modul",
+    "link": "https://robotikdevre.com/product-tag/esp8266-wifi-modul/"
+   },
+   {
+    "id": 720,
+    "name": "gpio esp8266",
+    "slug": "gpio-esp8266",
+    "link": "https://robotikdevre.com/product-tag/gpio-esp8266/"
+   },
+   {
+    "id": 716,
+    "name": "lolin nodemcu",
+    "slug": "lolin-nodemcu",
+    "link": "https://robotikdevre.com/product-tag/lolin-nodemcu/"
+   },
+   {
+    "id": 722,
+    "name": "lua nodemcu",
+    "slug": "lua-nodemcu",
+    "link": "https://robotikdevre.com/product-tag/lua-nodemcu/"
+   },
+   {
+    "id": 719,
+    "name": "micro usb esp8266",
+    "slug": "micro-usb-esp8266",
+    "link": "https://robotikdevre.com/product-tag/micro-usb-esp8266/"
+   },
+   {
+    "id": 721,
+    "name": "mqtt esp8266",
+    "slug": "mqtt-esp8266",
+    "link": "https://robotikdevre.com/product-tag/mqtt-esp8266/"
+   },
+   {
+    "id": 708,
+    "name": "nodemcu esp8266",
+    "slug": "nodemcu-esp8266",
+    "link": "https://robotikdevre.com/product-tag/nodemcu-esp8266/"
+   },
+   {
+    "id": 711,
+    "name": "nodemcu geliştirme kartı",
+    "slug": "nodemcu-gelistirme-karti",
+    "link": "https://robotikdevre.com/product-tag/nodemcu-gelistirme-karti/"
+   },
+   {
+    "id": 717,
+    "name": "nodemcu lolin v3",
+    "slug": "nodemcu-lolin-v3",
+    "link": "https://robotikdevre.com/product-tag/nodemcu-lolin-v3/"
+   },
+   {
+    "id": 706,
+    "name": "nodemcu v3",
+    "slug": "nodemcu-v3",
+    "link": "https://robotikdevre.com/product-tag/nodemcu-v3/"
+   },
+   {
+    "id": 707,
+    "name": "nodemcu v3 ch340",
+    "slug": "nodemcu-v3-ch340",
+    "link": "https://robotikdevre.com/product-tag/nodemcu-v3-ch340/"
+   },
+   {
+    "id": 723,
+    "name": "nodemcu v3 esp8266",
+    "slug": "nodemcu-v3-esp8266",
+    "link": "https://robotikdevre.com/product-tag/nodemcu-v3-esp8266/"
+   },
+   {
+    "id": 713,
+    "name": "nodemcu wifi board",
+    "slug": "nodemcu-wifi-board",
+    "link": "https://robotikdevre.com/product-tag/nodemcu-wifi-board/"
+   }
+  ],
+  "brands": [],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": false,
+  "is_on_backorder": false,
+  "low_stock_remaining": 0,
+  "stock_availability": {
+   "text": "Stokta yok",
+   "class": "out-of-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Devamını oku",
+   "description": "&ldquo;NodeMCU V3 ESP8266 Geliştirme Kartı &#8211; CH340&rdquo; hakkında daha fazla bilgi edinin",
+   "url": "https://robotikdevre.com/product/nodemcu-v3-esp8266-gelistirme-karti-ch340/",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 9999,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ }
+]
