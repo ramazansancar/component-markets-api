@@ -1,0 +1,260 @@
+{
+ "data": {
+  "searchProducts": {
+   "count": 12,
+   "results": [
+    {
+     "id": "0c5079f6-6f92-4918-9228-96f008c7e2e5",
+     "name": "Arduino® Uno R4 Wifi",
+     "brand": {
+      "name": "Arduino"
+     },
+     "categories": [
+      {
+       "name": "Arduino Kartları"
+      }
+     ],
+     "metaData": {
+      "slug": "arduino-uno-r4-wifi-3340"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "af55abda-04c3-49ed-99c3-a32986001818",
+       "sku": "2311010001",
+       "barcodeList": [
+        "2071239033068"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 2110.5,
+         "discountPrice": null,
+         "priceListId": null
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 2,
+         "stockLocationId": "b3307e8f-2a69-4918-b891-f02c43cbaabe"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fb0cfeab-c3fb-40e8-bac6-5ddb9c337b1e",
+     "name": "Arduino UNO Rev3 - Orijinal",
+     "brand": {
+      "name": "Arduino"
+     },
+     "categories": [
+      {
+       "name": "Arduino Kartları"
+      }
+     ],
+     "metaData": {
+      "slug": "orijinal-arduino-uno-r3"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "3643f677-85ca-40d8-aabf-34f43a0a2452",
+       "sku": "1604110006",
+       "barcodeList": [
+        "2071103310264"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 1899.5,
+         "discountPrice": null,
+         "priceListId": null
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 24,
+         "stockLocationId": "b3307e8f-2a69-4918-b891-f02c43cbaabe"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "be1e396d-9937-4713-a1c0-e89b24bbfb0b",
+     "name": "Arduino® UNO R4 Minima",
+     "brand": {
+      "name": "Arduino"
+     },
+     "categories": [
+      {
+       "name": "Arduino Kartları"
+      }
+     ],
+     "metaData": {
+      "slug": "arduino-uno-r4-minima-3341"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "5a27436c-3ad7-4645-bb6c-d229e23f1e93",
+       "sku": "2311010002",
+       "barcodeList": [
+        "2071239033075"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 1507.5,
+         "discountPrice": null,
+         "priceListId": null
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 2,
+         "stockLocationId": "b3307e8f-2a69-4918-b891-f02c43cbaabe"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b20965d8-3fc0-496c-b8f9-78c05e9b7719",
+     "name": "Arduino Tabanlı UNO RFID Başlangıç Seti",
+     "brand": {
+      "name": "Robocombo"
+     },
+     "categories": [
+      {
+       "name": "RFID ve NFC Modülleri"
+      },
+      {
+       "name": "Arduino Setleri"
+      }
+     ],
+     "metaData": {
+      "slug": "arduino-uno-rfid-baslangic-seti-2875"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "06b18bfd-a108-4874-bfdf-14293423d31f",
+       "sku": "2303010002",
+       "barcodeList": [
+        "2071239029306"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 1411.5,
+         "discountPrice": 1327,
+         "priceListId": null
+        }
+       ],
+       "stocks": []
+      }
+     ]
+    },
+    {
+     "id": "e3324fd6-8a8f-4189-a21b-6b4da1f3cf18",
+     "name": "Arduino Uyumlu UNO R3 Koruyucu Kutu",
+     "brand": {
+      "name": "Robocombo"
+     },
+     "categories": [
+      {
+       "name": "Muhafaza Kutuları"
+      }
+     ],
+     "metaData": {
+      "slug": "arduino-uno-r3-koruyucu-kutu"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "63583d04-4018-4ade-b8aa-3c5256d1042b",
+       "sku": "1604260022",
+       "barcodeList": [
+        "2071230000236"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 60.5,
+         "discountPrice": null,
+         "priceListId": null
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 488,
+         "stockLocationId": "b3307e8f-2a69-4918-b891-f02c43cbaabe"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "538f941d-ae6e-4d84-bb2e-bbba42668c97",
+     "name": "Arduino Uyumlu Uno Koruyucu (3D Printer Çıktısı)",
+     "brand": {
+      "name": "Robocombo"
+     },
+     "categories": [
+      {
+       "name": "Muhafaza Kutuları"
+      }
+     ],
+     "metaData": {
+      "slug": "arduino-uno-koruyucu-3d-printer-ciktisi"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "38ab612d-6cfa-4260-b4ff-3bd7496fd9f4",
+       "sku": "1701010005",
+       "barcodeList": [
+        "2071128612787"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 24,
+         "discountPrice": null,
+         "priceListId": null
+        }
+       ],
+       "stocks": []
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

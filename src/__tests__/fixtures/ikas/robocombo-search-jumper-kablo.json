@@ -1,0 +1,199 @@
+{
+ "data": {
+  "searchProducts": {
+   "count": 21,
+   "results": [
+    {
+     "id": "5fbe5512-3fb3-4eab-a423-5022321a242f",
+     "name": "Jumper Seti - 240 ADET",
+     "brand": {
+      "name": "Robocombo"
+     },
+     "categories": [
+      {
+       "name": "Elektronik Kartlar"
+      },
+      {
+       "name": "Araç ve Gereç Setleri"
+      },
+      {
+       "name": "Arduino Setleri"
+      },
+      {
+       "name": "Jumper Kablolar"
+      }
+     ],
+     "metaData": {
+      "slug": "jumper-seti"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "8896dd2a-4278-4020-9633-e3ba3853faa6",
+       "sku": "1801010016",
+       "barcodeList": [
+        "2071176017435"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 271.5,
+         "discountPrice": null,
+         "priceListId": null
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 86,
+         "stockLocationId": "b3307e8f-2a69-4918-b891-f02c43cbaabe"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "51879570-34cc-4041-99b1-9d8539b24a03",
+     "name": "10 Pin Jumper Kablo Dişi Dişi (20cm)",
+     "brand": {
+      "name": "Robocombo"
+     },
+     "categories": [
+      {
+       "name": "Araç ve Gereç Setleri"
+      },
+      {
+       "name": "Jumper Kablolar"
+      }
+     ],
+     "metaData": {
+      "slug": "10lu-disi-disi-jumper-kablo-20cm"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "b4f26227-40ce-4437-b384-93d649cb7b27",
+       "sku": "1601010241",
+       "barcodeList": [
+        "2071114711401"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 15.5,
+         "discountPrice": null,
+         "priceListId": null
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 9,
+         "stockLocationId": "b3307e8f-2a69-4918-b891-f02c43cbaabe"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "0968c401-b915-4b68-8f19-6e466e09ed83",
+     "name": "10 Pin Jumper Kablo Dişi Erkek (20cm)",
+     "brand": {
+      "name": "Robocombo"
+     },
+     "categories": [
+      {
+       "name": "Araç ve Gereç Setleri"
+      },
+      {
+       "name": "Jumper Kablolar"
+      }
+     ],
+     "metaData": {
+      "slug": "10lu-disi-erkek-jumper-kablo-20cm"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "df692333-c048-4810-ac76-3c920997eb64",
+       "sku": "1602010001",
+       "barcodeList": [
+        "2071113311268"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 15.5,
+         "discountPrice": null,
+         "priceListId": null
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 151,
+         "stockLocationId": "b3307e8f-2a69-4918-b891-f02c43cbaabe"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "151fcdda-3933-4055-89e7-ae8a35ab088c",
+     "name": "10 Pin Jumper Kablo Erkek Erkek (20cm)",
+     "brand": {
+      "name": "Robocombo"
+     },
+     "categories": [
+      {
+       "name": "Araç ve Gereç Setleri"
+      },
+      {
+       "name": "Jumper Kablolar"
+      }
+     ],
+     "metaData": {
+      "slug": "10-lu-erkek-erkek-jumper-kablo-20cm"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "6b903685-8e5e-405b-a417-eaf87c3459d1",
+       "sku": "1710240013",
+       "barcodeList": [
+        "2071126512577"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": false,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 15.5,
+         "discountPrice": null,
+         "priceListId": null
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 0,
+         "stockLocationId": "b3307e8f-2a69-4918-b891-f02c43cbaabe"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

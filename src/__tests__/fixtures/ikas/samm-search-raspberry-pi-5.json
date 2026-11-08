@@ -1,0 +1,254 @@
+{
+ "data": {
+  "searchProducts": {
+   "count": 163,
+   "results": [
+    {
+     "id": "d579bbae-f2f0-4982-ac82-da953f081292",
+     "name": "Raspberry Pi 500",
+     "brand": {
+      "name": "Raspberry Pi"
+     },
+     "categories": [
+      {
+       "name": "Raspberry Pi Modeller"
+      }
+     ],
+     "metaData": {
+      "slug": "raspberry-pi-500"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "11ff6157-4973-48ee-a744-593a2f11bbf2",
+       "sku": "MP03147",
+       "barcodeList": [
+        "5056561804248"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": null,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 255.24,
+         "discountPrice": null,
+         "priceListId": null
+        },
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 12798.067513595111,
+         "discountPrice": null,
+         "priceListId": "e587ef45-0673-4015-9e1f-ea2c55026ee3"
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 25,
+         "stockLocationId": "bb3f9dfc-0e20-4507-ab2e-4557ad0309ff"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1a3e0f9f-bbbc-47ef-b49e-9cf1e44609bd",
+     "name": "Raspberry Pi SSD 512GB",
+     "brand": {
+      "name": "Raspberry Pi"
+     },
+     "categories": [
+      {
+       "name": "Hafıza Kartları"
+      }
+     ],
+     "metaData": {
+      "slug": "raspberry-pi-ssd-512gb"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "b80db487-7253-45e0-8253-d04ce59efc14",
+       "sku": "MP03040",
+       "barcodeList": [
+        "SAMM1002585"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": null,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 113.4,
+         "discountPrice": null,
+         "priceListId": null
+        },
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 5686.02435371292,
+         "discountPrice": null,
+         "priceListId": "e587ef45-0673-4015-9e1f-ea2c55026ee3"
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 0,
+         "stockLocationId": "bb3f9dfc-0e20-4507-ab2e-4557ad0309ff"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "54556bd1-3693-44e2-9b52-5a818de6a0e0",
+     "name": "Raspberry Pi Zero W",
+     "brand": {
+      "name": "Raspberry Pi"
+     },
+     "categories": [
+      {
+       "name": "Raspberry Pi Modeller"
+      }
+     ],
+     "metaData": {
+      "slug": "raspberry-pi-zero-w"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "34b0a253-5a6c-49a0-8867-582209e04d47",
+       "sku": "MP00244",
+       "barcodeList": [
+        "5056561800288"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": null,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 19.2,
+         "discountPrice": null,
+         "priceListId": null
+        },
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 962.7131180889598,
+         "discountPrice": null,
+         "priceListId": "e587ef45-0673-4015-9e1f-ea2c55026ee3"
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 0,
+         "stockLocationId": "bb3f9dfc-0e20-4507-ab2e-4557ad0309ff"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "e08eed9a-5771-451d-9932-528689d171fc",
+     "name": "Raspberry Pi Zero WH",
+     "brand": {
+      "name": "Raspberry Pi"
+     },
+     "categories": [
+      {
+       "name": "Raspberry Pi Modeller"
+      }
+     ],
+     "metaData": {
+      "slug": "raspberry-pi-zero-wh"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "10bf37ce-6193-4611-98e6-1e1faca46243",
+       "sku": "MP00364",
+       "barcodeList": [
+        "5056561800295"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": null,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 20.4,
+         "discountPrice": null,
+         "priceListId": null
+        },
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 1022.8826879695199,
+         "discountPrice": null,
+         "priceListId": "e587ef45-0673-4015-9e1f-ea2c55026ee3"
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 0,
+         "stockLocationId": "bb3f9dfc-0e20-4507-ab2e-4557ad0309ff"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a5cd3132-de48-41fc-86a6-1c59e6eb42ba",
+     "name": "Raspberry Pi Pico WH",
+     "brand": {
+      "name": "Raspberry Pi"
+     },
+     "categories": [
+      {
+       "name": "Raspberry Pi Modeller"
+      }
+     ],
+     "metaData": {
+      "slug": "raspberry-pi-pico-wh"
+     },
+     "productVariantTypes": [],
+     "variants": [
+      {
+       "id": "8d5e1897-036c-4085-b6c5-695a1a6032fa",
+       "sku": "MP02115",
+       "barcodeList": [
+        "5056561800196"
+       ],
+       "isActive": true,
+       "deleted": false,
+       "sellIfOutOfStock": null,
+       "variantValues": [],
+       "prices": [
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 10.32,
+         "discountPrice": null,
+         "priceListId": null
+        },
+        {
+         "currencyCode": "TRY",
+         "sellPrice": 517.458300972816,
+         "discountPrice": null,
+         "priceListId": "e587ef45-0673-4015-9e1f-ea2c55026ee3"
+        }
+       ],
+       "stocks": [
+        {
+         "stockCount": 128,
+         "stockLocationId": "bb3f9dfc-0e20-4507-ab2e-4557ad0309ff"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

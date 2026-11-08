@@ -1,0 +1,20 @@
+import { createIkasProvider } from "../../platforms/ikas/index.js";
+import type { ProviderMeta } from "../types.js";
+
+export const meta: ProviderMeta = {
+  id: "samm",
+  name: "Samm Market",
+  homepage: "https://market.samm.com",
+  kind: "distributor",
+  access: "public-endpoints",
+  env: [],
+  storefronts: [{ country: "TR", currency: "TRY", url: "https://market.samm.com" }],
+  shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
+  // ikas shows prices with VAT; the price without VAT is worked out at the standard rate.
+  priceBasis: { vat: "included", duties: "n/a" },
+  capabilities: { search: "yes" },
+  docs: "docs/providers/samm.md",
+  contract: { query: "raspberry pi" },
+};
+
+export const sammProvider = createIkasProvider({ meta, baseUrl: "https://market.samm.com" });

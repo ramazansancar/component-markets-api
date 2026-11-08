@@ -4,6 +4,7 @@ Many shops run on the same e-commerce platform (T-Soft, ikas, Ticimax, IdeaSoft,
 
 - `tsoft/`: T-Soft storefronts, read from the search result page's embedded product data. Used by Robotistan, Direnç.net and seven more shops. A T-Soft shop is a provider of a few lines: `createTsoftProvider({ meta, baseUrl })`.
 - `ideasoft/`: IdeaSoft storefronts. Their themes differ from shop to shop, so the search result page is not read; a search takes the search box's suggestion list (`/catalog/search`, JSON with stock, up to ten products) and then the product pages of the best matching ones, where the platform declares each product's prices for the shop's scripts (`pageParams`). `createIdeasoftProvider({ meta, baseUrl })`.
-- Planned: `ikas/` (Samm Market, Robocombo), WooCommerce, OpenCart, Ticimax, PlatinMarket.
+- `ikas/`: ikas storefronts (Next.js). Products come from the platform's storefront GraphQL API, asked the way the shop's theme asks it: the public client settings (API key, storefront, routing, sales channel, price list) are read from a page of the shop and kept for 12 hours, then `searchProducts` returns results in relevance order with every variant's stock and prices. `createIkasProvider({ meta, baseUrl })`.
+- Planned: WooCommerce, OpenCart, Ticimax, PlatinMarket.
 
 Platform adapters follow the same rules as providers: raw responses are described with zod schemas and parsed with `parseEnvelope` / `parseItems` from `src/providers/schema.ts`, so a platform update shows up as a format-change warning instead of wrong data.
