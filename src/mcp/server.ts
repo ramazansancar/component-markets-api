@@ -1,0 +1,141 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+import { errorBody } from "../core/errors.js";
+import { REPO_URL, SERVICE_NAME } from "../core/project.js";
+import { Redactor } from "../core/redact.js";
+import { VERSION } from "../core/version.js";
+import { MAX_QUERY_LENGTH, MAX_SEARCH_LIMIT, type Service } from "../service/service.js";
+import { createMcpLogger } from "./logger.js";
+
+type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean };
+
+export interface McpServerOptions {
+  /** Relay tool-call log lines to the HTTP server. Off when the HTTP server is the one serving MCP. */
+  relayLogs?: boolean;
+}
+
+const BASE_INSTRUCTIONS =
+  "Electronic component markets: distributors and maker shops in Turkey and worldwide. Start with " +
+  "providers_list to see which providers are installed and configured, then part_search to search them in " +
+  "parallel. A provider that fails is listed with its error; the others still answer. Prices are on the " +
+  "provider's own basis - read priceBasis (VAT, duties) and shipping (warehouse country, customs model) " +
+  "before calling one offer cheaper than another. A value of null means the provider did not say. " +
+  "If a result has warnings with code provider_schema_changed, a provider changed its response format: tell " +
+  "the user plainly that the provider's format (types) changed and some results may be missing, and suggest " +
+  "reporting it.";
+
+const REPORT_WITH_TOOL =
+  " issue_report can file that report: call it first with dryRun true, show the user the title and body, and " +
+  "only with the user's explicit yes call it again with dryRun false. If it finds an existing issue, point the " +
+  "user to that one instead.";
+
+const REPORT_BY_LINK = ` Give the user the warning's reportIssueUrl, a pre-filled issue on ${REPO_URL}.`;
+
+/**
+ * The MCP face of the service: the same operations as the HTTP API, as tools.
+ *
+ * Results are JSON text. Failures come back as `isError` results carrying the
+ * same error body the HTTP API returns, rather than thrown, so the model sees
+ * the reason and can act on it instead of seeing a generic tool failure.
+ */
+export const createMcpServer = (service: Service, options: McpServerOptions = {}): McpServer => {
+  const { config } = service;
+  const redactor = new Redactor(config.secrets);
+  const logger = createMcpLogger(config, { relay: options.relayLogs ?? true });
+  const canReport = service.issues.enabled();
+
+  const server = new McpServer(
+    { name: SERVICE_NAME, version: VERSION },
+    { instructions: BASE_INSTRUCTIONS + (canReport ? REPORT_WITH_TOOL : REPORT_BY_LINK) }
+  );
+
+  const ok = (value: unknown): ToolResult => ({
+    content: [{ type: "text", text: JSON.stringify(value, null, 2) }],
+  });
+
+  const fail = (error: unknown): ToolResult => {
+    const body = errorBody(error);
+    body.error.message = redactor.redact(body.error.message);
+    return { content: [{ type: "text", text: JSON.stringify(body, null, 2) }], isError: true };
+  };
+
+  /** Runs a handler, turning thrown errors into isError results. */
+  const safely =
+    <A extends Record<string, unknown>>(handler: (args: A) => Promise<unknown> | unknown) =>
+    async (args: A): Promise<ToolResult> => {
+      try {
+        return ok(await handler(args));
+      } catch (error) {
+        return fail(error);
+      }
+    };
+
+  server.registerTool(
+    "providers_list",
+    {
+      title: "List providers",
+      description:
+        "Installed providers: whether each is configured, which environment variables it needs, where it ships " +
+        "from and to, its customs model and what its prices include.",
+      inputSchema: {},
+      annotations: { readOnlyHint: true, openWorldHint: false },
+    },
+    logger.wrap(
+      "providers_list",
+      safely(() => service.providers())
+    )
+  );
+
+  server.registerTool(
+    "part_search",
+    {
+      title: "Search parts",
+      description:
+        "Free-text or part-number search across providers in parallel. Returns each provider's offers (stock, " +
+        "price breaks, MOQ, links), providers skipped because they are not configured, and warnings when a " +
+        "provider's response format has changed.",
+      inputSchema: {
+        query: z.string().min(1).max(MAX_QUERY_LENGTH).describe("Part number (e.g. NE555P) or words (e.g. DHT22 sensor module)."),
+        providers: z.array(z.string().min(1)).optional().describe("Provider ids from providers_list. Default: every configured one."),
+        limit: z.number().int().min(1).max(MAX_SEARCH_LIMIT).optional().describe("Most offers per provider, default 10."),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    logger.wrap(
+      "part_search",
+      safely(({ query, providers, limit }: { query: string; providers?: string[]; limit?: number }) =>
+        service.search({ query, providers, limit })
+      )
+    )
+  );
+
+  if (canReport) {
+    server.registerTool(
+      "issue_report",
+      {
+        title: "Report a provider format change",
+        description:
+          `Files an issue on ${REPO_URL} for a provider_schema_changed warning, under the GitHub account of the ` +
+          "configured token. dryRun defaults to true: it returns the title and body and any open issue with the same " +
+          "title, and files nothing. Show that to the user and call again with dryRun false only after they agree. " +
+          "When an open issue already exists, nothing new is filed.",
+        inputSchema: {
+          provider: z.string().min(1).describe("The warning's provider."),
+          subject: z.string().min(1).max(100).describe("The warning's subject."),
+          issues: z.array(z.string().min(1)).min(1).max(20).describe("The warning's issues, as given."),
+          note: z.string().max(2000).optional().describe("Optional context from the user, such as what they searched for."),
+          dryRun: z.boolean().optional().describe("Default true. False files the issue."),
+        },
+        annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+      },
+      logger.wrap(
+        "issue_report",
+        safely((args: { provider: string; subject: string; issues: string[]; note?: string; dryRun?: boolean }) =>
+          service.issues.report(args)
+        )
+      )
+    );
+  }
+
+  return server;
+};
