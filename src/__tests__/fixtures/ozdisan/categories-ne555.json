@@ -1,0 +1,106 @@
+{
+  "totalCount": 27,
+  "categories": [
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "name": "Elektronik Komponentler",
+      "slug": "elektronik-komponentler-1",
+      "sequenceId": 1,
+      "level": 1,
+      "productCount": 25,
+      "subCategories": [
+        {
+          "id": "00000000-0000-0000-0000-000000000072",
+          "name": "Entegre Devreler (IC'ler)",
+          "slug": "entegre-devreler-icler-9",
+          "sequenceId": 9,
+          "level": 2,
+          "productCount": 25,
+          "subCategories": [
+            {
+              "id": "00000000-0000-0000-0000-000000000073",
+              "name": "Zamanlama Entegreleri",
+              "slug": "zamanlama-entegreleri-51",
+              "sequenceId": 51,
+              "level": 3,
+              "productCount": 25,
+              "subCategories": [
+                {
+                  "id": "00000000-0000-0000-0000-000000000078",
+                  "name": "Programlanabilir Zamanlayıcı ve Osilatör Entegreleri",
+                  "slug": "programlanabilir-zamanlayici-ve-osilator-entegreleri-211",
+                  "sequenceId": 211,
+                  "level": 4,
+                  "productCount": 25,
+                  "subCategories": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000001a8a",
+      "name": "Maker & IoT Ürünleri",
+      "slug": "maker-and-iot-urunleri-3",
+      "sequenceId": 3,
+      "level": 1,
+      "productCount": 2,
+      "subCategories": [
+        {
+          "id": "00000000-0000-0000-0000-000000001a90",
+          "name": "Arduino",
+          "slug": "arduino-132",
+          "sequenceId": 132,
+          "level": 2,
+          "productCount": 1,
+          "subCategories": [
+            {
+              "id": "00000000-0000-0000-0000-0000000029b3",
+              "name": "Arduino Sensörleri ve Modülleri",
+              "slug": "arduino-sensorleri-ve-modulleri-613",
+              "sequenceId": 613,
+              "level": 3,
+              "productCount": 1,
+              "subCategories": []
+            }
+          ]
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000001acb",
+          "name": "Maker Araç ve Gereçleri",
+          "slug": "maker-arac-ve-gerecleri-134",
+          "sequenceId": 134,
+          "level": 2,
+          "productCount": 1,
+          "subCategories": [
+            {
+              "id": "00000000-0000-0000-0000-000000001ade",
+              "name": "Maker Aksesuarları",
+              "slug": "maker-aksesuarlari-618",
+              "sequenceId": 618,
+              "level": 3,
+              "productCount": 1,
+              "subCategories": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "manufacturers": [
+    {
+      "value": "01000000-0a81-0a58-3ab7-08dd4770eb0c",
+      "label": "DIODES"
+    },
+    {
+      "value": "01000000-0a81-0a58-4aed-08dd4770cd0f",
+      "label": "HTC"
+    },
+    {
+      "value": "01000000-0a81-0a58-98ae-08dd4770c80d",
+      "label": "ONS"
+    }
+  ]
+}

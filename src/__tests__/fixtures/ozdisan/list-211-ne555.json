@@ -1,0 +1,258 @@
+{
+  "variantList": {
+    "pageNumber": 1,
+    "pageSize": 5,
+    "totalCount": 25,
+    "totalPages": 5,
+    "data": [
+      {
+        "id": "01000000-0a81-0a58-ac60-08dda83653f6",
+        "productId": "01000000-0a81-0a58-ac07-08dda83653f6",
+        "mainCategoryId": "00000000-0000-0000-0000-000000000078",
+        "variantPackageType": "TAPE&REEL",
+        "variantPricingType": "PRC_QTY",
+        "packagingOptions": [
+          "Tape & Reel (TR)",
+          "Cut & Tape (CT)",
+          "Özdisan Reel (OR)"
+        ],
+        "erpRefId": "502896",
+        "sku": "NE555G-S08-R",
+        "fullPath": "programlanabilir-zamanlayici-ve-osilator-entegreleri-211/utc-ne555g-s08-r-502896",
+        "sequenceId": 211,
+        "referenceCode": "Variant-1872910",
+        "description": "IC-555 SINGLE TIMER SMD SOP8 UTC",
+        "isSpecial": false,
+        "isFeatured": false,
+        "upcomingStock": 0,
+        "isDiscounted": false,
+        "customerDiscountApplied": false,
+        "isFixedPrice": false,
+        "isRohs": true,
+        "requiresInstallation": false,
+        "discountRate": 0,
+        "isProject": false,
+        "quantity": 1,
+        "totalPrice": 4.97,
+        "availability": {
+          "mpq": 2500,
+          "minimumOrderQuantity": 1,
+          "orderQuantityMultiplier": 1,
+          "totalStock": 16293,
+          "isDiscountAllowed": false,
+          "isShowPrice": true,
+          "isShowStock": true,
+          "requiresDocument": false
+        },
+        "manufacturer": {
+          "id": "01000000-0a81-0a58-c6a8-08dd4770dcff",
+          "name": "UTC",
+          "slug": "utc"
+        },
+        "properties": [
+          {
+            "id": "00000000-0000-0000-0000-000000002607",
+            "key": "Features",
+            "value": "Single Timer",
+            "convertedValue": 0
+          },
+          {
+            "id": "00000000-0000-0000-0000-0000000026c8",
+            "key": "Function",
+            "value": "Timer",
+            "convertedValue": 0
+          }
+        ],
+        "tags": [],
+        "medias": {
+          "pdfPath": "NE555.pdf",
+          "imagePath": "https://cdn.ozdisan.com/public/product/assets/SOP8.jpg"
+        },
+        "prices": [
+          {
+            "breakQuantity": 1,
+            "price": 4.97463,
+            "listingPrice": 4.97463,
+            "currencyCode": "TRY"
+          },
+          {
+            "breakQuantity": 12500,
+            "price": 3.54322,
+            "listingPrice": 3.54322,
+            "currencyCode": "TRY"
+          }
+        ],
+        "categories": [],
+        "isSimilar": false,
+        "isSubstitute": false,
+        "isConcomitant": false,
+        "isParametric": false
+      },
+      {
+        "id": "01000000-0a81-0a58-cd61-08dda83dec2d",
+        "productId": "01000000-0a81-0a58-cd07-08dda83dec2d",
+        "mainCategoryId": "00000000-0000-0000-0000-000000000078",
+        "variantPackageType": "BOX",
+        "variantPricingType": "PRC_QTY",
+        "packagingOptions": [
+          "BOX"
+        ],
+        "erpRefId": "732394",
+        "sku": "NE555PSR",
+        "fullPath": "programlanabilir-zamanlayici-ve-osilator-entegreleri-211/texas-ne555psr-732394",
+        "sequenceId": 211,
+        "referenceCode": "Variant-2065617",
+        "description": "IC OSC SINGLE TIMER 100KHZ 8SO",
+        "isSpecial": false,
+        "isFeatured": false,
+        "upcomingStock": 0,
+        "isDiscounted": false,
+        "customerDiscountApplied": false,
+        "isFixedPrice": false,
+        "isRohs": true,
+        "requiresInstallation": false,
+        "discountRate": 0,
+        "isProject": false,
+        "quantity": 1,
+        "totalPrice": 26.05,
+        "availability": {
+          "mpq": 2000,
+          "minimumOrderQuantity": 1,
+          "orderQuantityMultiplier": 1,
+          "totalStock": 9468,
+          "isDiscountAllowed": false,
+          "isShowPrice": true,
+          "isShowStock": true,
+          "requiresDocument": false
+        },
+        "manufacturer": {
+          "id": "01000000-0a81-0a58-1d2e-08dd4770c8cb",
+          "name": "TEXAS",
+          "slug": "texas"
+        },
+        "properties": [
+          {
+            "id": "00000000-0000-0000-0000-000000002607",
+            "key": "Features",
+            "value": "Precision Timers",
+            "convertedValue": 0
+          },
+          {
+            "id": "00000000-0000-0000-0000-0000000026c8",
+            "key": "Function",
+            "value": "Timer/Oscillator",
+            "convertedValue": 0
+          }
+        ],
+        "tags": [],
+        "medias": {
+          "pdfPath": "NA555, NE555, SA555, SE555.pdf",
+          "imagePath": "https://cdn.ozdisan.com/public/product/assets/SO8.jpg"
+        },
+        "prices": [
+          {
+            "breakQuantity": 1,
+            "price": 26.0472,
+            "listingPrice": 26.0472,
+            "currencyCode": "TRY"
+          },
+          {
+            "breakQuantity": 10000,
+            "price": 19.3068,
+            "listingPrice": 19.3068,
+            "currencyCode": "TRY"
+          }
+        ],
+        "categories": [],
+        "isSimilar": false,
+        "isSubstitute": false,
+        "isConcomitant": false,
+        "isParametric": false
+      },
+      {
+        "id": "01000000-0a80-0a58-7e76-08dda8348b12",
+        "productId": "01000000-0a80-0a58-7e06-08dda8348b12",
+        "mainCategoryId": "00000000-0000-0000-0000-000000000078",
+        "variantPackageType": "TAPE&REEL",
+        "variantPricingType": "PRC_QTY",
+        "packagingOptions": [
+          "Tape & Reel (TR)",
+          "Cut & Tape (CT)",
+          "Özdisan Reel (OR)"
+        ],
+        "erpRefId": "12995",
+        "sku": "NE555DR",
+        "fullPath": "programlanabilir-zamanlayici-ve-osilator-entegreleri-211/texas-ne555dr-12995",
+        "sequenceId": 211,
+        "referenceCode": "Variant-1807427",
+        "description": "IC-555 TIMER SMD SO8 TR TI",
+        "isSpecial": false,
+        "isFeatured": false,
+        "upcomingStock": 10000,
+        "isDiscounted": false,
+        "customerDiscountApplied": false,
+        "isFixedPrice": false,
+        "isRohs": true,
+        "requiresInstallation": false,
+        "discountRate": 0,
+        "isProject": false,
+        "quantity": 1,
+        "totalPrice": 8.37,
+        "availability": {
+          "mpq": 2500,
+          "minimumOrderQuantity": 1,
+          "orderQuantityMultiplier": 1,
+          "totalStock": 7271,
+          "isDiscountAllowed": false,
+          "isShowPrice": true,
+          "isShowStock": true,
+          "requiresDocument": false
+        },
+        "manufacturer": {
+          "id": "01000000-0a81-0a58-1d2e-08dd4770c8cb",
+          "name": "TEXAS",
+          "slug": "texas"
+        },
+        "properties": [
+          {
+            "id": "00000000-0000-0000-0000-000000002607",
+            "key": "Features",
+            "value": "Precision Timers",
+            "convertedValue": 0
+          },
+          {
+            "id": "00000000-0000-0000-0000-0000000026c8",
+            "key": "Function",
+            "value": "Timer/Oscillator",
+            "convertedValue": 0
+          }
+        ],
+        "tags": [],
+        "medias": {
+          "pdfPath": "NA555, NE555, SA555, SE555.pdf",
+          "imagePath": "https://cdn.ozdisan.com/public/product/assets/SOIC8.jpg"
+        },
+        "prices": [
+          {
+            "breakQuantity": 1,
+            "price": 8.37479,
+            "listingPrice": 8.37479,
+            "currencyCode": "TRY"
+          },
+          {
+            "breakQuantity": 12500,
+            "price": 5.96501,
+            "listingPrice": 5.96501,
+            "currencyCode": "TRY"
+          }
+        ],
+        "categories": [],
+        "isSimilar": false,
+        "isSubstitute": false,
+        "isConcomitant": false,
+        "isParametric": false
+      }
+    ]
+  },
+  "hasSpecialVariants": false
+}

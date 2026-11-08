@@ -2,7 +2,7 @@
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
-> **Status:** early development. The skeleton (HTTP API, MCP server, provider contract, format-change checks) is in place; the first providers are being added. See [docs/PLAN.md](docs/PLAN.md).
+> **Status:** early development. The skeleton (HTTP API, MCP server, provider contract, format-change checks) is in place and the first provider, Özdisan, works; more are being added. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Why
 
@@ -14,9 +14,13 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 - **Shared platform adapters:** shops built on the same e-commerce platform reuse one reader ([src/platforms](src/platforms/README.md)).
 - **Format-change warnings:** provider responses are checked against schemas. When a provider changes its format, results carry a `provider_schema_changed` warning with a link to a pre-filled issue instead of silently wrong data.
 
-## Planned providers
+## Providers
 
-Turkey first: Özdisan, Robotistan, Direnç.net, Samm Market. Then global: Mouser, DigiKey, LCSC. Proposals for more are welcome.
+| Id | Provider | Region | Access | Keys | Guide |
+| --- | --- | --- | --- | --- | --- |
+| `ozdisan` | [Özdisan](https://www.ozdisan.com) | TR | Site endpoints | None | [ozdisan.md](docs/providers/ozdisan.md) |
+
+Planned next: Robotistan, Direnç.net, Samm Market, then Mouser, DigiKey, LCSC. Proposals for more are welcome.
 
 ## Run with Docker
 

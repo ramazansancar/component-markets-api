@@ -1,0 +1,154 @@
+{
+  "variantList": {
+    "pageNumber": 1,
+    "pageSize": 3,
+    "totalCount": 2,
+    "totalPages": 1,
+    "data": [
+      {
+        "id": "01000000-0a83-0a58-6469-08dda8350371",
+        "productId": "01000000-0a83-0a58-63fb-08dda8350371",
+        "mainCategoryId": "00000000-0000-0000-0000-00000000007d",
+        "variantPackageType": "TRAY",
+        "variantPricingType": "PRC_QTY",
+        "packagingOptions": [
+          "TRAY"
+        ],
+        "erpRefId": "368374",
+        "sku": "STM32F103C8T6",
+        "fullPath": "mikroislemciler-218/stm-stm32f103c8t6-368374",
+        "sequenceId": 218,
+        "referenceCode": "Variant-1824275",
+        "description": "IC-32F103C MCU 32BIT 64KB FLASH 48LQFP",
+        "isSpecial": false,
+        "isFeatured": false,
+        "upcomingStock": 0,
+        "isDiscounted": false,
+        "customerDiscountApplied": false,
+        "isFixedPrice": false,
+        "isRohs": true,
+        "requiresInstallation": false,
+        "discountRate": 0,
+        "isProject": false,
+        "quantity": 1,
+        "totalPrice": 169.14,
+        "availability": {
+          "mpq": 1500,
+          "minimumOrderQuantity": 1,
+          "orderQuantityMultiplier": 1,
+          "totalStock": 5555,
+          "isDiscountAllowed": false,
+          "isShowPrice": true,
+          "isShowStock": true,
+          "requiresDocument": false
+        },
+        "manufacturer": {
+          "id": "01000000-0a83-0a58-5ac9-08dd4770c66f",
+          "name": "STM",
+          "slug": "stm"
+        },
+        "properties": [
+          {
+            "id": "00000000-0000-0000-0000-000000002607",
+            "key": "Features",
+            "value": "ARM-Based 32 Bit MCU with 64 KB Flash USB CAN 7 Timers 2 ADCs",
+            "convertedValue": 32
+          },
+          {
+            "id": "00000000-0000-0000-0000-0000000025dd",
+            "key": "Mounting Type",
+            "value": "SMT",
+            "convertedValue": 0
+          }
+        ],
+        "tags": [],
+        "medias": {
+          "pdfPath": "STM32F103x8 STM32F103xB.pdf",
+          "imagePath": "https://cdn.ozdisan.com/public/product/assets/LQFP48.jpg"
+        },
+        "prices": [
+          {
+            "breakQuantity": 1,
+            "price": 169.137,
+            "listingPrice": 169.137,
+            "currencyCode": "TRY"
+          }
+        ],
+        "categories": [],
+        "isSimilar": false,
+        "isSubstitute": false,
+        "isConcomitant": false,
+        "isParametric": false
+      },
+      {
+        "id": "01000000-0a83-0a58-bb56-08dda83701de",
+        "productId": "01000000-0a83-0a58-baeb-08dda83701de",
+        "mainCategoryId": "00000000-0000-0000-0000-00000000007d",
+        "variantPackageType": "TAPE&REEL",
+        "variantPricingType": "PRC_QTY",
+        "packagingOptions": [
+          "Tape & Reel (TR)",
+          "Cut & Tape (CT)",
+          "Özdisan Reel (OR)"
+        ],
+        "erpRefId": "491656",
+        "sku": "STM32F103C8T6TR",
+        "fullPath": "mikroislemciler-218/stm-stm32f103c8t6tr-491656",
+        "sequenceId": 218,
+        "referenceCode": "Variant-1894197",
+        "description": "IC-32F103C MCU 32BIT 64KB FLASH 48LQFP",
+        "isSpecial": false,
+        "isFeatured": false,
+        "upcomingStock": 0,
+        "isDiscounted": false,
+        "customerDiscountApplied": false,
+        "isFixedPrice": false,
+        "isRohs": true,
+        "requiresInstallation": false,
+        "discountRate": 0,
+        "isProject": false,
+        "quantity": 1,
+        "totalPrice": 0,
+        "availability": {
+          "mpq": 2400,
+          "minimumOrderQuantity": 1,
+          "orderQuantityMultiplier": 1,
+          "totalStock": 0,
+          "isDiscountAllowed": false,
+          "isShowPrice": false,
+          "isShowStock": true,
+          "requiresDocument": false
+        },
+        "manufacturer": {
+          "id": "01000000-0a83-0a58-5ac9-08dd4770c66f",
+          "name": "STM",
+          "slug": "stm"
+        },
+        "properties": [
+          {
+            "id": "00000000-0000-0000-0000-000000002607",
+            "key": "Features",
+            "value": "ARM 32-Bit MCU with 64 or 128 KB Flash, USB, CAN, 7 Timers, 2 ADCs, 9 Communication Interfaces",
+            "convertedValue": 32
+          },
+          {
+            "id": "00000000-0000-0000-0000-0000000025dd",
+            "key": "Mounting Type",
+            "value": "SMT",
+            "convertedValue": 0
+          }
+        ],
+        "tags": [],
+        "medias": {
+          "pdfPath": "STM32F103x8_STM32F103xB.pdf",
+          "imagePath": "https://cdn.ozdisan.com/public/product/assets/LQFP48.jpg"
+        },
+        "categories": [],
+        "isSimilar": false,
+        "isSubstitute": false,
+        "isConcomitant": false,
+        "isParametric": false
+      }
+    ]
+  }
+}

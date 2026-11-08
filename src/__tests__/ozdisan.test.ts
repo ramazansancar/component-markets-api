@@ -1,0 +1,162 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import type { ProviderSchemaError } from "../core/errors.js";
+import { HttpClient } from "../core/http.js";
+import { datasheetUrl, leafCategories, ozdisanProvider } from "../providers/ozdisan/index.js";
+import { OfferSchema } from "../providers/types.js";
+import { fakeFetch, fixture, noSleep } from "./helpers.js";
+
+const NOW = () => new Date("2026-11-08T10:00:00.000Z");
+const categories = fixture("ozdisan/categories-ne555.json");
+const list = fixture("ozdisan/list-211-ne555.json") as { variantList: { data: Record<string, unknown>[] } };
+const emptyList = { variantList: { totalCount: 0, data: [] } };
+
+const providerWith = (...bodies: unknown[]) => {
+  const { impl, calls } = fakeFetch(...bodies.map((body) => () => Response.json(body)));
+  const provider = ozdisanProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+  const sent = () => calls.map((call) => ({ url: call.url, body: JSON.parse(String(call.init.body)) }));
+  return { provider, sent };
+};
+
+describe("ozdisan", () => {
+  it("lists matches from the busiest category, mapped to the offer contract", async () => {
+    const { provider, sent } = providerWith(categories, list);
+    const answer = await provider.search("NE555", { limit: 3 });
+
+    const [tree, products] = sent();
+    assert.equal(tree!.url, "https://www.ozdisan.com/api/categories/categories");
+    assert.deepEqual(tree!.body, { filters: { search: "NE555" } });
+    assert.equal(products!.url, "https://www.ozdisan.com/api/ps");
+    assert.equal(products!.body.type, "GetListData");
+    assert.equal(products!.body.catSequenceId, "211");
+    assert.equal(products!.body.search, "NE555");
+    assert.equal(products!.body.pagination.pageSize, 3);
+    assert.equal(sent().length, 2, "stops once it has enough");
+
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 3);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const first = answer.offers[0]!;
+    assert.equal(first.provider, "ozdisan");
+    assert.equal(first.sku, "502896");
+    assert.equal(first.mpn, "NE555G-S08-R");
+    assert.equal(first.manufacturer, "UTC");
+    assert.equal(first.stock, 16293);
+    assert.equal(first.moq, 1);
+    assert.equal(first.orderMultiple, 1);
+    assert.equal(first.packaging, "TAPE&REEL");
+    assert.deepEqual(first.priceBreaks[0], { quantity: 1, unitPrice: 4.97463, currency: "TRY" });
+    assert.equal(first.url, "https://www.ozdisan.com/p/programlanabilir-zamanlayici-ve-osilator-entegreleri-211/utc-ne555g-s08-r-502896");
+    assert.equal(first.datasheetUrl, "https://cdn.ozdisan.com/public/product/assets/NE555.pdf");
+    assert.deepEqual(first.priceBasis, { vat: "excluded", duties: "n/a" });
+    assert.equal(first.extra.mpq, 2500);
+    assert.match(String(first.extra.category), /Zamanlama Entegreleri/);
+  });
+
+  it("moves on to the next categories while it has too few, and merges duplicates", async () => {
+    const { provider, sent } = providerWith(
+      categories,
+      list,
+      { variantList: { totalCount: 1, data: [list.variantList.data[0]] } },
+      emptyList
+    );
+    const answer = await provider.search("NE555", { limit: 10 });
+    assert.deepEqual(
+      sent()
+        .slice(1)
+        .map((call) => call.body.catSequenceId),
+      ["211", "613", "618"]
+    );
+    assert.equal(answer.offers.length, 3);
+  });
+
+  it("finds nothing without a request to the list when no category matches", async () => {
+    const { provider, sent } = providerWith({ totalCount: 0, categories: [] });
+    const answer = await provider.search("no-such-part-xyz", { limit: 5 });
+    assert.deepEqual(answer.offers, []);
+    assert.equal(sent().length, 1);
+  });
+
+  it("hides price and stock when the shop does", async () => {
+    const hidden = structuredClone(list.variantList.data[0]!) as { availability: Record<string, unknown> };
+    hidden.availability.isShowPrice = false;
+    hidden.availability.isShowStock = false;
+    const { provider } = providerWith(categories, { variantList: { totalCount: 1, data: [hidden] } }, emptyList, emptyList);
+    const [offer] = (await provider.search("NE555", { limit: 5 })).offers;
+    assert.deepEqual(offer!.priceBreaks, []);
+    assert.equal(offer!.stock, null);
+  });
+
+  it("takes a product without prices as hidden-price when the site says so, not as a format change", async () => {
+    const hiddenPrice = fixture("ozdisan/list-218-stm32-hidden-price.json");
+    const { provider } = providerWith(categories, hiddenPrice, emptyList, emptyList);
+    const answer = await provider.search("STM32F103C8T6", { limit: 5 });
+    assert.deepEqual(answer.warnings, []);
+    const tape = answer.offers.find((offer) => offer.mpn === "STM32F103C8T6TR")!;
+    assert.deepEqual(tape.priceBreaks, []);
+    assert.equal(tape.stock, 0);
+  });
+
+  it("still calls missing prices a format change when the site says prices are shown", async () => {
+    const changed = structuredClone(list) as typeof list;
+    delete changed.variantList.data[0]!.prices;
+    const { provider } = providerWith(categories, changed, emptyList, emptyList);
+    const answer = await provider.search("NE555", { limit: 5 });
+    assert.equal(answer.offers.length, 2);
+    assert.deepEqual(answer.warnings[0]!.issues, ["[].prices: expected an array when availability.isShowPrice is not false"]);
+  });
+
+  it("skips a product whose types changed and warns, keeping the others", async () => {
+    const changed = structuredClone(list) as typeof list;
+    (changed.variantList.data[1]!.prices as { price: unknown }[])[0]!.price = "3,14";
+    delete changed.variantList.data[2]!.availability;
+    const { provider } = providerWith(categories, changed, emptyList, emptyList);
+    const answer = await provider.search("NE555", { limit: 5 });
+
+    assert.deepEqual(
+      answer.offers.map((offer) => offer.sku),
+      ["502896"]
+    );
+    const [warning] = answer.warnings;
+    assert.equal(warning!.code, "provider_schema_changed");
+    assert.equal(warning!.subject, "product list item");
+    assert.equal(warning!.skipped, 2);
+    assert.ok(warning!.issues.some((issue) => issue.startsWith("[].prices.0.price")));
+    assert.ok(warning!.issues.some((issue) => issue.startsWith("[].availability")));
+    assert.match(warning!.reportIssueUrl, /provider=ozdisan/);
+  });
+
+  it("raises a format change when the list envelope is gone", async () => {
+    const { provider } = providerWith(categories, { products: [] });
+    await assert.rejects(
+      provider.search("NE555", { limit: 3 }),
+      (error: ProviderSchemaError) => error.code === "provider_schema_changed" && error.subject === "product list response"
+    );
+  });
+
+  it("orders leaf categories by matches and skips empty ones", () => {
+    const leaves = leafCategories([
+      { sequenceId: 1, name: "A", subCategories: [{ sequenceId: 2, name: "B", productCount: 1 }] },
+      { sequenceId: 3, name: "C", productCount: 9 },
+      { sequenceId: 4, name: "D", productCount: 0 },
+    ]);
+    assert.deepEqual(
+      leaves.map((leaf) => [leaf.sequenceId, leaf.path.join(">")]),
+      [
+        [3, "C"],
+        [2, "A>B"],
+      ]
+    );
+  });
+
+  it("builds datasheet links from every path form the site uses", () => {
+    assert.equal(
+      datasheetUrl("NA555, NE555, SA555, SE555.pdf"),
+      "https://cdn.ozdisan.com/public/product/assets/NA555%2C%20NE555%2C%20SA555%2C%20SE555.pdf"
+    );
+    assert.equal(datasheetUrl("public/product/assets/X.pdf"), "https://cdn.ozdisan.com/public/product/assets/X.pdf");
+    assert.equal(datasheetUrl("https://www.ti.com/lit/ds/ne555.pdf"), "https://www.ti.com/lit/ds/ne555.pdf");
+    assert.equal(datasheetUrl(""), null);
+  });
+});

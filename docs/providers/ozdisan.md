@@ -1,0 +1,32 @@
+# Özdisan
+
+Turkish electronic component distributor, <https://www.ozdisan.com>. Id: `ozdisan`.
+
+## Access
+
+No documented public API. The adapter calls the same JSON endpoints the site's own web app uses, without a login or key:
+
+| Endpoint | Used for |
+| --- | --- |
+| `POST /api/categories/categories` with `{ "filters": { "search": "<query>" } }` | Categories holding matches, with product counts |
+| `POST /api/ps` with `{ "type": "GetListData", "catSequenceId": "<id>", "search": "<query>", "pagination": {...}, "currencyCode": "TRY" }` | Products in one category with price breaks and stock. `catSequenceId` is required |
+
+A search costs one category request plus one list request for each of the busiest categories until enough offers are found, at most three. Requests to `www.ozdisan.com` are spaced at least 500 ms apart and sent with this project's User-Agent.
+
+The endpoints were found by [mert-ozkul/ozdisan-mcp](https://github.com/mert-ozkul/ozdisan-mcp) (MIT); this adapter relies on that work for where to look, and was checked against the live site on 2026-11-08. Being undocumented, they can change at any time: the adapter's schemas then report a `provider_schema_changed` warning.
+
+## Prices and stock
+
+- Prices are guest list prices **without VAT**, in TRY. Business accounts may see different prices. (Per ozdisan-mcp, which derives it from the site's own price breakdown; checked 2026-11-08.)
+- Price breaks, stock, minimum order quantity, order multiple, packaging and MPQ come from the list endpoint. When the site hides prices (`availability.isShowPrice: false`, seen on out-of-stock items) the `prices` field is left out of the response and the offer has no price breaks; hidden stock gives `stock: null`. A missing `prices` field on a product whose price is shown is reported as a format change.
+- `sku` is Özdisan's product code (the number ending product URLs); `mpn` is the manufacturer part number.
+- Lead time and lifecycle are only on product pages and are `null` in search results.
+
+## Shipping
+
+Stock ships from Turkey. Deliveries outside Turkey: **(verify)**. Customs model `LOCAL`.
+
+## Not yet
+
+- `byMpn` and `bySku` (product page and price endpoints; see ozdisan-mcp's `getProductPage` and `/api/products/variantPrice`).
+- USD and EUR prices, which the list endpoint also offers through `currencyCode`.

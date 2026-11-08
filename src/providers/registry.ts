@@ -1,3 +1,4 @@
+import { ozdisanProvider } from "./ozdisan/index.js";
 import type { ProviderModule } from "./types.js";
 
 /**
@@ -6,7 +7,7 @@ import type { ProviderModule } from "./types.js";
  * Adding one is one line here plus its folder; see src/providers/_template.
  * `_template` itself is deliberately not listed.
  */
-export const PROVIDERS: readonly ProviderModule[] = [];
+export const PROVIDERS: readonly ProviderModule[] = [ozdisanProvider];
 
 /** Minimum spacing between requests to each host, collected from the providers. */
 export const hostIntervalsOf = (modules: readonly ProviderModule[]): Record<string, number> =>
