@@ -1,0 +1,146 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { ProviderApiError, ProviderSchemaError, ValidationError } from "../core/errors.js";
+import type { ProviderWarning } from "../providers/types.js";
+import { createService } from "../service/service.js";
+import { configFor, fakeModule, metaFor, offerFor } from "./helpers.js";
+
+const keyed = metaFor("keyed", { env: [{ name: "KEYED_API_KEY", secret: true, description: "key" }], access: "official-api" });
+
+describe("service.search", () => {
+  it("asks every configured provider in parallel and keeps a failing one from hiding the rest", async () => {
+    const good = fakeModule(metaFor("good"), () => ({ offers: [offerFor("good")], warnings: [] }));
+    const broken = fakeModule(metaFor("broken"), () => {
+      throw new ProviderApiError("broken", "GET https://broken.test returned 500", 500);
+    });
+    const service = createService(configFor(), { providers: [good, broken] });
+
+    const result = await service.search({ query: "  NE555   timer " });
+    assert.equal(result.query, "NE555 timer");
+    assert.equal(result.results.length, 2);
+    const [first, second] = result.results;
+    assert.ok(first?.ok && first.offers.length === 1);
+    assert.ok(second && !second.ok && second.error.code === "provider_error");
+  });
+
+  it("lists providers without their variables as skipped, naming what to set", async () => {
+    const service = createService(configFor(), { providers: [fakeModule(keyed, () => ({ offers: [], warnings: [] }))] });
+    const result = await service.search({ query: "NE555" });
+    assert.deepEqual(result.results, []);
+    assert.deepEqual(result.skipped, [{ provider: "keyed", reason: "not_configured", missingEnv: ["KEYED_API_KEY"] }]);
+  });
+
+  it("uses a provider once its variables are set", async () => {
+    const module = fakeModule(keyed, () => ({ offers: [offerFor("keyed")], warnings: [] }));
+    const service = createService(configFor({ credentials: { keyed: { KEYED_API_KEY: "k-123456" } } }), { providers: [module] });
+    const result = await service.search({ query: "NE555" });
+    assert.equal(result.results[0]!.ok, true);
+  });
+
+  it("leaves out disabled providers, and says so when one was asked for", async () => {
+    const module = fakeModule(metaFor("off"), () => ({ offers: [], warnings: [] }));
+    const service = createService(configFor({ disabledProviders: ["off"] }), { providers: [module] });
+    assert.deepEqual((await service.search({ query: "x" })).skipped, []);
+    assert.deepEqual((await service.search({ query: "x", providers: ["off"] })).skipped, [{ provider: "off", reason: "disabled" }]);
+    assert.equal(module.calls(), 0);
+  });
+
+  it("refuses an unknown provider, an empty query and a bad limit", async () => {
+    const service = createService(configFor(), { providers: [fakeModule(metaFor("a"), () => ({ offers: [], warnings: [] }))] });
+    await assert.rejects(service.search({ query: "x", providers: ["nope"] }), (error: ValidationError) =>
+      error.message.includes("Known: a")
+    );
+    await assert.rejects(service.search({ query: "   " }), ValidationError);
+    await assert.rejects(service.search({ query: "x", limit: 0 }), ValidationError);
+    await assert.rejects(service.search({ query: "x", limit: 51 }), ValidationError);
+  });
+
+  it("caps offers at the limit", async () => {
+    const offers = Array.from({ length: 8 }, (_, i) => offerFor("many", { sku: `S${i}` }));
+    const service = createService(configFor(), { providers: [fakeModule(metaFor("many"), () => ({ offers, warnings: [] }))] });
+    const [result] = (await service.search({ query: "x", limit: 3 })).results;
+    assert.ok(result?.ok && result.offers.length === 3);
+  });
+
+  it("answers a repeated search from the cache", async () => {
+    const module = fakeModule(metaFor("c"), () => ({ offers: [offerFor("c")], warnings: [] }));
+    const service = createService(configFor({ cacheTtlMs: 60_000 }), { providers: [module] });
+    await service.search({ query: "NE555" });
+    const second = await service.search({ query: "NE555" });
+    assert.equal(module.calls(), 1);
+    const [entry] = second.results;
+    assert.ok(entry?.ok && entry.cached);
+  });
+});
+
+describe("format-change warnings", () => {
+  it("pass item-level warnings through, next to the offers that could be read", async () => {
+    const warning: ProviderWarning = {
+      code: "provider_schema_changed",
+      provider: "w",
+      subject: "search item",
+      message: "Type change",
+      issues: ["[].price: expected number"],
+      skipped: 2,
+      reportIssueUrl: "https://github.com/ramazansancar/component-markets-api/issues/new",
+    };
+    const logged: ProviderWarning[] = [];
+    const service = createService(configFor(), {
+      providers: [fakeModule(metaFor("w"), () => ({ offers: [offerFor("w")], warnings: [warning] }))],
+      onWarning: (w) => logged.push(w),
+    });
+    const result = await service.search({ query: "x" });
+    assert.ok(result.results[0]!.ok);
+    assert.deepEqual(result.warnings, [warning]);
+    assert.equal(logged.length, 1);
+  });
+
+  it("turn an unreadable response into this provider's error plus a warning with an issue link", async () => {
+    const service = createService(configFor(), {
+      providers: [
+        fakeModule(metaFor("changed"), () => {
+          throw new ProviderSchemaError("changed", "search response", ["products: expected array, received undefined"]);
+        }),
+        fakeModule(metaFor("fine"), () => ({ offers: [offerFor("fine")], warnings: [] })),
+      ],
+      onWarning: () => {},
+    });
+    const result = await service.search({ query: "x" });
+    const [changed, fine] = result.results;
+    assert.ok(changed && !changed.ok && changed.error.code === "provider_schema_changed");
+    assert.ok(fine!.ok);
+    assert.equal(result.warnings.length, 1);
+    assert.equal(result.warnings[0]!.skipped, "all");
+    assert.match(result.warnings[0]!.message, /^Type change: changed/);
+    assert.match(result.warnings[0]!.reportIssueUrl, /provider=changed/);
+  });
+
+  it("drop offers that break the contract and warn about the adapter", async () => {
+    const service = createService(configFor(), {
+      providers: [
+        fakeModule(metaFor("buggy"), () => ({
+          offers: [offerFor("buggy"), { ...offerFor("buggy"), url: "not a url" }],
+          warnings: [],
+        })),
+      ],
+      onWarning: () => {},
+    });
+    const result = await service.search({ query: "x" });
+    const [entry] = result.results;
+    assert.ok(entry?.ok && entry.offers.length === 1);
+    assert.equal(result.warnings[0]!.code, "adapter_output_invalid");
+  });
+});
+
+describe("service.providers", () => {
+  it("shows which variables are set without their values", () => {
+    const service = createService(configFor({ credentials: { keyed: { KEYED_API_KEY: "k-123456" } } }), {
+      providers: [fakeModule(keyed, () => ({ offers: [], warnings: [] }))],
+    });
+    const [info] = service.providers();
+    assert.equal(info!.configured, true);
+    assert.deepEqual(info!.env, [{ name: "KEYED_API_KEY", secret: true, description: "key", set: true }]);
+    assert.ok(!JSON.stringify(info).includes("k-123456"));
+    assert.ok(!("contract" in info!));
+  });
+});
