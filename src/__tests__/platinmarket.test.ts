@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { HttpClient } from "../core/http.js";
+import { domirobotProvider } from "../providers/domirobot/index.js";
+import { komponentciProvider } from "../providers/komponentci/index.js";
+import { OfferSchema, type ProviderModule } from "../providers/types.js";
+import { fakeFetch, noSleep } from "./helpers.js";
+
+const NOW = () => new Date("2026-11-08T10:00:00.000Z");
+const page = (name: string) => readFileSync(new URL(`./fixtures/platinmarket/${name}`, import.meta.url), "utf8");
+
+const shopWith = (module: ProviderModule, html: string) => {
+  const { impl, calls } = fakeFetch(() => new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } }));
+  return { provider: module.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW }), calls };
+};
+
+describe("PlatinMarket platform", () => {
+  it("reads Komponentci's search cards: TL price with VAT, the product's own USD price beside it", async () => {
+    const { provider, calls } = shopWith(komponentciProvider, page("komponentci-search-arduino.html"));
+    const answer = await provider.search("arduino", { limit: 10 });
+
+    assert.equal(calls[0]!.url, "https://www.komponentci.net/arama?tip=1&kat=0&word=arduino");
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 4);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const [moto] = answer.offers;
+    assert.equal(moto!.description, "ArduMoto Arduino Motor Sürücü - Arduino Motor Shield");
+    assert.equal(moto!.url, "https://www.komponentci.net/ardumoto-arduino-motor-surucu-arduino-motor-shield-pmu46490");
+    assert.deepEqual(moto!.priceBreaks, [
+      { quantity: 1, unitPrice: 790.16, unitPriceExVat: 658.466667, unitPriceIncVat: 790.16, currency: "TRY" },
+    ]);
+    assert.deepEqual(moto!.extra.priceInProductCurrency, { amount: 13.09, currency: "USD", vat: "excluded" });
+    assert.equal(moto!.stock, null);
+    assert.equal(moto!.extra.inStock, true);
+    assert.equal(moto!.extra.sameDayShipping, undefined);
+    assert.equal(answer.offers[1]!.extra.sameDayShipping, true);
+  });
+
+  it("keeps the price before a discount and the low-stock badge (Domirobot)", async () => {
+    const { provider } = shopWith(domirobotProvider, page("domirobot-search-arduino.html"));
+    const [redboard] = (await provider.search("arduino", { limit: 10 })).offers;
+    assert.equal(redboard!.priceBreaks[0]!.unitPriceIncVat, 909);
+    assert.deepEqual(redboard!.extra.listPriceInProductCurrency, { amount: 18.48, currency: "USD", vat: "excluded" });
+    assert.equal(redboard!.extra.lowStock, true);
+  });
+
+  it("finds nothing on a page with no results", async () => {
+    const { provider } = shopWith(komponentciProvider, page("komponentci-search-empty.html"));
+    assert.deepEqual(await provider.search("zzqqxx", { limit: 5 }), { offers: [], warnings: [] });
+  });
+
+  it("reads a thousands separator in prices", async () => {
+    const html = page("komponentci-search-arduino.html").replace("790,16&nbsp;<span>TL</span>", "1.790,16&nbsp;<span>TL</span>");
+    const { provider } = shopWith(komponentciProvider, html);
+    const [moto] = (await provider.search("arduino", { limit: 1 })).offers;
+    assert.equal(moto!.priceBreaks[0]!.unitPriceIncVat, 1790.16);
+  });
+
+  it("skips a card whose price is no longer where it was and warns", async () => {
+    const html = page("komponentci-search-arduino.html").replace('<div class="urun_kdvdahil_fiyati">', '<div class="fiyat_yeni">');
+    const { provider } = shopWith(komponentciProvider, html);
+    const answer = await provider.search("arduino", { limit: 10 });
+    assert.equal(answer.offers.length, 3);
+    assert.equal(answer.warnings[0]!.subject, "search result card");
+    assert.deepEqual(answer.warnings[0]!.issues, ["[].priceWithVat: Invalid input: expected object, received null"]);
+  });
+
+  it("calls a page without the result list a format change", async () => {
+    const { provider } = shopWith(komponentciProvider, "<html><body>yeni tema</body></html>");
+    await assert.rejects(provider.search("arduino", { limit: 5 }), (error: { subject?: string }) => error.subject === "search page");
+  });
+});

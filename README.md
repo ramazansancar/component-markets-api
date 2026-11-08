@@ -2,7 +2,7 @@
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
-> **Status:** early development. The HTTP API, MCP server, provider contract and format-change checks are in place, and twenty-seven Turkish providers work; more are being added. See [docs/PLAN.md](docs/PLAN.md).
+> **Status:** early development. The HTTP API, MCP server, provider contract and format-change checks are in place, and twenty-nine Turkish providers work; more are being added. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Why
 
@@ -47,6 +47,8 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `robocombo` | [Robocombo](https://robocombo.com) | Maker shop | TR | Storefront API (ikas) | None | Count | [robocombo.md](docs/providers/robocombo.md) |
 | `entegreci` | [Entegreci](https://www.entegreci.com) | Distributor | TR | Store API (WooCommerce) | None | Count, or in stock | [entegreci.md](docs/providers/entegreci.md) |
 | `robotikdevre` | [Robotik Devre](https://robotikdevre.com) | Maker shop | TR | Store API (WooCommerce) | None | Count, or in stock | [robotikdevre.md](docs/providers/robotikdevre.md) |
+| `komponentci` | [Komponentci](https://www.komponentci.net) | Distributor | TR | Search page (PlatinMarket) | None | In stock only | [komponentci.md](docs/providers/komponentci.md) |
+| `domirobot` | [Domirobot](https://www.domirobot.com) | Maker shop | TR | Search page (PlatinMarket) | None | In stock only | [domirobot.md](docs/providers/domirobot.md) |
 
 All of them answer one search together; `GET /providers` and the MCP tool `providers_list` show the same list with each provider's shipping, customs model and price basis.
 
@@ -60,7 +62,6 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 | WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page) |
 | OpenCart | Acil Komponent, Öztürk Elektronik |
 | Ticimax | Merter Elektronik |
-| PlatinMarket | Komponentci, Domirobot |
 | Own software | Devremarkt |
 | Not identified yet | Bayrak Elektronik, Akımla, Malzemeiste, Robotik Programlama, Deneystore, Sinepar Elektronik |
 | Official APIs | Mouser, DigiKey, LCSC (global) |

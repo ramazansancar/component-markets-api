@@ -6,6 +6,7 @@ Many shops run on the same e-commerce platform (T-Soft, ikas, Ticimax, IdeaSoft,
 - `ideasoft/`: IdeaSoft storefronts. Their themes differ from shop to shop, so the search result page is not read; a search takes the search box's suggestion list (`/catalog/search`, JSON with stock, up to ten products) and then the product pages of the best matching ones, where the platform declares each product's prices for the shop's scripts (`pageParams`). `createIdeasoftProvider({ meta, baseUrl })`.
 - `ikas/`: ikas storefronts (Next.js). Products come from the platform's storefront GraphQL API, asked the way the shop's theme asks it: the public client settings (API key, storefront, routing, sales channel, price list) are read from a page of the shop and kept for 12 hours, then `searchProducts` returns results in relevance order with every variant's stock and prices. `createIkasProvider({ meta, baseUrl })`.
 - `woocommerce/`: WooCommerce shops, read from the public Store API (`/wp-json/wc/store/v1/products?search=`): JSON, no key. `createWooProvider({ meta, baseUrl })`.
-- Planned: OpenCart, Ticimax, PlatinMarket.
+- `platinmarket/`: PlatinMarket storefronts, read from the search result page (ISO-8859-9) of the platform's default theme: name, link, the price in the product's own currency and the TL price with VAT. `createPlatinProvider({ meta, baseUrl })`.
+- Planned: OpenCart, Ticimax.
 
 Platform adapters follow the same rules as providers: raw responses are described with zod schemas and parsed with `parseEnvelope` / `parseItems` from `src/providers/schema.ts`, so a platform update shows up as a format-change warning instead of wrong data.

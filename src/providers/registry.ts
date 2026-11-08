@@ -2,6 +2,7 @@ import { altanelektronikProvider } from "./altanelektronik/index.js";
 import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
 import { cakirelektronikProvider } from "./cakirelektronik/index.js";
 import { direncProvider } from "./direnc/index.js";
+import { domirobotProvider } from "./domirobot/index.js";
 import { eKomponentProvider } from "./e-komponent/index.js";
 import { elektrodepoProvider } from "./elektrodepo/index.js";
 import { elektrovadiProvider } from "./elektrovadi/index.js";
@@ -12,6 +13,7 @@ import { gorsuelektronikProvider } from "./gorsuelektronik/index.js";
 import { hatfonelektronikProvider } from "./hatfonelektronik/index.js";
 import { karakoyelektronikProvider } from "./karakoyelektronik/index.js";
 import { kartalotomasyonProvider } from "./kartalotomasyon/index.js";
+import { komponentciProvider } from "./komponentci/index.js";
 import { komponentstoreProvider } from "./komponentstore/index.js";
 import { motorobitProvider } from "./motorobit/index.js";
 import { ozdisanProvider } from "./ozdisan/index.js";
@@ -61,6 +63,8 @@ export const PROVIDERS: readonly ProviderModule[] = [
   robocomboProvider,
   entegreciProvider,
   robotikdevreProvider,
+  komponentciProvider,
+  domirobotProvider,
 ];
 
 /** Minimum spacing between requests to each host, collected from the providers. */
