@@ -1,3 +1,4 @@
+import { type NetworkInterfaceInfo, networkInterfaces } from "node:os";
 import { getConnInfo } from "@hono/node-server/conninfo";
 import type { Context, Next } from "hono";
 import type { Config, LogLevel } from "../core/config.js";
@@ -75,39 +76,37 @@ const socketAddress = (c: Context): string | undefined => {
   }
 };
 
+/** Node reports an IPv4 peer on a dual-stack socket as `::ffff:10.0.0.1`; this unwraps it. */
+const plainAddress = (address: string): string => (address.startsWith("::ffff:") ? address.slice(7) : address).toLowerCase();
+
 /**
- * Whether an address belongs to a container network.
+ * This machine's own non-loopback addresses.
  *
- * Docker hands containers addresses out of the RFC 1918 private ranges - the
- * default bridge sits in `172.17.0.0/16`, user-defined networks elsewhere in
- * `172.16.0.0/12`, and Swarm or a custom `bip` can land in `10.0.0.0/8` or
- * `192.168.0.0/16` - so all three are recognised.
+ * The container healthcheck is aimed at the container's own hostname, so it
+ * connects from the container to itself and its socket peer is one of these.
+ * Requests from the host arrive from somewhere else: on Docker Desktop from
+ * the VM's gateway, which is also a private address - which is why a check on
+ * "private range" alone dropped every successful request from the host.
  *
- * Loopback is deliberately absent. The healthcheck is aimed at the
- * container's own hostname so that it arrives on the bridge address, which
- * leaves `127.0.0.1` meaning what it usually means: someone working on this
+ * Loopback is left out on purpose: `127.0.0.1` means someone working on this
  * machine, whose requests are exactly the ones worth seeing.
- *
- * Node reports an IPv4 peer on a dual-stack socket in the `::ffff:10.0.0.1`
- * mapped form, so that spelling is unwrapped first.
  */
-export const isContainerNetwork = (address: string | undefined): boolean => {
-  if (!address) return false;
-  const plain = address.startsWith("::ffff:") ? address.slice(7) : address;
+export const ownAddresses = (interfaces: NodeJS.Dict<NetworkInterfaceInfo[]> = networkInterfaces()): Set<string> =>
+  new Set(
+    Object.values(interfaces)
+      .flatMap((entries) => entries ?? [])
+      .filter((entry) => !entry.internal)
+      .map((entry) => plainAddress(entry.address))
+  );
 
-  const octets = plain.split(".");
-  if (octets.length !== 4) return false;
-
-  const parts = octets.map((octet) => Number(octet));
-  if (parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) {
-    return false;
-  }
-
-  const [a, b] = parts as [number, number, number, number];
-  if (a === 10) return true;
-  if (a === 172 && b >= 16 && b <= 31) return true;
-  return a === 192 && b === 168;
-};
+/**
+ * Whether a request is the container healthcheck polling: a successful
+ * `GET /health` from this machine's own address. Only the socket address
+ * counts, never a header a caller could set, so a remote request cannot hide
+ * itself by claiming to be the probe.
+ */
+export const isHealthProbe = (method: string, path: string, status: number, peer: string | undefined, own: Set<string>): boolean =>
+  method === "GET" && path === "/health" && status < 400 && peer !== undefined && own.has(plainAddress(peer));
 
 /**
  * Access logging for every request, written to stdout so `docker logs` and
@@ -118,7 +117,7 @@ export const isContainerNetwork = (address: string | undefined): boolean => {
  * reaches a handler - a rejected token, an unknown route - is logged too,
  * since those are exactly the ones worth noticing.
  */
-export const accessLog = (config: Config) => {
+export const accessLog = (config: Config, own: Set<string> = ownAddresses()) => {
   const level = config.logLevel;
 
   return async (c: Context, next: Next): Promise<void> => {
@@ -136,14 +135,12 @@ export const accessLog = (config: Config) => {
 
       const path = new URL(c.req.url).pathname;
 
-      // The container healthcheck polls every 30 seconds from inside the
-      // container network. A successful poll carries no information and
-      // would bury the real traffic, so it is dropped - except at `debug`,
-      // where the point is to see everything that reached the server. Only
-      // the socket address counts here: a caller can put any address it
-      // likes in `x-forwarded-for`, and a check that trusted that header
-      // would let a remote request hide itself.
-      const silentProbe = !failed && RANK[level] < RANK.debug && isContainerNetwork(socketAddress(c));
+      // The container healthcheck polls every 30 seconds. A successful poll
+      // carries no information and would bury the real traffic, so it is
+      // dropped - except at `debug`, where the point is to see everything
+      // that reached the server. Everything else is written, whatever
+      // network it came from.
+      const silentProbe = RANK[level] < RANK.debug && isHealthProbe(c.req.method, path, status, socketAddress(c), own);
 
       // At `error` level only failures are written, so a busy container does
       // not fill its log with successful polls.
