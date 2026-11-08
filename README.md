@@ -2,7 +2,7 @@
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
-> **Status:** early development. The skeleton (HTTP API, MCP server, provider contract, format-change checks) is in place and the first provider, Özdisan, works; more are being added. See [docs/PLAN.md](docs/PLAN.md).
+> **Status:** early development. The HTTP API, MCP server, provider contract and format-change checks are in place, and ten Turkish providers work; more are being added. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Why
 
@@ -16,16 +16,38 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 
 ## Providers
 
-| Id | Provider | Region | Access | Keys | Guide |
-| --- | --- | --- | --- | --- | --- |
-| `ozdisan` | [Özdisan](https://www.ozdisan.com) | TR | Site endpoints | None | [ozdisan.md](docs/providers/ozdisan.md) |
-| `robotistan` | [Robotistan](https://www.robotistan.com) | TR | Search page (T-Soft) | None | [robotistan.md](docs/providers/robotistan.md) |
-| `direnc` | [Direnç.net](https://www.direnc.net) | TR | Search page (T-Soft) | None | [direnc.md](docs/providers/direnc.md) |
-| `robolink` | [Robolink Market](https://www.robolinkmarket.com) | TR | Search page (T-Soft) | None | [robolink.md](docs/providers/robolink.md) |
-| `motorobit` | [Motorobit](https://www.motorobit.com) | TR | Search page (T-Soft) | None | [motorobit.md](docs/providers/motorobit.md) |
-| `e-komponent` | [e-komponent](https://www.e-komponent.com) | TR | Search page (T-Soft) | None | [e-komponent.md](docs/providers/e-komponent.md) |
+### Supported
 
-Planned next: Samm Market, then Mouser, DigiKey, LCSC. Proposals for more are welcome.
+| Id | Provider | Kind | Region | Access | Keys | Stock | Guide |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `ozdisan` | [Özdisan](https://www.ozdisan.com) | Distributor | TR | Site endpoints | None | Count | [ozdisan.md](docs/providers/ozdisan.md) |
+| `robotistan` | [Robotistan](https://www.robotistan.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robotistan.md](docs/providers/robotistan.md) |
+| `direnc` | [Direnç.net](https://www.direnc.net) | Maker shop | TR | Search page (T-Soft) | None | Count, or in stock | [direnc.md](docs/providers/direnc.md) |
+| `robolink` | [Robolink Market](https://www.robolinkmarket.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robolink.md](docs/providers/robolink.md) |
+| `motorobit` | [Motorobit](https://www.motorobit.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [motorobit.md](docs/providers/motorobit.md) |
+| `e-komponent` | [e-komponent](https://www.e-komponent.com) | Distributor | TR | Search page (T-Soft) | None | In stock only | [e-komponent.md](docs/providers/e-komponent.md) |
+| `robo90` | [Robo90](https://www.robo90.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robo90.md](docs/providers/robo90.md) |
+| `robotikdepo` | [RobotikDepo](https://robotikdepo.com) | Maker shop | TR | Search page (T-Soft) | None | Count | [robotikdepo.md](docs/providers/robotikdepo.md) |
+| `gorsu` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | TR | Search page (T-Soft) | None | Count, or in stock | [gorsu.md](docs/providers/gorsu.md) |
+| `arkotek` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | TR | Search page (T-Soft) | None | Count | [arkotek.md](docs/providers/arkotek.md) |
+
+All of them answer one search together; `GET /providers` and the MCP tool `providers_list` show the same list with each provider's shipping, customs model and price basis.
+
+### Coming
+
+Found while surveying Turkish shops that sell development boards, sensors and components, grouped by the e-commerce platform they run on, since one platform adapter serves every shop on it:
+
+| Platform | Shops |
+| --- | --- |
+| IdeaSoft | Robotzade, Modül Elektronik, Elektrodepo, Hatfon Elektronik, Entegre Dünyası, Karaköy Elektronik, Sersa Teknoloji, Komponent Store, Ulutaş Elektronik, Kartal Otomasyon, Altan Elektronik, Elektrovadi, F1Depo, Deltaset |
+| ikas | Samm Market, Robocombo |
+| WooCommerce | Entegreci |
+| OpenCart | Acil Komponent, Öztürk Elektronik |
+| Ticimax | Merter Elektronik |
+| Not identified yet | Komponentci, Bayrak Elektronik, Akımla, Malzemeiste, Robotik Programlama, Devremarkt, Deneystore, Sinepar Elektronik |
+| Official APIs | Mouser, DigiKey, LCSC (global) |
+
+Your shop is missing? Open an issue, or add it: a shop on a supported platform is a provider of a few lines (see [src/platforms](src/platforms/README.md) and [src/providers/_template](src/providers/_template/index.ts)).
 
 ## Prices with and without VAT
 

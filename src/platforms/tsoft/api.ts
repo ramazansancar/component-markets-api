@@ -6,17 +6,15 @@ import { z } from "zod";
  * T-Soft (https://www.tsoft.com.tr) shops render search results on the
  * server and, for their analytics, add one script per product:
  *
- *   window['PRODUCT_DATA'] = [];
+ *   window['PRODUCT_DATA'] = [];       (older themes: var PRODUCT_DATA = [], ...)
  *   PRODUCT_DATA.push(JSON.parse('{"id":"21760","name":"...","sale_price":5.15,...}'));
  *
- * The page is `/arama?q=<query>`, which robots.txt allows. The JSON service
- * the storefront also has (`/srv/service/...`) and `ajax.php` are disallowed
- * there, so they are not used. Seen identically on Robotistan and Direnç.net,
- * 2026-11-08.
+ * The page is `/arama?q=<query>`, which robots.txt allows. Seen on nine
+ * shops, 2026-11-08.
  */
 
-/** The declaration every T-Soft page carries, results or not. */
-export const PRODUCT_DATA_MARKER = /window\[\s*['"]PRODUCT_DATA['"]\s*\]\s*=\s*\[\s*\]/;
+/** The declaration every T-Soft page carries, results or not, in either theme's spelling. */
+export const PRODUCT_DATA_MARKER = /(?:window\[\s*['"]PRODUCT_DATA['"]\s*\]|\bvar\s+PRODUCT_DATA)\s*=\s*\[\s*\]/;
 
 /** One `PRODUCT_DATA.push(JSON.parse('...'))`; group 1 is the JavaScript string literal's body. */
 export const PRODUCT_DATA_PUSH = /PRODUCT_DATA\.push\(\s*JSON\.parse\(\s*'((?:[^'\\]|\\.)*)'\s*\)\s*\)/g;

@@ -15,6 +15,11 @@ export interface TsoftShop {
    * whether it is available. Default true.
    */
   stockIsCounted?: boolean;
+  /**
+   * Quantities at or above this are the shop's placeholder for "in stock",
+   * not a count. Default TSOFT_UNCOUNTED_STOCK (99999); Görsu uses 9999 and 10000.
+   */
+  uncountedStockFrom?: number;
 }
 
 /** T-Soft writes the lira as "TL". */
@@ -44,7 +49,7 @@ export const extractProducts = (provider: string, html: string): unknown[] => {
 
 export const toTsoftOffer = (shop: TsoftShop, raw: RawTsoftProduct, fetchedAt: string): Offer => {
   const currency = currencyCode(raw.currency_target);
-  const uncounted = shop.stockIsCounted === false || raw.quantity >= TSOFT_UNCOUNTED_STOCK;
+  const uncounted = shop.stockIsCounted === false || raw.quantity >= (shop.uncountedStockFrom ?? TSOFT_UNCOUNTED_STOCK);
   return {
     provider: shop.meta.id,
     sku: raw.code,

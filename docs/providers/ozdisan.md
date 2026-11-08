@@ -13,6 +13,8 @@ No documented public API. The adapter calls the same JSON endpoints the site's o
 
 A search costs one category request plus one list request for each of the busiest categories until enough offers are found, at most three. Requests to `www.ozdisan.com` are spaced at least 500 ms apart and sent with this project's User-Agent.
 
+`robots.txt` disallows `/api/` and `/*search=` for crawlers, which keeps these endpoints out of search engine indexes; there is no other way to search the site, whose own search page calls them. This adapter only calls them when a user searches, a few requests per search, spaced and cached, and never touches account, cart or order paths.
+
 The endpoints were found by [mert-ozkul/ozdisan-mcp](https://github.com/mert-ozkul/ozdisan-mcp) (MIT); this adapter relies on that work for where to look, and was checked against the live site on 2026-11-08. Being undocumented, they can change at any time: the adapter's schemas then report a `provider_schema_changed` warning.
 
 ## Prices and stock

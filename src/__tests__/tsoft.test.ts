@@ -75,6 +75,11 @@ describe("T-Soft platform", () => {
     assert.deepEqual(await provider.search("NE555", { limit: 5 }), { offers: [], warnings: [] });
   });
 
+  it("recognises the older themes' declaration (var PRODUCT_DATA = [], seen on Robo90)", () => {
+    const html = `<script>var PRODUCT_DATA = [] , CATEGORY_DATA = {};</script><script>PRODUCT_DATA.push(JSON.parse('{\\"id\\":\\"1\\"}'));</script>`;
+    assert.deepEqual(extractProducts("robo90", html), [{ id: "1" }]);
+  });
+
   it("calls a page without the product data declaration a format change", async () => {
     const { provider } = shopWith(direncProvider, "<html><body>redesigned</body></html>");
     await assert.rejects(
