@@ -1,6 +1,7 @@
 import { altanelektronikProvider } from "./altanelektronik/index.js";
 import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
 import { cakirelektronikProvider } from "./cakirelektronik/index.js";
+import { devremarktProvider } from "./devremarkt/index.js";
 import { direncProvider } from "./direnc/index.js";
 import { domirobotProvider } from "./domirobot/index.js";
 import { eKomponentProvider } from "./e-komponent/index.js";
@@ -65,6 +66,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   robotikdevreProvider,
   komponentciProvider,
   domirobotProvider,
+  devremarktProvider,
 ];
 
 /** Minimum spacing between requests to each host, collected from the providers. */
