@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-54-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-25-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-29-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-8-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-78-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-49-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-29-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-8-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -24,11 +24,14 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `acilkomponent` | [Acil Komponent](https://www.acilkomponent.com) | Distributor | TR | OpenCart | Search page | None | In stock only | [acilkomponent.md](docs/providers/acilkomponent.md) |
 | `akimla` | [Akımla](https://www.akimla.com) | Maker shop | TR | superKET | Search page | None | In stock only | [akimla.md](docs/providers/akimla.md) |
+| `aldemirsolarmarket` | [Aldemir Solar Market](https://www.aldemirsolarmarket.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [aldemirsolarmarket.md](docs/providers/aldemirsolarmarket.md) |
 | `alpgenrobotics` | [ALPGEN Robotics](https://www.alpgenrobotics.com) | Maker shop | TR | superKET | Search page | None | Not shown | [alpgenrobotics.md](docs/providers/alpgenrobotics.md) |
 | `altanelektronik` | [Altan Elektronik](https://www.altanelektronik.net) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [altanelektronik.md](docs/providers/altanelektronik.md) |
 | `anka-online` | [Anka Online](https://www.anka-online.com) | Distributor | TR | Ticimax | Product list API | None | Count | [anka-online.md](docs/providers/anka-online.md) |
 | `arkotekelektronik` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | TR | T-Soft | Search page | None | Count | [arkotekelektronik.md](docs/providers/arkotekelektronik.md) |
 | `cakirelektronik` | [Çakır Elektronik](https://www.cakirelektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [cakirelektronik.md](docs/providers/cakirelektronik.md) |
+| `cksenerji` | [CKS Enerji](https://cksenerji.com) | Distributor | TR | OpenCart | Search page | None | Not shown | [cksenerji.md](docs/providers/cksenerji.md) |
+| `cysolarmarket` | [CY Solar Market](https://cysolarmarket.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [cysolarmarket.md](docs/providers/cysolarmarket.md) |
 | `deneystore` | [Deneystore](https://www.deneystore.com) | Maker shop | TR | PlatinMarket | Search page | None | In stock only | [deneystore.md](docs/providers/deneystore.md) |
 | `devremarketi` | [Devre Marketi](https://devremarketi.com) | Maker shop | TR | WooCommerce | Search page | None | In stock only | [devremarketi.md](docs/providers/devremarketi.md) |
 | `devremarkt` | [Devremarkt](https://www.devremarkt.com) | Maker shop | TR | Own software | Search page | None | In stock only | [devremarkt.md](docs/providers/devremarkt.md) |
@@ -36,17 +39,22 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `domirobot` | [Domirobot](https://www.domirobot.com) | Maker shop | TR | PlatinMarket | Search page | None | In stock only | [domirobot.md](docs/providers/domirobot.md) |
 | `e-komponent` | [e-komponent](https://www.e-komponent.com) | Distributor | TR | T-Soft | Search page | None | In stock only | [e-komponent.md](docs/providers/e-komponent.md) |
 | `e2onlinemarket` | [E2 Online Market](https://www.e2onlinemarket.com) | Distributor | TR | Ticimax | Product list API | None | Count | [e2onlinemarket.md](docs/providers/e2onlinemarket.md) |
+| `ekomobilsolar` | [Ekomobil Solar](https://www.ekomobilsolar.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [ekomobilsolar.md](docs/providers/ekomobilsolar.md) |
+| `ekonomiksolar` | [Ekonomik Solar](https://www.ekonomiksolar.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [ekonomiksolar.md](docs/providers/ekonomiksolar.md) |
 | `elektrix` | [Elektrix](https://www.elektrix.com) | Distributor | TR | T-Soft | Search page | None | Count | [elektrix.md](docs/providers/elektrix.md) |
 | `elektrodepo` | [Elektrodepo](https://www.elektrodepo.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektrodepo.md](docs/providers/elektrodepo.md) |
 | `elektronikport` | [Elektronikport](https://www.elektronikport.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektronikport.md](docs/providers/elektronikport.md) |
 | `elektrovadi` | [Elektrovadi](https://www.elektrovadi.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektrovadi.md](docs/providers/elektrovadi.md) |
 | `emosmarketing` | [Emos Marketing](https://www.emosmarketing.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [emosmarketing.md](docs/providers/emosmarketing.md) |
+| `enerjiburada` | [Enerji Burada](https://www.enerjiburada.com) | Distributor | TR | OpenCart | Search page | None | Not shown | [enerjiburada.md](docs/providers/enerjiburada.md) |
 | `enerjipaneli` | [Enerji Paneli](https://www.enerjipaneli.com) | Distributor | TR | PlatinMarket | Search page | None | In stock only | [enerjipaneli.md](docs/providers/enerjipaneli.md) |
 | `entegreci` | [Entegreci](https://www.entegreci.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [entegreci.md](docs/providers/entegreci.md) |
 | `entegredunyasi` | [Entegre Dünyası](https://www.entegredunyasi.com.tr) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [entegredunyasi.md](docs/providers/entegredunyasi.md) |
 | `f1depo` | [F1Depo](https://www.f1depo.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [f1depo.md](docs/providers/f1depo.md) |
 | `faznotralgotur` | [Faz Nötr](https://www.faznotralgotur.net) | Distributor | TR | OpenCart | Search page | None | Not shown | [faznotralgotur.md](docs/providers/faznotralgotur.md) |
+| `globalenerjimarketim` | [Global Enerji Marketim](https://www.globalenerjimarketim.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [globalenerjimarketim.md](docs/providers/globalenerjimarketim.md) |
 | `gorsuelektronik` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | TR | T-Soft | Search page | None | Count, or in stock | [gorsuelektronik.md](docs/providers/gorsuelektronik.md) |
+| `grafenmarket` | [Grafen Market](https://grafenmarket.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [grafenmarket.md](docs/providers/grafenmarket.md) |
 | `hatfonelektronik` | [Hatfon Elektronik](https://www.hatfon.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [hatfonelektronik.md](docs/providers/hatfonelektronik.md) |
 | `karakoydepo` | [Karaköy Depo](https://www.karakoydepo.com) | Distributor | TR | Ticimax | Product list API | None | Count | [karakoydepo.md](docs/providers/karakoydepo.md) |
 | `karakoyelektronik` | [Karaköy Elektronik](https://www.karakoyelektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [karakoyelektronik.md](docs/providers/karakoyelektronik.md) |
@@ -56,9 +64,12 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `ledurunleri` | [LED Ürünleri](https://www.ledurunleri.com) | Distributor | TR | OpenCart | Search page | None | In stock only | [ledurunleri.md](docs/providers/ledurunleri.md) |
 | `meonotomasyon` | [Meon Robotik Otomasyon](https://www.meonotomasyon.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [meonotomasyon.md](docs/providers/meonotomasyon.md) |
 | `merterelektronik` | [Merter Elektronik](https://www.merterelektronik.com) | Distributor | TR | Ticimax | Product list API | None | Count | [merterelektronik.md](docs/providers/merterelektronik.md) |
+| `milenerjieticaret` | [Mil Enerji](https://www.milenerjieticaret.com) | Distributor | TR | Ticimax | Product list API | None | Count | [milenerjieticaret.md](docs/providers/milenerjieticaret.md) |
 | `modulelektronik` | [Modül Elektronik](https://www.modulelektronik.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [modulelektronik.md](docs/providers/modulelektronik.md) |
 | `motorobit` | [Motorobit](https://www.motorobit.com) | Maker shop | TR | T-Soft | Search page | None | Count | [motorobit.md](docs/providers/motorobit.md) |
 | `ozdisan` | [Özdisan](https://www.ozdisan.com) | Distributor | TR | Own software | Site endpoints | None | Count | [ozdisan.md](docs/providers/ozdisan.md) |
+| `pilyurdu` | [Pil Yurdu](https://pilyurdu.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [pilyurdu.md](docs/providers/pilyurdu.md) |
+| `powerenerji` | [Power Enerji](https://satis.powerenerji.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [powerenerji.md](docs/providers/powerenerji.md) |
 | `robiduck` | [Robiduck](https://www.robiduck.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robiduck.md](docs/providers/robiduck.md) |
 | `robitshop` | [Robitshop](https://www.robitshop.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robitshop.md](docs/providers/robitshop.md) |
 | `robiz` | [Robiz](https://robiz.net) | Maker shop | TR | OpenCart | Shop's product file | None | In stock only | [robiz.md](docs/providers/robiz.md) |
@@ -73,9 +84,22 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `robotzade` | [Robotzade](https://www.robotzade.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robotzade.md](docs/providers/robotzade.md) |
 | `samm` | [Samm Market](https://market.samm.com) | Distributor | TR | ikas | Storefront API | None | Count | [samm.md](docs/providers/samm.md) |
 | `sersateknoloji` | [Sersa Teknoloji](https://www.sersateknoloji.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [sersateknoloji.md](docs/providers/sersateknoloji.md) |
+| `solarakumarket` | [Solar Akü Market](https://solarakumarket.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [solarakumarket.md](docs/providers/solarakumarket.md) |
+| `solarburda` | [Solarburda](https://www.solarburda.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [solarburda.md](docs/providers/solarburda.md) |
+| `solarenerjipazari` | [Solar Enerji Pazarı](https://www.solarenerjipazari.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [solarenerjipazari.md](docs/providers/solarenerjipazari.md) |
+| `solarpanelim` | [Solarpanelim](https://www.solarpanelim.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [solarpanelim.md](docs/providers/solarpanelim.md) |
+| `solarsanalmarket` | [Solar Sanal Market](https://www.solarsanalmarket.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [solarsanalmarket.md](docs/providers/solarsanalmarket.md) |
+| `solarsepet` | [Solar Sepet](https://solarsepet.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [solarsepet.md](docs/providers/solarsepet.md) |
+| `solarseti` | [SolarSeti](https://www.solarseti.com) | Distributor | TR | OpenCart | Search page | None | Not shown | [solarseti.md](docs/providers/solarseti.md) |
+| `solartedarik` | [Solar Tedarik](https://www.solartedarik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [solartedarik.md](docs/providers/solartedarik.md) |
+| `soyturksolar` | [Soytürk Solar](https://soyturksolar.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [soyturksolar.md](docs/providers/soyturksolar.md) |
+| `sunlinemarket` | [Sunline Market](https://sunlinemarket.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [sunlinemarket.md](docs/providers/sunlinemarket.md) |
+| `teknovasyonarge` | [Teknovasyon Arge](https://www.teknovasyonarge.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [teknovasyonarge.md](docs/providers/teknovasyonarge.md) |
 | `tlsrobotik` | [TLS Robotik](https://www.tlsrobotik.com) | Maker shop | TR | Ticimax | Product list API | None | Count | [tlsrobotik.md](docs/providers/tlsrobotik.md) |
 | `ulutaselektronik` | [Ulutaş Elektronik](https://www.ulutaselektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [ulutaselektronik.md](docs/providers/ulutaselektronik.md) |
+| `voltpilbatarya` | [Volt Pil Batarya](https://voltpilbatarya.com) | Distributor | TR | Ticimax | Product list API | None | Count | [voltpilbatarya.md](docs/providers/voltpilbatarya.md) |
 | `watelotomasyon` | [Watel Otomasyon](https://watelotomasyon.com.tr) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [watelotomasyon.md](docs/providers/watelotomasyon.md) |
+| `yapibahce` | [Yapı Bahçe Enerji](https://www.yapibahce.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [yapibahce.md](docs/providers/yapibahce.md) |
 
 All of them answer one search together; `GET /providers` and the MCP tool `providers_list` show the same list with each provider's shipping, customs model and price basis.
 
