@@ -2,7 +2,7 @@ import { ProviderSchemaError } from "@/core/errors.js";
 import { decodeEntities } from "@/core/html.js";
 import { rankByQuery } from "@/core/rank.js";
 import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "@/core/vat.js";
-import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { detailsFromPage, type ProductPageShape } from "@/providers/details.js";
 import { parseItems } from "@/providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
 import { CARD_START, PLATFORM_MARK, RawSofttrCard } from "./api.js";
@@ -13,6 +13,12 @@ export interface SofttrShop {
   baseUrl: string;
   /** Spacing between requests to the shop, in ms. Default 1500. */
   intervalMs?: number;
+  /**
+   * The platform writes the shop's "Ürün Kodu" as both sku and mpn. Jet Solar
+   * enters manufacturers' part numbers (SCC115085411); Robotronik its own codes
+   * (A0819, the end of each address), so there the mpn is dropped. Default true.
+   */
+  codeIsPartNumber?: boolean;
 }
 
 /** The product page's description block. */
@@ -36,13 +42,17 @@ export const extractCards = (provider: string, html: string): unknown[] => {
     const title = /<a href="([^"]+)" class="[^"]*\burun-title\b[^"]*">([\s\S]*?)<\/a>/.exec(card);
     // The title is cut to fit the card; the picture's alt text is the full name.
     const alt = /<img\b[^>]*\balt="([^"]+)"/.exec(card)?.[1];
-    const price = /<div class="[^"]*\burun-fiyat\b[^"]*">([\s\S]*?)<\/div>/.exec(card)?.[1];
+    // Robotronik adds a style attribute: <div class="col-12 urun-fiyat urun-fiyat-mobile" style="left: auto;">
+    const price = /<div class="[^"]*\burun-fiyat\b[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(card)?.[1];
+    const listPrice = /<div class="[^"]*\burun-fiyat1\b[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(card)?.[1];
     return {
       id: /\bHemenAL\((\d+)/.exec(card)?.[1] ?? null,
       name: alt ? decodeEntities(alt).trim() : title ? textOf(title[2]!) : null,
       path: title ? decodeEntities(title[1]!) : null,
       price: price && textOf(price) ? textOf(price) : null,
+      listPrice: listPrice && textOf(listPrice) ? textOf(listPrice) : null,
       hasCartButton: /\bHemenAL\(/.test(card),
+      soldOut: /<div class="urun-tukendi\b/.test(card),
       badge: /<div class="[^"]*\bucretsiz-kargo\b[^"]*">([^<]*)</.exec(card)?.[1]?.trim() || null,
     };
   });
@@ -56,7 +66,7 @@ export const toSofttrOffer = (shop: SofttrShop, card: RawSofttrCard, fetchedAt: 
     mpn: null,
     manufacturer: null,
     description: card.name,
-    stock: null,
+    stock: card.soldOut ? 0 : null,
     moq: null,
     orderMultiple: null,
     packaging: null,
@@ -71,7 +81,9 @@ export const toSofttrOffer = (shop: SofttrShop, card: RawSofttrCard, fetchedAt: 
     priceBasis: shop.meta.priceBasis,
     extra: {
       ...(card.id ? { productId: card.id } : {}),
-      ...(card.price === null ? { priceOnRequest: true } : { inStock: card.hasCartButton }),
+      // A sold-out card keeps its cart button (Robotronik): the badge decides.
+      ...(card.price === null ? { priceOnRequest: true } : { inStock: card.hasCartButton && !card.soldOut }),
+      ...(card.listPrice !== null && card.price !== null && card.listPrice > card.price ? { listPrice: card.listPrice } : {}),
       ...(card.badge ? { badge: card.badge } : {}),
     },
     fetchedAt,
@@ -90,14 +102,21 @@ export const createSofttrProvider = (shop: SofttrShop): ProviderModule => {
     hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
     create: ({ http, now = () => new Date() }: ProviderContext) => ({
       meta,
-      getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
+      async getProduct(url) {
+        const { body } = await http.text(shop.meta.id, url, { headers: { accept: "text/html", "accept-language": "tr" } });
+        const read = detailsFromPage(shop.meta, url, body, PRODUCT_PAGE, now().toISOString());
+        const product = shop.codeIsPartNumber === false ? { ...read, mpn: null } : read;
+        // Robotronik: "Kalan Stok Miktarı: <span class="kalan-stok-sayi">9 </span>"; Jet Solar's pages have no such line.
+        const left = /class="[^"]*\bkalan-stok-sayi\b[^"]*">\s*(\d+)\s*</.exec(body)?.[1];
+        return { product: left === undefined ? product : { ...product, extra: { ...product.extra, stock: Number(left) } }, warnings: [] };
+      },
       async search(query, { limit }) {
         const params = new URLSearchParams({ pagename: "search", q: query });
         const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/index.php?${params}`, {
           headers: { accept: "text/html", "accept-language": "tr" },
         });
         const { items, warnings } = parseItems(shop.meta.id, "search result card", RawSofttrCard, extractCards(shop.meta.id, body));
-        const ranked = rankByQuery(query, items, (card) => ({ text: card.name, available: card.price !== null }));
+        const ranked = rankByQuery(query, items, (card) => ({ text: card.name, available: card.price !== null && !card.soldOut }));
         const fetchedAt = now().toISOString();
         return { offers: ranked.slice(0, limit).map((card) => toSofttrOffer(shop, card, fetchedAt)), warnings };
       },
