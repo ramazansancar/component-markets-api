@@ -5,6 +5,7 @@ import { alpgenroboticsProvider } from "./alpgenrobotics/index.js";
 import { altanelektronikProvider } from "./altanelektronik/index.js";
 import { ankaOnlineProvider } from "./anka-online/index.js";
 import { ankarabataryapilProvider } from "./ankarabataryapil/index.js";
+import { ankarobotProvider } from "./ankarobot/index.js";
 import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
 import { atakaleProvider } from "./atakale/index.js";
 import { cakirelektronikProvider } from "./cakirelektronik/index.js";
@@ -31,11 +32,13 @@ import { entegreciProvider } from "./entegreci/index.js";
 import { entegredunyasiProvider } from "./entegredunyasi/index.js";
 import { f1depoProvider } from "./f1depo/index.js";
 import { faznotralgoturProvider } from "./faznotralgotur/index.js";
+import { filamentmarketimProvider } from "./filamentmarketim/index.js";
 import { globalenerjimarketimProvider } from "./globalenerjimarketim/index.js";
 import { gorsuelektronikProvider } from "./gorsuelektronik/index.js";
 import { grafenmarketProvider } from "./grafenmarket/index.js";
 import { gunesdukkanProvider } from "./gunesdukkan/index.js";
 import { hatfonelektronikProvider } from "./hatfonelektronik/index.js";
+import { ionbatechProvider } from "./ionbatech/index.js";
 import { jetsolarProvider } from "./jetsolar/index.js";
 import { karakoydepoProvider } from "./karakoydepo/index.js";
 import { karakoyelektronikProvider } from "./karakoyelektronik/index.js";
@@ -43,14 +46,20 @@ import { kartalotomasyonProvider } from "./kartalotomasyon/index.js";
 import { komponentciProvider } from "./komponentci/index.js";
 import { komponentstoreProvider } from "./komponentstore/index.js";
 import { ledurunleriProvider } from "./ledurunleri/index.js";
+import { lityummarketProvider } from "./lityummarket/index.js";
+import { makerfabrikaProvider } from "./makerfabrika/index.js";
 import { meonotomasyonProvider } from "./meonotomasyon/index.js";
 import { merterelektronikProvider } from "./merterelektronik/index.js";
 import { milenerjieticaretProvider } from "./milenerjieticaret/index.js";
 import { modulelektronikProvider } from "./modulelektronik/index.js";
 import { motorobitProvider } from "./motorobit/index.js";
 import { ozdisanProvider } from "./ozdisan/index.js";
+import { pildunyasiProvider } from "./pildunyasi/index.js";
+import { pilevreniProvider } from "./pilevreni/index.js";
+import { pilpaketiProvider } from "./pilpaketi/index.js";
 import { pilyurduProvider } from "./pilyurdu/index.js";
 import { powerenerjiProvider } from "./powerenerji/index.js";
+import { pusula3dProvider } from "./pusula3d/index.js";
 import { radikalsolarProvider } from "./radikalsolar/index.js";
 import { robiduckProvider } from "./robiduck/index.js";
 import { robitshopProvider } from "./robitshop/index.js";
@@ -83,6 +92,7 @@ import { sunlinemarketProvider } from "./sunlinemarket/index.js";
 import { teknovasyonargeProvider } from "./teknovasyonarge/index.js";
 import { tlsrobotikProvider } from "./tlsrobotik/index.js";
 import { ulutaselektronikProvider } from "./ulutaselektronik/index.js";
+import { voltajProvider } from "./voltaj/index.js";
 import { voltpilbataryaProvider } from "./voltpilbatarya/index.js";
 import { watelotomasyonProvider } from "./watelotomasyon/index.js";
 import { yapibahceProvider } from "./yapibahce/index.js";
@@ -102,6 +112,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   altanelektronikProvider,
   ankaOnlineProvider,
   ankarabataryapilProvider,
+  ankarobotProvider,
   arkotekelektronikProvider,
   atakaleProvider,
   cakirelektronikProvider,
@@ -128,11 +139,13 @@ export const PROVIDERS: readonly ProviderModule[] = [
   entegredunyasiProvider,
   f1depoProvider,
   faznotralgoturProvider,
+  filamentmarketimProvider,
   globalenerjimarketimProvider,
   gorsuelektronikProvider,
   grafenmarketProvider,
   gunesdukkanProvider,
   hatfonelektronikProvider,
+  ionbatechProvider,
   jetsolarProvider,
   karakoydepoProvider,
   karakoyelektronikProvider,
@@ -140,14 +153,20 @@ export const PROVIDERS: readonly ProviderModule[] = [
   komponentciProvider,
   komponentstoreProvider,
   ledurunleriProvider,
+  lityummarketProvider,
+  makerfabrikaProvider,
   meonotomasyonProvider,
   merterelektronikProvider,
   milenerjieticaretProvider,
   modulelektronikProvider,
   motorobitProvider,
   ozdisanProvider,
+  pildunyasiProvider,
+  pilevreniProvider,
+  pilpaketiProvider,
   pilyurduProvider,
   powerenerjiProvider,
+  pusula3dProvider,
   radikalsolarProvider,
   robiduckProvider,
   robitshopProvider,
@@ -180,6 +199,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   teknovasyonargeProvider,
   tlsrobotikProvider,
   ulutaselektronikProvider,
+  voltajProvider,
   voltpilbataryaProvider,
   watelotomasyonProvider,
   yapibahceProvider,

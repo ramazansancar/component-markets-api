@@ -4,6 +4,8 @@ import { describe, it } from "node:test";
 import { HttpClient } from "@/core/http.js";
 import { akimlaProvider } from "@/providers/akimla/index.js";
 import { alpgenroboticsProvider } from "@/providers/alpgenrobotics/index.js";
+import { pilpaketiProvider } from "@/providers/pilpaketi/index.js";
+import { voltajProvider } from "@/providers/voltaj/index.js";
 import { OfferSchema, ProductDetailsSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
@@ -53,6 +55,32 @@ describe("Qukasoft platform", () => {
     const camp = answer.offers.find((offer) => offer.description?.includes("Yaz Kampı"))!;
     assert.equal(camp.priceBreaks[0]!.unitPrice, 9900);
     assert.equal(camp.extra.listPrice, 11900);
+  });
+
+  it("reads Voltaj's amounts in its English format, VAT unknown", async () => {
+    const { provider } = shopWith(voltajProvider, page("voltaj-search-arduino.html"));
+    const answer = await provider.search("arduino", { limit: 10 });
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 3);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const sim = answer.offers.find((offer) => offer.description?.startsWith("SIM808"))!;
+    assert.deepEqual(sim.priceBreaks, [{ quantity: 1, unitPrice: 1249.52, unitPriceExVat: null, unitPriceIncVat: null, currency: "TRY" }]);
+    assert.equal(sim.extra.listPrice, 1561.89);
+    const box = answer.offers.find((offer) => offer.description?.includes("Hobi Kutusu"))!;
+    assert.equal(box.priceBreaks[0]!.unitPrice, 85.32, "a dot is the decimal point here, not a thousands mark");
+  });
+
+  it("reads Pil Paketi's cards: attributes on the card, a price per kilogram", async () => {
+    const { provider } = shopWith(pilpaketiProvider, page("pilpaketi-search-18650.html"));
+    const answer = await provider.search("18650", { limit: 10 });
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 3);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+    const [strip] = answer.offers;
+    assert.equal(strip!.priceBreaks[0]!.unitPrice, 1905.61);
+    assert.equal(strip!.extra.salesUnit, "kilogram");
+    assert.equal(strip!.extra.inStock, true);
   });
 
   it("puts what can be bought first among equal matches", async () => {
