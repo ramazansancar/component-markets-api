@@ -11,10 +11,11 @@ WooCommerce's public Store API, `GET /wp-json/wc/store/v1/products?search=<query
 ## Prices and stock
 
 - One price per product, no quantity breaks, in whole TL as the page shows them.
-- **VAT is not known (verify):** no page or cart notice was checked that says whether prices include it, and the page's structured data says `valueAddedTaxIncluded: false`. So `priceBasis.vat` is `unknown`, `vat` is unknown, and `unitPriceExVat` and `unitPriceIncVat` are `null`. Do not compare `unitPrice` with other shops' prices as it stands.
+- Prices are without VAT, though the page does not say so: the cart adds VAT as a line of its own (42.509 TL + 8.502 TL, checked in the cart 2026-11-09). The price with VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`).
+- The shop rounds to whole lira, which matters on cheap parts: 6 TL + 1 TL VAT shows as 7 TL in the cart where this project says 7,20 TL.
 - Stock is the shop's count, read from the order limit (`add_to_cart.maximum`).
 - `sku` is the shop's code (`RBEL0293`) or Keyestudio's (`KS0034`). The brand `OEM` gives `manufacturer: null`, with the text in `extra.brand`. `mpn` is `null`.
 
 ## Shipping
 
-Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+A flat 275 TL in the cart, the same for Manisa, Istanbul and Hakkari (checked 2026-11-09). Free-shipping threshold: not found. Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.

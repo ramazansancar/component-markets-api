@@ -1,6 +1,6 @@
 import { isNoBrand } from "../../core/brand.js";
 import { decodeEntities } from "../../core/html.js";
-import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "../../core/vat.js";
+import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
 import { parseEnvelope, parseItems } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
 import { RawProductList, RawWooProduct, STORE_API_PATH, WOO_UNCOUNTED_MAXIMUM } from "./api.js";
@@ -42,8 +42,6 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
   const brand = text(raw.brands?.[0]?.name);
   const minimum = raw.add_to_cart.minimum ?? 1;
   const multiple = raw.add_to_cart.multiple_of ?? 1;
-  // Without knowing the basis, no rate would make the other view right.
-  const vat = shop.meta.priceBasis.vat === "unknown" ? UNKNOWN_VAT : VAT;
   return {
     provider: shop.meta.id,
     sku: text(raw.sku),
@@ -55,8 +53,8 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
     orderMultiple: multiple > 1 ? multiple : null,
     packaging: null,
     // A price of 0 is how a shop hides the price; a variable product starts at its lowest variation.
-    priceBreaks: price > 0 && raw.is_purchasable !== false ? [priceBreak(1, price, prices.currency_code, shop.meta.priceBasis, vat)] : [],
-    vat,
+    priceBreaks: price > 0 && raw.is_purchasable !== false ? [priceBreak(1, price, prices.currency_code, shop.meta.priceBasis, VAT)] : [],
+    vat: VAT,
     leadTimeDays: null,
     lifecycle: null,
     datasheetUrl: null,

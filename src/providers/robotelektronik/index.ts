@@ -10,8 +10,8 @@ export const meta: ProviderMeta = {
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://robotelektronik.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
-  // The shop says nowhere whether its prices include VAT; see the guide.
-  priceBasis: { vat: "unknown", duties: "n/a" },
+  // Prices are without VAT: the cart adds it as a line of its own.
+  priceBasis: { vat: "excluded", duties: "n/a" },
   capabilities: { search: "yes" },
   docs: "docs/providers/robotelektronik.md",
   contract: { query: "arduino" },

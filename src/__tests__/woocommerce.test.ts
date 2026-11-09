@@ -44,7 +44,7 @@ describe("WooCommerce platform", () => {
     assert.equal(answer.offers[3]!.manufacturer, "IMRAD");
   });
 
-  it("asks Robot Elektronik for TL, since its plugin otherwise answers in whole dollars, and claims nothing about VAT", async () => {
+  it("asks Robot Elektronik for TL, since its plugin otherwise answers in whole dollars, whose prices are without VAT", async () => {
     const { provider, calls } = shopWith(robotelektronikProvider, list("robotelektronik-search-dht11.json"));
     const answer = await provider.search("dht11", { limit: 3 });
     assert.equal(calls[0]!.url, "https://robotelektronik.com/wp-json/wc/store/v1/products?search=dht11&per_page=3&wmc-currency=TRY");
@@ -55,9 +55,9 @@ describe("WooCommerce platform", () => {
     assert.equal(sensor!.sku, "RBEL0293");
     assert.equal(sensor!.stock, 5);
     assert.equal(sensor!.manufacturer, null);
-    assert.equal(sensor!.priceBasis.vat, "unknown");
-    assert.deepEqual(sensor!.vat, { rate: null, source: null });
-    assert.deepEqual(sensor!.priceBreaks, [{ quantity: 1, unitPrice: 21, unitPriceExVat: null, unitPriceIncVat: null, currency: "TRY" }]);
+    assert.equal(sensor!.priceBasis.vat, "excluded");
+    assert.deepEqual(sensor!.vat, { rate: 20, source: "standard-rate" });
+    assert.deepEqual(sensor!.priceBreaks, [{ quantity: 1, unitPrice: 21, unitPriceExVat: 21, unitPriceIncVat: 25.2, currency: "TRY" }]);
     assert.equal(answer.offers[2]!.manufacturer, "KEYESTUDIO");
   });
 
