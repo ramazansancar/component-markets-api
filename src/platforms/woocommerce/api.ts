@@ -23,6 +23,8 @@ export const RawProductList = z.array(z.unknown());
 const minorAmount = z.string().regex(/^\d+$/, "expected an amount in minor units, digits only");
 
 export const RawWooProduct = z.looseObject({
+  /** What the page shows; Watel Otomasyon adds a dollar price here ("$33,59 + KDV"). */
+  price_html: z.string().nullish(),
   /** Some shops state the brand here ("Marka") and not in brands. */
   attributes: z.array(z.looseObject({ name: z.string(), terms: z.array(z.looseObject({ name: z.string() })).nullish() })).nullish(),
   id: z.number().int(),

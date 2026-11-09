@@ -45,6 +45,10 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
   const brandAttribute = raw.attributes?.find((attribute) => foldBrand(attribute.name) === "marka")?.terms?.[0]?.name;
   const brand = text(raw.brands?.[0]?.name) ?? text(brandAttribute);
   const minimum = raw.add_to_cart.minimum ?? 1;
+  const dollars = /\$\s*(\d[\d.]*(?:,\d+)?)\s*\+\s*KDV/.exec(decodeEntities(raw.price_html ?? "").replace(/<[^>]*>/g, " "))?.[1];
+  const ownDollars = dollars
+    ? { amount: Number(dollars.replace(/\./g, "").replace(",", ".")), currency: "USD", vat: "excluded" as const, listAmount: null }
+    : null;
   const multiple = raw.add_to_cart.multiple_of ?? 1;
   return {
     provider: shop.meta.id,
@@ -57,6 +61,7 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
     orderMultiple: multiple > 1 ? multiple : null,
     packaging: null,
     // A price of 0 is how a shop hides the price; a variable product starts at its lowest variation.
+    ...(ownDollars ? { otherCurrencyPrices: [ownDollars] } : {}),
     priceBreaks: price > 0 && raw.is_purchasable !== false ? [priceBreak(1, price, prices.currency_code, shop.meta.priceBasis, VAT)] : [],
     vat: VAT,
     leadTimeDays: null,
