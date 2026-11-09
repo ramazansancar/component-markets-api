@@ -14,6 +14,8 @@ import { faznotralgoturProvider } from "../providers/faznotralgotur/index.js";
 import { hatfonelektronikProvider } from "../providers/hatfonelektronik/index.js";
 import { komponentciProvider } from "../providers/komponentci/index.js";
 import { ledurunleriProvider } from "../providers/ledurunleri/index.js";
+import { motorobitProvider } from "../providers/motorobit/index.js";
+import { robocomboProvider } from "../providers/robocombo/index.js";
 import { robizProvider } from "../providers/robiz/index.js";
 import { sammProvider } from "../providers/samm/index.js";
 import { tlsrobotikProvider } from "../providers/tlsrobotik/index.js";
@@ -75,6 +77,13 @@ describe("Product page reader", () => {
     ]);
   });
 
+  it("joins a table's value that ended up on its own line", () => {
+    assert.deepEqual(specsFromText("GPIO\n: 40 pin\nEthernet\n: Yes"), [
+      { name: "GPIO", value: "40 pin" },
+      { name: "Ethernet", value: "Yes" },
+    ]);
+  });
+
   it("reads a schema.org product from a list or a graph, and ignores what it cannot read", () => {
     const script = (value: string) => `<script type="application/ld+json">${value}</script>`;
     assert.equal(structuredProduct(script('[{"@type":"BreadcrumbList"},{"@type":"Product","name":"A&amp;B"}]'))?.name, "A&B");
@@ -100,6 +109,19 @@ describe("get_product by platform", () => {
     assert.equal(spec(product, "Besleme Gerilimi"), "4,5V - 16V");
     assert.equal(spec(product, "Ürün Kategorisi"), undefined, "says nothing about the part");
     assert.match(product.description!, /^NE555G SOP8 Zamanlayıcı Entegresi\n/);
+  });
+
+  it("T-Soft: another theme's features block, in lines, not schema.org's single run of text (Motorobit)", async () => {
+    const { product } = await read(motorobitProvider, "motorobit--shield.html", "https://www.motorobit.com/arduino-esp8266-wifi-shield");
+    assert.ok(product.description!.includes("\n"));
+    assert.equal(product.sku, "ARD.ASH.01.000049");
+    assert.deepEqual(product.extra.barcodes, ["0781326287633"]);
+  });
+
+  it("ikas: another theme's tab, not the page's sales sentence (Robocombo)", async () => {
+    const { product } = await read(robocomboProvider, "robocombo--book.html", "https://robocombo.com/usengecler-icin-arduino-4986");
+    assert.match(product.description!, /eğitim kitabıdır/);
+    assert.doesNotMatch(product.description!, /aynı gün kargoda/);
   });
 
   it("IdeaSoft: a description stored with escaped markup, size and weight (Hatfon)", async () => {
@@ -291,6 +313,22 @@ describe("Service getProduct", () => {
     assert.equal(answer.product!.description, null);
     assert.deepEqual(answer.product!.extra.descriptionImages, ["https://www.komponentci.net/uploads/a3144.jpeg"]);
   });
+
+  for (const [label, mpn, expected, barcodes] of [
+    ["a barcode", "5056561804248", null, ["5056561804248"]],
+    ["the shop's own number", "37634", null, undefined],
+    ["a part number", "ORB-12-100AH-1280", "ORB-12-100AH-1280", undefined],
+  ] as const) {
+    it(`tells ${label} in the part number field`, async () => {
+      const ld = JSON.stringify({ "@type": "Product", name: "X", mpn });
+      const { service } = serviceWith([
+        () => new Response(`<script type="application/ld+json">${ld}</script>`, { headers: { "content-type": "text/html" } }),
+      ]);
+      const { product } = await service.getProduct({ provider: "komponentci", url: URL_OK });
+      assert.equal(product!.mpn, expected);
+      assert.deepEqual(product!.extra.barcodes, barcodes);
+    });
+  }
 
   it("reads a product once, then from its copy", async () => {
     const { service, calls } = serviceWith([html]);

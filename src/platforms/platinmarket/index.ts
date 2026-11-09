@@ -114,15 +114,15 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
   };
 };
 
+/** Where a product page keeps its description. */
+const PRODUCT_PAGE: ProductPageShape = { description: ["urun_aciklama"], specs: ["urun_ozellikler"] };
+
 /**
  * A provider for one PlatinMarket storefront. The shop's provider folder only
  * passes its meta and address:
  *
  *   export const komponentciProvider = createPlatinProvider({ meta, baseUrl: "https://www.komponentci.net" });
  */
-/** Where a product page keeps its description. */
-const PRODUCT_PAGE: ProductPageShape = { description: ["urun_aciklama"], specs: ["urun_ozellikler"] };
-
 export const createPlatinProvider = (shop: PlatinShop): ProviderModule => {
   const withDetails: ProviderMeta = { ...shop.meta, platform: "PlatinMarket", capabilities: { ...shop.meta.capabilities, details: "yes" } };
   return {

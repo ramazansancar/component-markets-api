@@ -91,6 +91,10 @@ export const detailsFromPage = (
     ]);
   }
   const description = block?.text || structured?.description || null;
+  // Digits only is a barcode (Samm) or the shop's own number (Merter), not a part number.
+  const statedMpn = structured?.mpn ?? null;
+  const mpn = statedMpn && !/^\d+$/.test(statedMpn) ? statedMpn : null;
+  const barcodes = [structured?.gtin, statedMpn && /^\d{12,14}$/.test(statedMpn) ? statedMpn : null].filter((code) => code != null);
   const descriptionImages = !block?.text && block ? imagesIn(block.html, url) : [];
   const specBlocks = (shape.specs ?? []).map((match) => elementMatching(html, match)).filter((inner) => inner !== null);
   const specText = [...specBlocks.map(htmlToText), description ?? ""].join("\n");
@@ -105,13 +109,13 @@ export const detailsFromPage = (
     description: description && description.length > MAX_DESCRIPTION ? `${description.slice(0, MAX_DESCRIPTION)}…` : description,
     specs: lifted.specs,
     sku: structured?.sku ?? lifted.sku,
-    mpn: structured?.mpn ?? null,
+    mpn,
     // A shop's own name in the brand field says who sells it, not who makes it.
     manufacturer: brand && !isNoBrand(brand) && foldBrand(brand) !== foldBrand(meta.name) ? brand : null,
     datasheetUrl: firstPdfLink(pdfSource, url),
     priceBreaks: [],
     extra: {
-      ...(structured?.gtin ? { barcodes: [structured.gtin] } : {}),
+      ...(barcodes.length ? { barcodes: [...new Set(barcodes)] } : {}),
       ...(model ? { model } : {}),
       ...(descriptionImages.length ? { descriptionImages } : {}),
     },

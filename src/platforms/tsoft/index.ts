@@ -96,15 +96,15 @@ export const toTsoftOffer = (shop: TsoftShop, raw: RawTsoftProduct, fetchedAt: s
   };
 };
 
+/** Where a product page keeps its description: themes have a numbered features tab, or a features block. */
+const PRODUCT_PAGE: ProductPageShape = { description: [/^tab-features-\d+$/, "product-fullbody", "product-features"] };
+
 /**
  * A provider for one T-Soft storefront. The shop's provider folder only
  * passes its meta and address:
  *
  *   export const robotistanProvider = createTsoftProvider({ meta, baseUrl: "https://www.robotistan.com" });
  */
-/** Where a product page keeps its description. */
-const PRODUCT_PAGE: ProductPageShape = { description: [/^tab-features-\d+$/] };
-
 export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
   const withDetails: ProviderMeta = { ...shop.meta, platform: "T-Soft", capabilities: { ...shop.meta.capabilities, details: "yes" } };
   return {

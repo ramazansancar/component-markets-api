@@ -77,6 +77,9 @@ export const toIdeasoftOffer = (shop: IdeasoftShop, listed: RawCatalogProduct, p
   };
 };
 
+/** Where a product page keeps its description. */
+const PRODUCT_PAGE: ProductPageShape = { description: ["product-detail"] };
+
 /**
  * A provider for one IdeaSoft storefront. The shop's provider folder only
  * passes its meta and address:
@@ -86,9 +89,6 @@ export const toIdeasoftOffer = (shop: IdeasoftShop, listed: RawCatalogProduct, p
  * A search reads the suggestion list (stock) and then the pages of the best
  * matching products (price, VAT, stock code, brand).
  */
-/** Where a product page keeps its description. */
-const PRODUCT_PAGE: ProductPageShape = { description: ["product-detail"] };
-
 export const createIdeasoftProvider = (shop: IdeasoftShop): ProviderModule => {
   const withDetails: ProviderMeta = { ...shop.meta, platform: "IdeaSoft", capabilities: { ...shop.meta.capabilities, details: "yes" } };
   return {

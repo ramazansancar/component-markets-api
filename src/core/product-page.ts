@@ -140,7 +140,8 @@ const SPEC_LINE = /^(?:- )?([^:]{2,50}):\s*(.{1,100})$/;
 /** "Boyutları: 44mm x 62mm" lines and two-column table rows, as written; the same name is kept once. */
 export const specsFromText = (text: string): Spec[] => {
   const specs = new Map<string, string>();
-  for (const line of text.split("\n")) {
+  // Some tables end up with the value on a line of its own: "GPIO\n: 40 pin".
+  for (const line of text.replace(/\n:\s*/g, ": ").split("\n")) {
     const match = SPEC_LINE.exec(line);
     if (!match) continue;
     const name = match[1]!.trim();

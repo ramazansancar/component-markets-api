@@ -125,8 +125,8 @@ interface Cached {
   expires: number;
 }
 
-/** Where a product page keeps its description: the theme's text block on the shops seen. */
-const PRODUCT_PAGE: ProductPageShape = { description: ["prose"], longestDescription: true };
+/** Where a product page keeps its description: a text block whose class differs by theme, repeated on the page. */
+const PRODUCT_PAGE: ProductPageShape = { description: ["prose", "tab-content"], longestDescription: true };
 
 /**
  * A provider for one ikas storefront. The shop's provider folder only passes
