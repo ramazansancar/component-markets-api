@@ -150,7 +150,7 @@ describe("get_product by platform", () => {
   });
 
   it("PlatinMarket: the manufacturer's part number, and technical data beside the description (Enerji Paneli)", async () => {
-    const { product } = await read(enerjipaneliProvider, "enerjipaneli--battery.html", "https://www.enerjipaneli.com/x-pmu280");
+    const { product } = await read(enerjipaneliProvider, "enerjipaneli--battery.html", "https://www.enerjipaneli.com/x");
     assert.equal(product.mpn, "ORB-12-100AH-1280");
     assert.equal(product.sku, "ST00864");
     assert.equal(product.manufacturer, "ORBUS");
@@ -159,8 +159,47 @@ describe("get_product by platform", () => {
     assert.equal(spec(product, "Stok Durumu"), undefined);
   });
 
+  it("PlatinMarket: stock and the product's own price from the shop's product endpoint", async () => {
+    const ajax = JSON.stringify({
+      pro_ID: 280,
+      pro_STOCK_CODE: "ST00864",
+      pro_MARKA: "ORBUS",
+      pro_PRICE: 283.5,
+      pro_STOCK: 2,
+      pro_CURRENCY: "USD",
+      pro_KDV: 20,
+      pro_BARCODE: "ORB-12-100AH-1280",
+      pro_VARIANTS: [],
+    });
+    const { impl, calls } = fakeFetch(
+      () => new Response(page("enerjipaneli--battery.html"), { headers: { "content-type": "text/html; charset=utf-8" } }),
+      () => new Response(ajax, { headers: { "content-type": "application/json; charset=iso-8859-9" } })
+    );
+    const provider = enerjipaneliProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+    const { product, warnings } = await provider.getProduct!("https://www.enerjipaneli.com/128-v-volt-pmu280");
+    ProductDetailsSchema.parse(product);
+
+    assert.equal(calls[1]!.url, "https://www.enerjipaneli.com/ajax/product/280");
+    assert.deepEqual(warnings, []);
+    assert.equal(product.extra.stock, 2);
+    assert.deepEqual(product.extra.priceInProductCurrency, { amount: 283.5, currency: "USD", vat: "excluded" });
+    assert.equal(product.extra.barcodes, undefined, "a part number in the barcode field is not a barcode");
+    assert.equal(product.mpn, "ORB-12-100AH-1280");
+  });
+
+  it("PlatinMarket: keeps what the page gave when the product endpoint changes, and warns", async () => {
+    const { impl } = fakeFetch(
+      () => new Response(page("enerjipaneli--battery.html"), { headers: { "content-type": "text/html; charset=utf-8" } }),
+      () => new Response(JSON.stringify({ fiyat: 1 }), { headers: { "content-type": "application/json" } })
+    );
+    const provider = enerjipaneliProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+    const { product, warnings } = await provider.getProduct!("https://www.enerjipaneli.com/x-pmu280");
+    assert.equal(product.mpn, "ORB-12-100AH-1280");
+    assert.equal(warnings[0]!.subject, "product endpoint");
+  });
+
   it("does not take the shop's own name for a manufacturer (Komponentci)", async () => {
-    const { product } = await read(komponentciProvider, "komponentci--ardumoto.html", "https://www.komponentci.net/x-pmu46490");
+    const { product } = await read(komponentciProvider, "komponentci--ardumoto.html", "https://www.komponentci.net/ardumoto");
     assert.equal(product.manufacturer, null);
     assert.equal(spec(product, "Sürücü entegresi"), "L298 H köprüsü");
     assert.equal(spec(product, "Çalışma gerilimi"), "6 - 35V");
@@ -307,7 +346,7 @@ describe("Service getProduct", () => {
     return { service, calls, warnings };
   };
   const html = () => new Response(page("komponentci--ardumoto.html"), { headers: { "content-type": "text/html" } });
-  const URL_OK = "https://www.komponentci.net/ardumoto-pmu46490";
+  const URL_OK = "https://www.komponentci.net/ardumoto";
 
   it("takes an empty description element as a product without text, not as a format change", async () => {
     const { service, warnings } = serviceWith([
@@ -358,7 +397,7 @@ describe("Service getProduct", () => {
 
   it("accepts the shop's address with or without www", async () => {
     const { service } = serviceWith([html]);
-    const answer = await service.getProduct({ provider: "komponentci", url: "https://komponentci.net/ardumoto-pmu46490" });
+    const answer = await service.getProduct({ provider: "komponentci", url: "https://komponentci.net/ardumoto" });
     assert.ok(answer.product);
   });
 

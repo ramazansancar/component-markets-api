@@ -3,8 +3,8 @@ import { decodeEntities } from "../../core/html.js";
 import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
 import { type ProductPageShape, readProductPage } from "../../providers/details.js";
 import { parseItems } from "../../providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
-import { CARD_STARTS, RawPlatinCard, RESULT_LIST_MARKER } from "./api.js";
+import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
+import { CARD_STARTS, RawPlatinCard, RawPlatinProduct, RESULT_LIST_MARKER } from "./api.js";
 
 export interface PlatinShop {
   meta: ProviderMeta;
@@ -51,19 +51,24 @@ export const extractCards = (provider: string, html: string): unknown[] => {
     const price = moneyIn(card, "urun_fiyati");
     const withVat = moneyIn(card, "urun_kdvdahil_fiyati");
     const listWithVat = moneyIn(card, "indirimsiz_urun_kdvdahil_fiyati");
+    const outOfStock = card.includes('class="urun_stok_yok"');
+    // A card marked out of stock shows no price; its tracking data keeps the same figure, with VAT, in TL.
+    const tracked = /<span class="data-layer"[^>]*\bdata-price="([\d.,]+)"/.exec(card)?.[1];
+    const hidden = !withVat && outOfStock && tracked ? tracked : null;
     return {
       id: title?.[1] ?? null,
       name: title ? textOf(title[3]!) : null,
       path: title?.[2] ?? null,
       price,
       listPrice: moneyIn(card, "indirimsiz_urun_fiyati"),
-      priceWithVat: withVat && { amount: withVat.amount, currency: withVat.currency },
+      priceWithVat: hidden ? { amount: hidden, currency: "TL" } : withVat && { amount: withVat.amount, currency: withVat.currency },
+      priceHidden: Boolean(hidden),
       listPriceWithVat: listWithVat && { amount: listWithVat.amount, currency: listWithVat.currency },
       hasAddToCart: /class="(?:addToCart|urun_sepete_ekle)\b/.test(card),
       lowStock: card.includes("kitik_stok_urun_ikon") || card.includes("kritik_stok_urun_ikon"),
       sameDayShipping: card.includes("ayni_gun_kargo_urun_ikon"),
       freeShipping: card.includes("kargo_bedavali_urun_ikon"),
-      outOfStock: card.includes('class="urun_stok_yok"'),
+      outOfStock,
     };
   });
 };
@@ -105,6 +110,7 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
         ? { listPriceWithVat: { amount: card.listPriceWithVat.amount, currency: currencyCode(card.listPriceWithVat.currency) } }
         : {}),
       inStock: card.hasAddToCart,
+      ...(card.priceHidden ? { priceNotShown: true } : {}),
       ...(card.lowStock ? { lowStock: true } : {}),
       ...(card.sameDayShipping ? { sameDayShipping: true } : {}),
       ...(card.freeShipping ? { freeShipping: true } : {}),
@@ -116,6 +122,25 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
 
 /** Where a product page keeps its description. */
 const PRODUCT_PAGE: ProductPageShape = { description: ["urun_aciklama"], specs: ["urun_ozellikler"] };
+
+/** What the shop's product endpoint adds to a product page. */
+export const withPlatinStock = (product: ProductDetails, raw: RawPlatinProduct): ProductDetails => {
+  const code = raw.pro_STOCK_CODE?.trim();
+  const barcode = raw.pro_BARCODE?.trim();
+  return {
+    ...product,
+    sku: product.sku ?? (code || null),
+    extra: {
+      ...product.extra,
+      stock: Math.max(0, Math.floor(raw.pro_STOCK)),
+      priceInProductCurrency: { amount: raw.pro_PRICE, currency: currencyCode(raw.pro_CURRENCY), vat: "excluded" },
+      vatRate: raw.pro_KDV,
+      // Often the manufacturer's part number here, not a barcode: only digits count as one.
+      ...(barcode && /^\d{8,14}$/.test(barcode) ? { barcodes: [barcode] } : {}),
+      ...(raw.pro_VARIANTS?.length ? { variantCount: raw.pro_VARIANTS.length } : {}),
+    },
+  };
+};
 
 /**
  * A provider for one PlatinMarket storefront. The shop's provider folder only
@@ -130,7 +155,23 @@ export const createPlatinProvider = (shop: PlatinShop): ProviderModule => {
     hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
     create: ({ http, now = () => new Date() }: ProviderContext) => ({
       meta: withDetails,
-      getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
+      async getProduct(url) {
+        const answer = await readProductPage(http, shop.meta, PRODUCT_PAGE, now)(url);
+        const id = /-pmu(\d+)(?:$|[/?#])/.exec(url)?.[1];
+        if (!id) return answer;
+        const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/ajax/product/${id}`, {
+          headers: { accept: "application/json", "x-requested-with": "XMLHttpRequest", "accept-language": "tr" },
+        });
+        let data: unknown;
+        try {
+          data = JSON.parse(body);
+        } catch {
+          data = body;
+        }
+        const raw = parseItems(shop.meta.id, "product endpoint", RawPlatinProduct, [data]);
+        const [product] = raw.items;
+        return { product: product ? withPlatinStock(answer.product, product) : answer.product, warnings: raw.warnings };
+      },
       async search(query, { limit }) {
         const params = new URLSearchParams({ tip: "1", kat: "0", word: query });
         const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${params}`, {

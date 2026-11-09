@@ -61,6 +61,8 @@ export const RawPlatinCard = z
     sameDayShipping: z.boolean(),
     freeShipping: z.boolean(),
     outOfStock: z.boolean(),
+    /** The card shows no price, and this one comes from its tracking data. */
+    priceHidden: z.boolean(),
   })
   .superRefine((card, context) => {
     if (!card.priceWithVat && !card.outOfStock) {
@@ -68,3 +70,20 @@ export const RawPlatinCard = z
     }
   });
 export type RawPlatinCard = z.infer<typeof RawPlatinCard>;
+
+/**
+ * GET /ajax/product/<id>, which the shop's product page calls: the product's
+ * own price without VAT, and the stock count no card or page shows. Served in
+ * ISO-8859-9. Only what the adapter reads.
+ */
+export const RawPlatinProduct = z.looseObject({
+  pro_STOCK_CODE: z.string().nullish(),
+  pro_MARKA: z.string().nullish(),
+  pro_PRICE: z.number().nonnegative(),
+  pro_STOCK: z.number(),
+  pro_CURRENCY: z.string().min(1),
+  pro_KDV: z.number().min(0).max(100),
+  pro_BARCODE: z.string().nullish(),
+  pro_VARIANTS: z.array(z.unknown()).nullish(),
+});
+export type RawPlatinProduct = z.infer<typeof RawPlatinProduct>;

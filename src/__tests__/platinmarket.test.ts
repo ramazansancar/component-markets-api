@@ -69,7 +69,9 @@ describe("PlatinMarket platform", () => {
     assert.equal(soldOut.description, "Tommatech 430 Wp Topcon Hulf Cut Multi Busbar Güneş Paneli 430 W Watt Solar Panel");
     assert.equal(soldOut.stock, 0);
     assert.equal(soldOut.extra.inStock, false);
-    assert.deepEqual(soldOut.priceBreaks, []);
+    assert.equal(soldOut.extra.priceNotShown, true);
+    assert.equal(soldOut.priceBreaks[0]!.unitPriceIncVat, 7650);
+    assert.equal(battery!.extra.priceNotShown, undefined);
   });
 
   it("finds nothing on a page with no results", async () => {
