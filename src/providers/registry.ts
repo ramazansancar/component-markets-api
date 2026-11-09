@@ -69,6 +69,7 @@ import { solaravmProvider } from "./solaravm/index.js";
 import { solarburdaProvider } from "./solarburda/index.js";
 import { solardepoProvider } from "./solardepo/index.js";
 import { solarenerjipazariProvider } from "./solarenerjipazari/index.js";
+import { solarfirsatProvider } from "./solarfirsat/index.js";
 import { solarmerkeziProvider } from "./solarmerkezi/index.js";
 import { solarpanelimProvider } from "./solarpanelim/index.js";
 import { solarsanalmarketProvider } from "./solarsanalmarket/index.js";
@@ -163,6 +164,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   solarburdaProvider,
   solardepoProvider,
   solarenerjipazariProvider,
+  solarfirsatProvider,
   solarmerkeziProvider,
   solarpanelimProvider,
   solarsanalmarketProvider,
