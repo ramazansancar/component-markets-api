@@ -15,7 +15,17 @@ export interface StructuredProduct {
   brand: string | null;
   gtin: string | null;
   model: string | null;
+  /** schema.org additionalProperty: technical data, on the shops that fill it in. */
+  properties: Spec[];
 }
+
+/** Name and value of each entry; a value a shop leaves as "N/A" says nothing. */
+const propertiesOf = (value: unknown): Spec[] =>
+  (Array.isArray(value) ? value : []).flatMap((entry: { name?: unknown; value?: unknown }) => {
+    const name = asText(entry?.name);
+    const text = asText(entry?.value);
+    return name && text && text.toUpperCase() !== "N/A" ? [{ name, value: text }] : [];
+  });
 
 const asText = (value: unknown): string | null => {
   if (typeof value !== "string" && typeof value !== "number") return null;
@@ -59,6 +69,7 @@ export const structuredProduct = (html: string): StructuredProduct | null => {
       brand: asText(typeof brand === "object" && brand !== null ? (brand as { name?: unknown }).name : brand),
       gtin: asText(product.gtin13 ?? product.gtin ?? product.gtin8 ?? product.gtin12 ?? product.gtin14),
       model: asText(product.model),
+      properties: propertiesOf(product.additionalProperty),
     };
   }
   return null;

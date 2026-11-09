@@ -16,6 +16,7 @@ import { komponentciProvider } from "../providers/komponentci/index.js";
 import { ledurunleriProvider } from "../providers/ledurunleri/index.js";
 import { motorobitProvider } from "../providers/motorobit/index.js";
 import { robocomboProvider } from "../providers/robocombo/index.js";
+import { ozdisanProvider } from "../providers/ozdisan/index.js";
 import { robizProvider } from "../providers/robiz/index.js";
 import { sammProvider } from "../providers/samm/index.js";
 import { tlsrobotikProvider } from "../providers/tlsrobotik/index.js";
@@ -122,6 +123,21 @@ describe("get_product by platform", () => {
     const { product } = await read(robocomboProvider, "robocombo--book.html", "https://robocombo.com/usengecler-icin-arduino-4986");
     assert.match(product.description!, /eğitim kitabıdır/);
     assert.doesNotMatch(product.description!, /aynı gün kargoda/);
+  });
+
+  it("Özdisan: the parametric table from schema.org, and no brochure as a datasheet", async () => {
+    const { product } = await read(
+      ozdisanProvider,
+      "ozdisan--ne555.html",
+      "https://www.ozdisan.com/p/programlanabilir-zamanlayici-ve-osilator-entegreleri-211/utc-ne555g-s08-r-502896"
+    );
+    assert.equal(product.mpn, "NE555G-S08-R");
+    assert.equal(product.manufacturer, "UTC");
+    assert.equal(product.description, "IC-555 SINGLE TIMER SMD SOP8 UTC");
+    assert.equal(spec(product, "Kılıf / Kasa"), "SOP8");
+    assert.equal(spec(product, "Besleme Voltajı"), "4.5 to 16 V");
+    assert.equal(spec(product, "Frekans"), undefined, '"N/A" says nothing');
+    assert.equal(product.datasheetUrl, null);
   });
 
   it("IdeaSoft: a description stored with escaped markup, size and weight (Hatfon)", async () => {

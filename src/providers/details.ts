@@ -98,10 +98,13 @@ export const detailsFromPage = (
   const descriptionImages = !block?.text && block ? imagesIn(block.html, url) : [];
   const specBlocks = (shape.specs ?? []).map((match) => elementMatching(html, match)).filter((inner) => inner !== null);
   const specText = [...specBlocks.map(htmlToText), description ?? ""].join("\n");
-  const lifted = separateSpecs(specsFromText(specText));
+  const fromText = specsFromText(specText);
+  const stated = structured?.properties ?? [];
+  const lifted = separateSpecs([...stated, ...fromText.filter((line) => !stated.some((property) => property.name === line.name))]);
   const brand = structured?.brand ?? lifted.brand;
   const model = structured?.model ?? lifted.model;
-  const pdfSource = [block?.html ?? "", ...specBlocks].join("\n") || html;
+  // Only these elements: elsewhere on a page a PDF is a catalogue or a brochure, not this part's datasheet.
+  const pdfSource = [block?.html ?? "", ...specBlocks].join("\n");
   return {
     provider: meta.id,
     url,

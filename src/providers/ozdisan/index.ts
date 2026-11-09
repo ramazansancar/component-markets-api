@@ -1,4 +1,5 @@
 import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
+import { readProductPage } from "../details.js";
 import { parseEnvelope, parseItems } from "../schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../types.js";
 import { type RawCategoryNode, RawCategorySearch, RawListResponse, RawVariant } from "./api.js";
@@ -14,7 +15,7 @@ export const meta: ProviderMeta = {
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
   // Guest list prices, without VAT; business accounts may see other prices.
   priceBasis: { vat: "excluded", duties: "n/a" },
-  capabilities: { search: "yes", byMpn: "planned", bySku: "planned" },
+  capabilities: { search: "yes", byMpn: "planned", bySku: "planned", details: "yes" },
   docs: "docs/providers/ozdisan.md",
   contract: { query: "NE555", mpn: "NE555DR" },
 };
@@ -118,6 +119,8 @@ export const ozdisanProvider: ProviderModule = {
 
     return {
       meta,
+      // The product page's schema.org data holds the parametric table; there is no description element to read.
+      getProduct: readProductPage(http, meta, { description: [] }, now),
       async search(query, { limit }) {
         const tree = parseEnvelope(
           meta.id,

@@ -17,6 +17,10 @@ A search costs one category request plus one list request for each of the busies
 
 The endpoints were found by [mert-ozkul/ozdisan-mcp](https://github.com/mert-ozkul/ozdisan-mcp) (MIT); this adapter relies on that work for where to look, and was checked against the live site on 2026-11-08. Being undocumented, they can change at any time: the adapter's schemas then report a `provider_schema_changed` warning.
 
+## Product details
+
+`get_product` reads the product page's schema.org data: part number, brand and the parametric table (package, supply voltage, temperature range and so on). `robots.txt` allows product pages. The datasheet link is on the search offer.
+
 ## Prices and stock
 
 - Prices are guest list prices **without VAT**, in TRY. Business accounts may see different prices. (Per ozdisan-mcp, which derives it from the site's own price breakdown; checked 2026-11-08.)
