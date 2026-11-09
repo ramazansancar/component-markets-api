@@ -8,6 +8,7 @@ import { ankarabataryapilProvider } from "./ankarabataryapil/index.js";
 import { ankarobotProvider } from "./ankarobot/index.js";
 import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
 import { atakaleProvider } from "./atakale/index.js";
+import { bbcelektronikProvider } from "./bbcelektronik/index.js";
 import { cakirelektronikProvider } from "./cakirelektronik/index.js";
 import { cksenerjiProvider } from "./cksenerji/index.js";
 import { cysolarmarketProvider } from "./cysolarmarket/index.js";
@@ -123,6 +124,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   ankarobotProvider,
   arkotekelektronikProvider,
   atakaleProvider,
+  bbcelektronikProvider,
   cakirelektronikProvider,
   cksenerjiProvider,
   cysolarmarketProvider,
