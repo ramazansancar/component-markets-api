@@ -53,6 +53,7 @@ describe("WooCommerce platform", () => {
 
     const [sensor] = answer.offers;
     assert.equal(sensor!.sku, "RBEL0293");
+    assert.equal(sensor!.extra.priceRounded, true);
     assert.equal(sensor!.stock, 5);
     assert.equal(sensor!.manufacturer, null);
     assert.equal(sensor!.priceBasis.vat, "excluded");
@@ -70,6 +71,7 @@ describe("WooCommerce platform", () => {
 
     const [sensor, reflector, current] = offers;
     assert.equal(sensor!.sku, "E3F1-RP11");
+    assert.equal(sensor!.extra.priceRounded, undefined);
     assert.equal(sensor!.priceBreaks[0]!.unitPriceIncVat, 1990.9);
     assert.equal(reflector!.sku, null);
     assert.equal(current!.priceBreaks[0]!.unitPriceIncVat, 4020.78);

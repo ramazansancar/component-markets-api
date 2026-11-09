@@ -69,6 +69,8 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
       ...(prices.price_range
         ? { priceRange: { min: amount(prices.price_range.min_amount, unit), max: amount(prices.price_range.max_amount, unit) } }
         : {}),
+      // The shop shows whole units, so the real price can be up to half a unit away.
+      ...(unit === 0 ? { priceRounded: true } : {}),
       inStock: raw.is_in_stock,
       ...(raw.is_in_stock && !counted ? { stockNote: "the shop lists this as in stock without a count" } : {}),
       ...(brand && isNoBrand(brand) ? { brand } : {}),
