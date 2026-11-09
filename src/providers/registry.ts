@@ -28,6 +28,7 @@ import { motorobitProvider } from "./motorobit/index.js";
 import { ozdisanProvider } from "./ozdisan/index.js";
 import { robiduckProvider } from "./robiduck/index.js";
 import { robitshopProvider } from "./robitshop/index.js";
+import { robizProvider } from "./robiz/index.js";
 import { robo90Provider } from "./robo90/index.js";
 import { robocomboProvider } from "./robocombo/index.js";
 import { robolinkmarketProvider } from "./robolinkmarket/index.js";
@@ -79,6 +80,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   ozdisanProvider,
   robiduckProvider,
   robitshopProvider,
+  robizProvider,
   robo90Provider,
   robocomboProvider,
   robolinkmarketProvider,

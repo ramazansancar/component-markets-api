@@ -1,0 +1,229 @@
+{
+ "kaynak": "robiz.net",
+ "bicim_surumu": 2,
+ "olusturma": "2026-11-09T10:42:01+03:00",
+ "yenileme_dakika": 30,
+ "kullanim": "HTML sayfalarini taramak yerine bu dosyayi kullanin. En sik 15 dakikada bir, kosullu istekle (If-None-Match / If-Modified-Since) cekin. Kurallar: https://robiz.net/veri/",
+ "iletisim": "info@robiz.net",
+ "para_birimi": "TRY",
+ "fiyat_notu": "fiyat: urun sayfasinda misafir ziyaretcinin 1 adet icin gordugu satis fiyati (KDV dahil ve haric).",
+ "icerik_ozeti": "4d715215c8bae26a1002454fcaf5dae9ba979ddf",
+ "urunler": [
+  {
+   "id": 101,
+   "rbz_kodu": "RBZ.200.031",
+   "barkodlar": [
+    {
+     "tur": "EAN",
+     "deger": "RBZ.200.031"
+    },
+    {
+     "tur": "SKU",
+     "deger": "RBZ.200.031"
+    }
+   ],
+   "ad": "EXM1",
+   "marka": "Expkits",
+   "kategoriler": [
+    "Geliştirme Kartları",
+    "Tüm Ürünler"
+   ],
+   "adres": "https://robiz.net/exm1",
+   "resim": "https://robiz.net/image/data/gelistirme/expkits/exm1_big.jpg",
+   "durum": "satista",
+   "stok_metni": "Stok Var",
+   "fiyat": {
+    "kdv_dahil": 5940,
+    "kdv_haric": 4950,
+    "para_birimi": "TRY"
+   },
+   "urun_kaydi_guncelleme": "2026-06-02T00:58:54+03:00"
+  },
+  {
+   "id": 105,
+   "rbz_kodu": "RBZ.200.035",
+   "barkodlar": [
+    {
+     "tur": "EAN",
+     "deger": "RBZ.200.035"
+    },
+    {
+     "tur": "SKU",
+     "deger": "RBZ.200.035"
+    }
+   ],
+   "ad": "EX8L2 + 18F4520 + LCD",
+   "marka": "Expkits",
+   "kategoriler": [
+    "Geliştirme Kartları",
+    "Tüm Ürünler"
+   ],
+   "adres": "https://robiz.net/ex8l2f",
+   "resim": "https://robiz.net/image/data/gelistirme/expkits/EX8L21_TR-21.jpg",
+   "durum": "stok_yok",
+   "stok_metni": "Stok Yok",
+   "fiyat": {
+    "kdv_dahil": 3861,
+    "kdv_haric": 3217.5,
+    "para_birimi": "TRY"
+   },
+   "urun_kaydi_guncelleme": "2026-10-31T22:24:31+03:00"
+  },
+  {
+   "id": 106,
+   "rbz_kodu": null,
+   "barkodlar": [],
+   "ad": "EX33DS",
+   "marka": "Expkits",
+   "kategoriler": [
+    "Geliştirme Kartları",
+    "Tüm Ürünler"
+   ],
+   "adres": null,
+   "resim": "https://robiz.net/image/data/gelistirme/expkits/EX33DS_01.jpg",
+   "durum": "kapali",
+   "stok_metni": null,
+   "fiyat": null,
+   "urun_kaydi_guncelleme": "2025-04-22T14:59:10+03:00",
+   "kapanis_tarihi": "2025-04-22"
+  },
+  {
+   "id": 206,
+   "rbz_kodu": null,
+   "barkodlar": [],
+   "ad": "DSPIC33FJ16GP101-I/P",
+   "marka": "Microchip",
+   "kategoriler": [
+    "Entegre / Mcu",
+    "Tüm Ürünler"
+   ],
+   "adres": "https://robiz.net/DSPIC33FJ16GP101-I-P",
+   "resim": "https://robiz.net/image/data/entegre/33-DSPIC33FJ16GP101_2.jpg",
+   "durum": "satista",
+   "stok_metni": "Stok Var",
+   "fiyat": {
+    "kdv_dahil": 148.5,
+    "kdv_haric": 123.75,
+    "para_birimi": "TRY"
+   },
+   "urun_kaydi_guncelleme": "2023-06-27T17:29:20+03:00"
+  },
+  {
+   "id": 379,
+   "rbz_kodu": "RBZ.100.838",
+   "barkodlar": [
+    {
+     "tur": "EAN",
+     "deger": "RBZ.100.838"
+    },
+    {
+     "tur": "SKU",
+     "deger": "RBZ.100.838"
+    }
+   ],
+   "ad": "Arduino LCD Keypad Shield",
+   "marka": "OEM",
+   "kategoriler": [
+    "Arduino",
+    "Tüm Ürünler"
+   ],
+   "adres": "https://robiz.net/lcdkeypadshield",
+   "resim": "https://robiz.net/image/data/arduino/lcdshield/Lcdkeypad_11.jpg",
+   "durum": "satista",
+   "stok_metni": "Stok Var",
+   "fiyat": {
+    "kdv_dahil": 213.84,
+    "kdv_haric": 178.2,
+    "para_birimi": "TRY"
+   },
+   "urun_kaydi_guncelleme": "2026-05-31T21:11:10+03:00"
+  },
+  {
+   "id": 548,
+   "rbz_kodu": "RBZ.100.928",
+   "barkodlar": [
+    {
+     "tur": "EAN",
+     "deger": "RBZ.100.928"
+    },
+    {
+     "tur": "SKU",
+     "deger": "RBZ.100.928"
+    }
+   ],
+   "ad": "USB Lojik Analizör",
+   "marka": "OEM",
+   "kategoriler": [
+    "Programlayıcılar / Çeviriciler",
+    "Tüm Ürünler"
+   ],
+   "adres": "https://robiz.net/slanalyzer",
+   "resim": "https://robiz.net/image/data/programmer/logica/Salea_11.jpg",
+   "durum": "stok_yok",
+   "stok_metni": "10-15 Gün",
+   "fiyat": {
+    "kdv_dahil": 534.6,
+    "kdv_haric": 445.5,
+    "para_birimi": "TRY"
+   },
+   "urun_kaydi_guncelleme": "2026-10-21T16:49:52+03:00"
+  },
+  {
+   "id": 554,
+   "rbz_kodu": "RBZ.100.905",
+   "barkodlar": [
+    {
+     "tur": "SKU",
+     "deger": "RBZ.100.905"
+    }
+   ],
+   "ad": "Arduino UNO R3 Klon Atmega328p SMD CH340",
+   "marka": "OEM",
+   "kategoriler": [
+    "Arduino",
+    "Tüm Ürünler"
+   ],
+   "adres": "https://robiz.net/unor3smd",
+   "resim": "https://robiz.net/image/data/arduino/unor3smd/unor3smd_01.jpg",
+   "durum": "satista",
+   "stok_metni": "Stok Var",
+   "fiyat": {
+    "kdv_dahil": 594,
+    "kdv_haric": 495,
+    "para_birimi": "TRY"
+   },
+   "urun_kaydi_guncelleme": "2026-06-02T01:15:50+03:00"
+  },
+  {
+   "id": 1919,
+   "rbz_kodu": "RBZ.100.190",
+   "barkodlar": [
+    {
+     "tur": "EAN",
+     "deger": "RBZ.100.190"
+    },
+    {
+     "tur": "SKU",
+     "deger": "RBZ.100.190"
+    }
+   ],
+   "ad": "3.5mm x 1.3mm DC002",
+   "marka": "OEM",
+   "kategoriler": [
+    "Soketler",
+    "Tüm Ürünler"
+   ],
+   "adres": "https://robiz.net/dc002",
+   "resim": "https://robiz.net/image/data/soket/dcjack/DC002_01.jpg",
+   "durum": "stok_yok",
+   "stok_metni": "Ön Sipariş 15 Gün",
+   "fiyat": {
+    "kdv_dahil": 4.75,
+    "kdv_haric": 3.96,
+    "para_birimi": "TRY"
+   },
+   "urun_kaydi_guncelleme": "2026-05-31T21:09:10+03:00"
+  }
+ ],
+ "urun_sayisi": 8
+}

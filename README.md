@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-42-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-19-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-23-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-6-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-43-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-19-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-24-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-6-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -52,6 +52,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `ozdisan` | [Özdisan](https://www.ozdisan.com) | Distributor | TR | Own software | Site endpoints | None | Count | [ozdisan.md](docs/providers/ozdisan.md) |
 | `robiduck` | [Robiduck](https://www.robiduck.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robiduck.md](docs/providers/robiduck.md) |
 | `robitshop` | [Robitshop](https://www.robitshop.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robitshop.md](docs/providers/robitshop.md) |
+| `robiz` | [Robiz](https://robiz.net) | Maker shop | TR | OpenCart | Shop's product file | None | In stock only | [robiz.md](docs/providers/robiz.md) |
 | `robo90` | [Robo90](https://www.robo90.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robo90.md](docs/providers/robo90.md) |
 | `robocombo` | [Robocombo](https://robocombo.com) | Maker shop | TR | ikas | Storefront API | None | Count | [robocombo.md](docs/providers/robocombo.md) |
 | `robolinkmarket` | [Robolink Market](https://www.robolinkmarket.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robolinkmarket.md](docs/providers/robolinkmarket.md) |
@@ -73,7 +74,7 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 
 | Platform | Shops |
 | --- | --- |
-| OpenCart | Acil Komponent, Öztürk Elektronik, Robiz, Faz Nötr |
+| OpenCart | Acil Komponent, LED Ürünleri (Öztürk Elektronik), Faz Nötr |
 | WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page), Robot Elektronik, Watel Otomasyon |
 | PlatinMarket | Teknoloji Pazar, Proof Teknoloji, Enerji Paneli |
 | T-Soft | Elektrix |
