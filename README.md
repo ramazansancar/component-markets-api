@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-43-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-19-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-24-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-6-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-45-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-21-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-24-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-7-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -22,6 +22,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 
 | Id | Provider | Kind | Region | Platform | Access | Keys | Stock | Guide |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `acilkomponent` | [Acil Komponent](https://www.acilkomponent.com) | Distributor | TR | OpenCart | Search page | None | In stock only | [acilkomponent.md](docs/providers/acilkomponent.md) |
 | `altanelektronik` | [Altan Elektronik](https://www.altanelektronik.net) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [altanelektronik.md](docs/providers/altanelektronik.md) |
 | `anka-online` | [Anka Online](https://www.anka-online.com) | Distributor | TR | Ticimax | Product list API | None | Count | [anka-online.md](docs/providers/anka-online.md) |
 | `arkotekelektronik` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | TR | T-Soft | Search page | None | Count | [arkotekelektronik.md](docs/providers/arkotekelektronik.md) |
@@ -45,6 +46,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `kartalotomasyon` | [Kartal Otomasyon](https://www.kartalotomasyon.com.tr) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [kartalotomasyon.md](docs/providers/kartalotomasyon.md) |
 | `komponentci` | [Komponentci](https://www.komponentci.net) | Distributor | TR | PlatinMarket | Search page | None | In stock only | [komponentci.md](docs/providers/komponentci.md) |
 | `komponentstore` | [Komponent Store](https://www.komponentstore.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [komponentstore.md](docs/providers/komponentstore.md) |
+| `ledurunleri` | [LED Ürünleri](https://www.ledurunleri.com) | Distributor | TR | OpenCart | Search page | None | In stock only | [ledurunleri.md](docs/providers/ledurunleri.md) |
 | `meonotomasyon` | [Meon Robotik Otomasyon](https://www.meonotomasyon.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [meonotomasyon.md](docs/providers/meonotomasyon.md) |
 | `merterelektronik` | [Merter Elektronik](https://www.merterelektronik.com) | Distributor | TR | Ticimax | Product list API | None | Count | [merterelektronik.md](docs/providers/merterelektronik.md) |
 | `modulelektronik` | [Modül Elektronik](https://www.modulelektronik.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [modulelektronik.md](docs/providers/modulelektronik.md) |
@@ -74,7 +76,7 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 
 | Platform | Shops |
 | --- | --- |
-| OpenCart | Acil Komponent, LED Ürünleri (Öztürk Elektronik), Faz Nötr |
+| OpenCart | Faz Nötr (adapter ready; its Cloudflare rejects requests from this project's Docker image) |
 | WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page), Robot Elektronik, Watel Otomasyon |
 | PlatinMarket | Teknoloji Pazar, Proof Teknoloji, Enerji Paneli |
 | T-Soft | Elektrix |

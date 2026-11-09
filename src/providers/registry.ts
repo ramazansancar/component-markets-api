@@ -1,3 +1,4 @@
+import { acilkomponentProvider } from "./acilkomponent/index.js";
 import { altanelektronikProvider } from "./altanelektronik/index.js";
 import { ankaOnlineProvider } from "./anka-online/index.js";
 import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
@@ -21,6 +22,7 @@ import { karakoyelektronikProvider } from "./karakoyelektronik/index.js";
 import { kartalotomasyonProvider } from "./kartalotomasyon/index.js";
 import { komponentciProvider } from "./komponentci/index.js";
 import { komponentstoreProvider } from "./komponentstore/index.js";
+import { ledurunleriProvider } from "./ledurunleri/index.js";
 import { meonotomasyonProvider } from "./meonotomasyon/index.js";
 import { merterelektronikProvider } from "./merterelektronik/index.js";
 import { modulelektronikProvider } from "./modulelektronik/index.js";
@@ -50,6 +52,7 @@ import type { ProviderModule } from "./types.js";
  * `_template` itself is deliberately not listed.
  */
 export const PROVIDERS: readonly ProviderModule[] = [
+  acilkomponentProvider,
   altanelektronikProvider,
   ankaOnlineProvider,
   arkotekelektronikProvider,
@@ -73,6 +76,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   kartalotomasyonProvider,
   komponentciProvider,
   komponentstoreProvider,
+  ledurunleriProvider,
   meonotomasyonProvider,
   merterelektronikProvider,
   modulelektronikProvider,

@@ -8,6 +8,6 @@ Many shops run on the same e-commerce platform (T-Soft, ikas, Ticimax, IdeaSoft,
 - `woocommerce/`: WooCommerce shops, read from the public Store API (`/wp-json/wc/store/v1/products?search=`): JSON, no key. `createWooProvider({ meta, baseUrl })`.
 - `platinmarket/`: PlatinMarket storefronts, read from the search result page (ISO-8859-9) of the platform's default theme: name, link, the price in the product's own currency and the TL price with VAT. `createPlatinProvider({ meta, baseUrl })`.
 - `ticimax/`: Ticimax storefronts, read from the JSON endpoint their pages draw product lists from (`/api/product/GetProductList`): prices without VAT and the VAT on them, stock count, stock code, barcode, brand, free-shipping flag. The list is ranked here, since the platform's search also matches descriptions. `createTicimaxProvider({ meta, baseUrl })`.
-- Planned: OpenCart.
+- `opencart/`: OpenCart storefronts, read from the search result page. Themes differ but keep the core's card and price classes; the VAT view of each price is told from the amounts, since the labels vary. `createOpenCartProvider({ meta, baseUrl })`. Robiz runs on OpenCart too, but publishes a product file and asks clients to use that: see `src/providers/robiz`.
 
 Platform adapters follow the same rules as providers: raw responses are described with zod schemas and parsed with `parseEnvelope` / `parseItems` from `src/providers/schema.ts`, so a platform update shows up as a format-change warning instead of wrong data.
