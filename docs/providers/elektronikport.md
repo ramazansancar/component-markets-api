@@ -14,4 +14,4 @@ No API. A search reads the search box's suggestion list, `/catalog/search?q=<que
 
 ## Shipping
 
-Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+Ships from Turkey within Turkey. Deliveries abroad: not known.

@@ -23,4 +23,4 @@ One request per search: the first 40 products in the shop's order, ranked by how
 
 ## Shipping
 
-Free-shipping threshold: not found. Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+Free-shipping threshold: not found. Ships from Turkey within Turkey. Deliveries abroad: not known.

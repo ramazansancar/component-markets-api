@@ -18,4 +18,4 @@ Only the first result page is read (10 to 12 products). The shop's search is fuz
 
 ## Shipping
 
-Ships from Turkey within Turkey; free shipping from 1500 TL (product pages, 2026-11-08). Deliveries abroad: **(verify)**.
+Ships from Turkey within Turkey; free shipping from 1500 TL (product pages, 2026-11-08). Deliveries abroad: not known.

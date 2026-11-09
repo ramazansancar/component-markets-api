@@ -18,4 +18,4 @@ Only the first result page is read.
 
 ## Shipping
 
-Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+Ships from Turkey within Turkey. Deliveries abroad: not known.

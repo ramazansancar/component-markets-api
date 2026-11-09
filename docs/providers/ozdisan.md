@@ -27,7 +27,7 @@ The endpoints were found by [mert-ozkul/ozdisan-mcp](https://github.com/mert-ozk
 
 ## Shipping
 
-Stock ships from Turkey. Deliveries outside Turkey: **(verify)**. Customs model `LOCAL`.
+Stock ships from Turkey. Deliveries outside Turkey: not known. Customs model `LOCAL`.
 
 ## Not yet
 

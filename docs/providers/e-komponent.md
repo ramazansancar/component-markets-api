@@ -14,4 +14,4 @@ No API. The adapter reads the search result page, `/arama?q=<query>`, which `rob
 
 ## Shipping
 
-Sold in Turkey. Where the stock ships from (Turkey, or the US through DigiKey) and delivery times: **(verify)**.
+Sold in Turkey. Where the stock ships from (Turkey, or the US through DigiKey) and delivery times: not known.

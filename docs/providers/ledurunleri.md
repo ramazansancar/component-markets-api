@@ -17,4 +17,4 @@ Only the first 40 results are read, ranked by how much of the query their name a
 
 ## Shipping
 
-Free-shipping threshold: not looked up. Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+Free-shipping threshold: not looked up. Ships from Turkey within Turkey. Deliveries abroad: not known.

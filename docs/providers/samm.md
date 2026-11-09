@@ -18,4 +18,4 @@ Only the first result page is read (up to 50 results), in the API's relevance or
 
 ## Shipping
 
-Ships from Turkey within Turkey; free shipping from 1500 TL (shop's banner, 2026-11-08). Deliveries abroad: **(verify)**.
+Ships from Turkey within Turkey; free shipping from 1500 TL (shop's banner, 2026-11-08). Deliveries abroad: not known.

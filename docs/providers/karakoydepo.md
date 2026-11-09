@@ -21,4 +21,4 @@ One request per search: the first 40 products in the shop's order, ranked by how
 
 ## Shipping
 
-The shop's cart script says shipping is free from 4.000 TL (checked 2026-11-09). Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+The shop's cart script says shipping is free from 4.000 TL (checked 2026-11-09). Ships from Turkey within Turkey. Deliveries abroad: not known.

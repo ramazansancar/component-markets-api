@@ -17,4 +17,4 @@ Only the first result page is read (up to 50 products).
 
 ## Shipping
 
-Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+Ships from Turkey within Turkey. Deliveries abroad: not known.

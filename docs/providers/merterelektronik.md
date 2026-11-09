@@ -1,6 +1,6 @@
 # Merter Elektronik
 
-Turkish electronics shop: development boards, cables, connectors and satellite equipment, by Mert-Er Elektronik, <https://www.merterelektronik.com>. Id: `merterelektronik`. Runs on Ticimax, read through the [Ticimax platform adapter](../../src/platforms/ticimax/api.ts).
+Turkish electronics shop: development boards, cables, connectors, satellite and solar equipment, by Mert-Er Elektronik, <https://www.merterelektronik.com>. Id: `merterelektronik`. Runs on Ticimax, read through the [Ticimax platform adapter](../../src/platforms/ticimax/api.ts).
 
 ## Access
 
@@ -21,4 +21,4 @@ One request per search: the first 40 products in the shop's order, ranked by how
 
 ## Shipping
 
-The shop's return notice mentions free shipping from 500 TL **(verify)**: it is not stated as a shop-wide term elsewhere, and it may be out of date. Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+Free shipping from 1000 TL, as the site's top banner and product pages say (checked 2026-11-09). Its return notice still mentions 500 TL. Ships from Turkey within Turkey. Deliveries abroad: not known.

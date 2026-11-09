@@ -18,4 +18,4 @@ WooCommerce's public Store API, `GET /wp-json/wc/store/v1/products?search=<query
 
 ## Shipping
 
-A flat 275 TL in the cart, the same for Manisa, Istanbul and Hakkari (checked 2026-11-09). Free-shipping threshold: not found. Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+A flat 275 TL in the cart, the same for Manisa, Istanbul and Hakkari (checked 2026-11-09). Free-shipping threshold: not found. Ships from Turkey within Turkey. Deliveries abroad: not known.

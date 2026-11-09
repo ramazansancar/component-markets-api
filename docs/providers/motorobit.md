@@ -14,4 +14,4 @@ No API. The adapter reads the search result page, `/arama?q=<query>`, which `rob
 
 ## Shipping
 
-Ships from Turkey within Turkey. Deliveries abroad: **(verify)**.
+Ships from Turkey within Turkey. Deliveries abroad: not known.
