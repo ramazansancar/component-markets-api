@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-49-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-24-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-25-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-7-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-50-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-25-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-25-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-7-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -41,6 +41,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `entegreci` | [Entegreci](https://www.entegreci.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [entegreci.md](docs/providers/entegreci.md) |
 | `entegredunyasi` | [Entegre Dünyası](https://www.entegredunyasi.com.tr) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [entegredunyasi.md](docs/providers/entegredunyasi.md) |
 | `f1depo` | [F1Depo](https://www.f1depo.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [f1depo.md](docs/providers/f1depo.md) |
+| `faznotralgotur` | [Faz Nötr](https://www.faznotralgotur.net) | Distributor | TR | OpenCart | Search page | None | Not shown | [faznotralgotur.md](docs/providers/faznotralgotur.md) |
 | `gorsuelektronik` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | TR | T-Soft | Search page | None | Count, or in stock | [gorsuelektronik.md](docs/providers/gorsuelektronik.md) |
 | `hatfonelektronik` | [Hatfon Elektronik](https://www.hatfon.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [hatfonelektronik.md](docs/providers/hatfonelektronik.md) |
 | `karakoydepo` | [Karaköy Depo](https://www.karakoydepo.com) | Distributor | TR | Ticimax | Product list API | None | Count | [karakoydepo.md](docs/providers/karakoydepo.md) |
@@ -82,7 +83,6 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 
 | Platform | Shops |
 | --- | --- |
-| OpenCart | Faz Nötr (adapter ready; its Cloudflare rejects requests from this project's Docker image) |
 | WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page) |
 | Not identified yet | Bayrak Elektronik, Akımla, Malzemeiste, Robotik Programlama, Deneystore, Sinepar Elektronik, ALPGEN Robotics, Robotronik, BBC Elektronik |
 | Official APIs | Mouser, DigiKey, LCSC (global) |
