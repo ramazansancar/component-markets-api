@@ -18,7 +18,7 @@ const shopWith = (html: string) => {
 };
 
 describe("WooCommerce search page reader", () => {
-  it("reads Devre Marketi's cards: a price range, a discount, no claim about VAT", async () => {
+  it("reads Devre Marketi's cards: a price range, a discount, prices with VAT", async () => {
     const { provider, calls } = shopWith(fixture("devremarketi-search-arduino.html"));
     const answer = await provider.search("arduino", { limit: 10 });
 
@@ -30,9 +30,11 @@ describe("WooCommerce search page reader", () => {
     const board = answer.offers.find((offer) => offer.description?.startsWith("Transistör Kartı"))!;
     assert.equal(board.url, "https://devremarketi.com/urun/transistor-karti/");
     assert.deepEqual(board.extra.priceRange, { min: 671.3, max: 1187.68 });
-    assert.deepEqual(board.priceBreaks, [{ quantity: 1, unitPrice: 671.3, unitPriceExVat: null, unitPriceIncVat: null, currency: "TRY" }]);
-    assert.deepEqual(board.vat, { rate: null, source: null });
-    assert.equal(board.priceBasis.vat, "unknown");
+    assert.deepEqual(board.priceBreaks, [
+      { quantity: 1, unitPrice: 671.3, unitPriceExVat: 559.416667, unitPriceIncVat: 671.3, currency: "TRY" },
+    ]);
+    assert.deepEqual(board.vat, { rate: 20, source: "standard-rate" });
+    assert.equal(board.priceBasis.vat, "included");
     assert.equal(board.extra.discountPercent, 26);
     assert.equal(board.extra.hasVariations, true);
     assert.equal(board.stock, null);

@@ -10,7 +10,7 @@ Only the first result page is read (24 products).
 
 ## Prices and stock
 
-- Prices are in TL. **VAT is not known (verify):** no page says whether prices include it. So `priceBasis.vat` is `unknown`, `vat` is unknown, and `unitPriceExVat` and `unitPriceIncVat` are `null`. Do not compare `unitPrice` with other shops' prices as it stands.
+- Prices are in TL with VAT: the cart states its total with VAT, and it equals the product price (checked by hand, 2026-11-09). The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`).
 - A discount keeps the price before it in `extra.listPrice`.
 - The cards have no cart button and say nothing about stock: `stock` is `null`.
 - `get_product` reads the product page: the first tab's description, and the page's schema.org data (stock code, barcode, brand).

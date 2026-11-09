@@ -16,7 +16,7 @@ const shopWith = (module: ProviderModule, html: string) => {
 };
 
 describe("superKET platform", () => {
-  it("reads Akımla's cards: a discount, a disabled cart button, no claim about VAT", async () => {
+  it("reads Akımla's cards: a discount, a disabled cart button, prices with VAT", async () => {
     const { provider, calls } = shopWith(akimlaProvider, page("akimla-search-arduino.html"));
     const answer = await provider.search("arduino", { limit: 10 });
 
@@ -32,10 +32,10 @@ describe("superKET platform", () => {
     assert.equal(beetle.extra.inStock, false);
     assert.equal(beetle.extra.listPrice, 1331.18);
     assert.deepEqual(beetle.priceBreaks, [
-      { quantity: 1, unitPrice: 1277.3, unitPriceExVat: null, unitPriceIncVat: null, currency: "TRY" },
+      { quantity: 1, unitPrice: 1277.3, unitPriceExVat: 1064.416667, unitPriceIncVat: 1277.3, currency: "TRY" },
     ]);
-    assert.deepEqual(beetle.vat, { rate: null, source: null });
-    assert.equal(beetle.priceBasis.vat, "unknown");
+    assert.deepEqual(beetle.vat, { rate: 20, source: "standard-rate" });
+    assert.equal(beetle.priceBasis.vat, "included");
     assert.deepEqual(akimlaProvider.meta.terms?.freeShippingFrom, { amount: 1000, currency: "TRY" });
   });
 

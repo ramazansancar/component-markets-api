@@ -11,7 +11,7 @@ The shop's search also matches descriptions, so results may not mention the quer
 ## Prices and stock
 
 - Prices are in TL, as the page shows them to a new visitor. The shop keeps them in USD and converts them with a currency plugin.
-- **VAT is not known (verify):** no page says whether prices include it, and the page's schema.org data says `valueAddedTaxIncluded: false`. So `priceBasis.vat` is `unknown`, `vat` is unknown, and `unitPriceExVat` and `unitPriceIncVat` are `null`. Do not compare `unitPrice` with other shops' prices as it stands.
+- Prices include VAT, although the page's schema.org data says `valueAddedTaxIncluded: false`: checked in the cart by hand (2026-11-09). The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`).
 - A product with variations shows a range: the offer's price is the lowest, and `extra.priceRange` holds both. A discount sets `extra.discountPercent`.
 - No stock count on the cards: `stock` is `null` with `extra.inStock: true`, or `0` when the card is out of stock.
 - `get_product` reads the product page: description, attributes, and `extra.variations`, with each option's code, price, price before a discount and stock count.
