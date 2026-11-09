@@ -2,7 +2,7 @@ import { foldBrand, isNoBrand } from "../../core/brand.js";
 import { ProviderApiError } from "../../core/errors.js";
 import { decodeEntities } from "../../core/html.js";
 import { firstPdfLink, htmlToText, specsFromText } from "../../core/product-page.js";
-import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
+import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "../../core/vat.js";
 import { separateSpecs } from "../../providers/details.js";
 import { parseEnvelope, parseItems } from "../../providers/schema.js";
 import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
@@ -50,6 +50,8 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
     ? { amount: Number(dollars.replace(/\./g, "").replace(",", ".")), currency: "USD", vat: "excluded" as const, listAmount: null }
     : null;
   const multiple = raw.add_to_cart.multiple_of ?? 1;
+  // Without knowing the basis, no rate would make the other view right.
+  const vat = shop.meta.priceBasis.vat === "unknown" ? UNKNOWN_VAT : VAT;
   return {
     provider: shop.meta.id,
     sku: text(raw.sku),
@@ -62,8 +64,8 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
     packaging: null,
     // A price of 0 is how a shop hides the price; a variable product starts at its lowest variation.
     ...(ownDollars ? { otherCurrencyPrices: [ownDollars] } : {}),
-    priceBreaks: price > 0 && raw.is_purchasable !== false ? [priceBreak(1, price, prices.currency_code, shop.meta.priceBasis, VAT)] : [],
-    vat: VAT,
+    priceBreaks: price > 0 && raw.is_purchasable !== false ? [priceBreak(1, price, prices.currency_code, shop.meta.priceBasis, vat)] : [],
+    vat,
     leadTimeDays: null,
     lifecycle: null,
     datasheetUrl: null,
