@@ -3,6 +3,7 @@ import { altanelektronikProvider } from "./altanelektronik/index.js";
 import { ankaOnlineProvider } from "./anka-online/index.js";
 import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
 import { cakirelektronikProvider } from "./cakirelektronik/index.js";
+import { deneystoreProvider } from "./deneystore/index.js";
 import { devremarketiProvider } from "./devremarketi/index.js";
 import { devremarktProvider } from "./devremarkt/index.js";
 import { direncProvider } from "./direnc/index.js";
@@ -63,6 +64,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   ankaOnlineProvider,
   arkotekelektronikProvider,
   cakirelektronikProvider,
+  deneystoreProvider,
   devremarketiProvider,
   devremarktProvider,
   direncProvider,
