@@ -31,8 +31,10 @@ const textOf = (html: string): string =>
 const moneyIn = (card: string, className: string) => {
   const element = new RegExp(`<div class="${className}[^"]*">([\\s\\S]*?)</div>`).exec(card);
   if (!element) return null;
-  // A discount badge can sit in the same element: "20,00 USD + KDV -%25".
-  const text = textOf(element[1]!).replace(/\s*-?%[\d,]+$/, "");
+  // A discount badge can sit in the same element ("20,00 USD + KDV -%25"), and a label before the price ("KDV Dahil 678.113,55 TL", SolarFırsat).
+  const text = textOf(element[1]!)
+    .replace(/\s*-?%[\d,]+$/, "")
+    .replace(/^KDV Dahil\s*/i, "");
   const match = /^([\d.,]+)\s*(\S+?)\s*(\+\s*KDV)?$/.exec(text);
   return match ? { amount: match[1]!, currency: match[2]!, plusVat: Boolean(match[3]) } : { amount: text, currency: "", plusVat: false };
 };

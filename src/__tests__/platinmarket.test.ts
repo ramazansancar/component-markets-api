@@ -97,6 +97,14 @@ describe("PlatinMarket platform", () => {
     assert.equal(answer.offers[0]!.otherCurrencyPrices![0]!.listAmount, 20);
   });
 
+  it("reads a price with a label before it (SolarFırsat)", async () => {
+    const html = page("enerjipaneli-search-aku.html").replace("<span>17.350,20&nbsp;TL</span>", "<span>KDV Dahil 17.350,20&nbsp;TL</span>");
+    const { provider } = shopWith(enerjipaneliProvider, html);
+    const answer = await provider.search("akü", { limit: 10 });
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers[0]!.priceBreaks[0]!.unitPriceIncVat, 17350.2);
+  });
+
   it("skips a card whose price is no longer where it was and warns", async () => {
     const html = page("komponentci-search-arduino.html").replace('<div class="urun_kdvdahil_fiyati">', '<div class="fiyat_yeni">');
     const { provider } = shopWith(komponentciProvider, html);
