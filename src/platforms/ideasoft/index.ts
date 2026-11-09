@@ -1,4 +1,5 @@
 import { isNoBrand } from "../../core/brand.js";
+import { rankByQuery } from "../../core/rank.js";
 import { parseEnvelope, parseItems } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "../../providers/types.js";
 import { objectLiteralToJson, pageParamsLiteral, RawCatalogProduct, RawCatalogSearch, RawPageProduct } from "./api.js";
@@ -28,28 +29,6 @@ const clean = (value: string | null | undefined): string | null => {
 };
 
 const round = (value: number): number => Math.round(value * 1e6) / 1e6;
-
-/** Lower case the Turkish way, without diacritics, for matching a query against product names. */
-const fold = (text: string): string => text.toLocaleLowerCase("tr").normalize("NFD").replace(/\p{M}/gu, "").replace(/ı/g, "i");
-
-/**
- * The suggestion list comes in the shop's own order (alphabetical on the
- * shops seen), so the products that mention more of the query are read
- * first, and among those the ones in stock.
- */
-export const rankByQuery = (query: string, products: readonly RawCatalogProduct[]): RawCatalogProduct[] => {
-  const words = fold(query)
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean);
-  const score = (product: RawCatalogProduct) => {
-    const name = fold(product.name);
-    return words.filter((word) => name.includes(word)).length;
-  };
-  return products
-    .map((product, index) => ({ product, index, score: score(product), inStock: product.stockAmount > 0 }))
-    .sort((a, b) => b.score - a.score || Number(b.inStock) - Number(a.inStock) || a.index - b.index)
-    .map(({ product }) => product);
-};
 
 /** The product declared on a product page; text the parser cannot read is returned as is, so the schema reports it. */
 export const extractPageProduct = (html: string): unknown => {
@@ -126,7 +105,9 @@ export const createIdeasoftProvider = (shop: IdeasoftShop): ProviderModule => ({
         (entry) => typeof entry === "object" && entry !== null && (entry as { type?: unknown }).type === "product"
       );
       const listed = parseItems(shop.meta.id, "catalog search product", RawCatalogProduct, listedProducts);
-      const chosen = rankByQuery(query, listed.items).slice(0, Math.min(limit, shop.detailLimit ?? DEFAULT_DETAIL_LIMIT));
+      // The suggestion list comes in the shop's own order (alphabetical on the shops seen).
+      const ranked = rankByQuery(query, listed.items, (product) => ({ text: product.name, available: product.stockAmount > 0 }));
+      const chosen = ranked.slice(0, Math.min(limit, shop.detailLimit ?? DEFAULT_DETAIL_LIMIT));
 
       const pages = await Promise.allSettled(
         chosen.map(async (product) => {

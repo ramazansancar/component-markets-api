@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { HttpClient } from "../core/http.js";
+import { rankByQuery } from "../core/rank.js";
 import { objectLiteralToJson, pageParamsLiteral } from "../platforms/ideasoft/api.js";
-import { extractPageProduct, rankByQuery } from "../platforms/ideasoft/index.js";
+import { extractPageProduct } from "../platforms/ideasoft/index.js";
 import { hatfonelektronikProvider } from "../providers/hatfonelektronik/index.js";
 import { kartalotomasyonProvider } from "../providers/kartalotomasyon/index.js";
 import { komponentstoreProvider } from "../providers/komponentstore/index.js";
@@ -188,7 +189,9 @@ describe("IdeaSoft platform", () => {
       { type: "product" as const, id: "3", url: "/urun/c", name: "Işık Sensörü Kartı", stockAmount: 2 },
     ];
     assert.deepEqual(
-      rankByQuery("ışık sensor", listed).map((product) => product.id),
+      rankByQuery("ışık sensor", listed, (product) => ({ text: product.name, available: product.stockAmount > 0 })).map(
+        (product) => product.id
+      ),
       ["3", "2", "1"]
     );
   });
