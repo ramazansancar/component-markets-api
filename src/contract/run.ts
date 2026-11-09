@@ -48,11 +48,15 @@ const main = async (): Promise<number> => {
     else if (entry.offers.length === 0) problems.push(`no offers for "${contract.query}"`);
     // The first offer's details too, for providers that can read them.
     const firstUrl = entry.ok ? entry.offers[0]?.url : undefined;
+    let detailsNote = "";
     if (firstUrl && module.meta.capabilities.details === "yes") {
       try {
         const details = await service.getProduct({ provider: id, url: firstUrl });
         warnings.push(...details.warnings);
-        if (details.product && !details.product.description && !details.product.name) problems.push(`nothing read from ${firstUrl}`);
+        const product = details.product;
+        if (!product) problems.push(`no details from ${firstUrl}`);
+        // Not a failure: plenty of products have no text. Printed to see how much each shop gives.
+        else detailsNote = `; details: ${product.description?.length ?? 0} chars, ${product.specs.length} specs, mpn ${product.mpn ?? "-"}`;
       } catch (error) {
         problems.push(`get_product ${firstUrl}: ${error instanceof Error ? error.message : String(error)}`);
       }
@@ -67,7 +71,7 @@ const main = async (): Promise<number> => {
       failed++;
       console.log(`FAIL ${id} "${contract.query}"\n  ${problems.join("\n  ")}`);
     } else {
-      console.log(`OK   ${id} "${contract.query}": ${entry.ok ? entry.offers.length : 0} offer(s)`);
+      console.log(`OK   ${id} "${contract.query}": ${entry.ok ? entry.offers.length : 0} offer(s)${detailsNote}`);
     }
   }
   return failed ? 1 : 0;

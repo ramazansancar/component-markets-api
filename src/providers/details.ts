@@ -43,22 +43,38 @@ export const separateSpecs = (lines: readonly Spec[]) => {
   };
 };
 
-/** First element that exists and says something, as text, without what follows the description on every page. */
+/**
+ * The first element that says something, else the first that exists: an empty
+ * one still shows the page is the one the adapter knows, and null that it is not.
+ */
 const firstBlock = (html: string, shape: ProductPageShape): { html: string; text: string } | null => {
+  let empty: { html: string; text: string } | null = null;
   for (const match of shape.description) {
     const elements = elementsMatching(html, match);
     const [inner] = shape.longestDescription ? elements.sort((a, b) => htmlToText(b).length - htmlToText(a).length) : elements;
     if (inner === undefined) continue;
     const text = htmlToText(inner);
     if (text) return { html: inner, text };
+    empty ??= { html: inner, text: "" };
   }
-  return null;
+  return empty;
 };
+
+/** Addresses of the images in a description, for a shop that writes its text as a picture. */
+const imagesIn = (html: string, baseUrl: string): string[] =>
+  [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].flatMap((match) => {
+    try {
+      return [new URL(match[1]!, baseUrl).toString()];
+    } catch {
+      return [];
+    }
+  });
 
 /**
  * What a shop's product page says about a product, from the platform's element
  * and the page's schema.org data. A page with neither is no longer the page
- * the adapter was written for; a product with no description is normal.
+ * the adapter was written for; a product with no description is normal, and so
+ * is an empty element.
  */
 export const detailsFromPage = (
   meta: ProviderMeta,
@@ -74,7 +90,8 @@ export const detailsFromPage = (
       "description: no schema.org Product and none of the expected elements on the page; the shop's theme has probably changed",
     ]);
   }
-  const description = block?.text ?? structured?.description ?? null;
+  const description = block?.text || structured?.description || null;
+  const descriptionImages = !block?.text && block ? imagesIn(block.html, url) : [];
   const specBlocks = (shape.specs ?? []).map((match) => elementMatching(html, match)).filter((inner) => inner !== null);
   const specText = [...specBlocks.map(htmlToText), description ?? ""].join("\n");
   const lifted = separateSpecs(specsFromText(specText));
@@ -96,6 +113,7 @@ export const detailsFromPage = (
     extra: {
       ...(structured?.gtin ? { barcodes: [structured.gtin] } : {}),
       ...(model ? { model } : {}),
+      ...(descriptionImages.length ? { descriptionImages } : {}),
     },
     fetchedAt,
   };

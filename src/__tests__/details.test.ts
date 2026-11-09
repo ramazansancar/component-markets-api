@@ -271,6 +271,27 @@ describe("Service getProduct", () => {
   const html = () => new Response(page("komponentci--ardumoto.html"), { headers: { "content-type": "text/html" } });
   const URL_OK = "https://www.komponentci.net/ardumoto-pmu46490";
 
+  it("takes an empty description element as a product without text, not as a format change", async () => {
+    const { service, warnings } = serviceWith([
+      () => new Response('<html><body><div class="urun_aciklama"> </div></body></html>', { headers: { "content-type": "text/html" } }),
+    ]);
+    const answer = await service.getProduct({ provider: "komponentci", url: URL_OK });
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(warnings.length, 0);
+    assert.equal(answer.product!.description, null);
+    assert.deepEqual(answer.product!.specs, []);
+  });
+
+  it("gives the images of a description written as a picture (seen on Entegre Dünyası)", async () => {
+    const { service } = serviceWith([
+      () =>
+        new Response('<div class="urun_aciklama"><img src="/uploads/a3144.jpeg" /></div>', { headers: { "content-type": "text/html" } }),
+    ]);
+    const answer = await service.getProduct({ provider: "komponentci", url: URL_OK });
+    assert.equal(answer.product!.description, null);
+    assert.deepEqual(answer.product!.extra.descriptionImages, ["https://www.komponentci.net/uploads/a3144.jpeg"]);
+  });
+
   it("reads a product once, then from its copy", async () => {
     const { service, calls } = serviceWith([html]);
     const first = await service.getProduct({ provider: "komponentci", url: URL_OK });
