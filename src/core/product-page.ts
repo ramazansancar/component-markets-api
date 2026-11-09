@@ -80,10 +80,12 @@ export type ElementMatch = string | RegExp;
 
 const attribute = (attributes: string, name: string): string => new RegExp(`\\b${name}="([^"]*)"`, "i").exec(attributes)?.[1] ?? "";
 
-const isMatch = (attributes: string, match: ElementMatch): boolean =>
-  [...attribute(attributes, "class").split(/\s+/), attribute(attributes, "id")]
-    .filter(Boolean)
-    .some((name) => (typeof match === "string" ? name === match : match.test(name)));
+/** A string with a space names several classes the element must all have: "tab-pane p-g-b-c-0". */
+const isMatch = (attributes: string, match: ElementMatch): boolean => {
+  const names = [...attribute(attributes, "class").split(/\s+/), attribute(attributes, "id")].filter(Boolean);
+  if (typeof match !== "string") return names.some((name) => match.test(name));
+  return match.split(" ").every((wanted) => names.includes(wanted));
+};
 
 /** The inside of each element with this class or id, up to its own closing tag, nested elements included. */
 export const elementsMatching = (html: string, match: ElementMatch): string[] => {

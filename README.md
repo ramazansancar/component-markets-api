@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-52-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-25-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-27-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-7-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-54-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-25-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-29-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-8-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -23,6 +23,8 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | Id | Provider | Kind | Region | Platform | Access | Keys | Stock | Guide |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `acilkomponent` | [Acil Komponent](https://www.acilkomponent.com) | Distributor | TR | OpenCart | Search page | None | In stock only | [acilkomponent.md](docs/providers/acilkomponent.md) |
+| `akimla` | [Akımla](https://www.akimla.com) | Maker shop | TR | superKET | Search page | None | In stock only | [akimla.md](docs/providers/akimla.md) |
+| `alpgenrobotics` | [ALPGEN Robotics](https://www.alpgenrobotics.com) | Maker shop | TR | superKET | Search page | None | Not shown | [alpgenrobotics.md](docs/providers/alpgenrobotics.md) |
 | `altanelektronik` | [Altan Elektronik](https://www.altanelektronik.net) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [altanelektronik.md](docs/providers/altanelektronik.md) |
 | `anka-online` | [Anka Online](https://www.anka-online.com) | Distributor | TR | Ticimax | Product list API | None | Count | [anka-online.md](docs/providers/anka-online.md) |
 | `arkotekelektronik` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | TR | T-Soft | Search page | None | Count | [arkotekelektronik.md](docs/providers/arkotekelektronik.md) |
@@ -85,7 +87,7 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 
 | Platform | Shops |
 | --- | --- |
-| Not identified yet | Bayrak Elektronik, Akımla, Malzemeiste, Robotik Programlama, Sinepar Elektronik, ALPGEN Robotics, Robotronik, BBC Elektronik |
+| Not identified yet | Bayrak Elektronik, Malzemeiste, Robotik Programlama, Sinepar Elektronik, Robotronik, BBC Elektronik |
 | Official APIs | Mouser, DigiKey, LCSC (global) |
 
 Your shop is missing? Open an issue, or add it: a shop on a supported platform is a provider of a few lines (see [src/platforms](src/platforms/README.md) and [src/providers/_template](src/providers/_template/index.ts)).

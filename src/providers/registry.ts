@@ -1,4 +1,6 @@
 import { acilkomponentProvider } from "./acilkomponent/index.js";
+import { akimlaProvider } from "./akimla/index.js";
+import { alpgenroboticsProvider } from "./alpgenrobotics/index.js";
 import { altanelektronikProvider } from "./altanelektronik/index.js";
 import { ankaOnlineProvider } from "./anka-online/index.js";
 import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
@@ -60,6 +62,8 @@ import type { ProviderModule } from "./types.js";
  */
 export const PROVIDERS: readonly ProviderModule[] = [
   acilkomponentProvider,
+  akimlaProvider,
+  alpgenroboticsProvider,
   altanelektronikProvider,
   ankaOnlineProvider,
   arkotekelektronikProvider,

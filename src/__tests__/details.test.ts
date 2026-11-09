@@ -44,7 +44,8 @@ describe("Product page reader", () => {
     const html = '<div class="a b"><div>one</div><div>two</div></div><div>after</div><p id="tab-features-166">three</p>';
     assert.equal(elementMatching(html, "b"), "<div>one</div><div>two</div>");
     assert.equal(elementMatching(html, /^tab-features-\d+$/), "three");
-    assert.equal(elementMatching(html, "a b"), null);
+    assert.equal(elementMatching(html, "a b"), "<div>one</div><div>two</div>", "every class named");
+    assert.equal(elementMatching(html, "a c"), null);
     assert.equal(elementMatching(html, "missing"), null);
   });
 

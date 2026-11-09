@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+import { HttpClient } from "../core/http.js";
+import { akimlaProvider } from "../providers/akimla/index.js";
+import { alpgenroboticsProvider } from "../providers/alpgenrobotics/index.js";
+import { OfferSchema, ProductDetailsSchema, type ProviderModule } from "../providers/types.js";
+import { fakeFetch, noSleep } from "./helpers.js";
+
+const NOW = () => new Date("2026-11-09T10:00:00.000Z");
+const page = (name: string) => readFileSync(new URL(`./fixtures/superket/${name}`, import.meta.url), "utf8");
+
+const shopWith = (module: ProviderModule, html: string) => {
+  const { impl, calls } = fakeFetch(() => new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } }));
+  return { provider: module.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW }), calls };
+};
+
+describe("superKET platform", () => {
+  it("reads Akımla's cards: a discount, a disabled cart button, no claim about VAT", async () => {
+    const { provider, calls } = shopWith(akimlaProvider, page("akimla-search-arduino.html"));
+    const answer = await provider.search("arduino", { limit: 10 });
+
+    assert.equal(calls[0]!.url, "https://www.akimla.com/arama?k=arduino");
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 3);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const beetle = answer.offers.find((offer) => offer.description?.startsWith("Beetle BLE"))!;
+    assert.equal(beetle.url, "https://www.akimla.com/beetle-ble-arduino-bluetooth-4.0-modul-ble");
+    assert.equal(beetle.extra.productId, "9282");
+    assert.equal(beetle.stock, 0);
+    assert.equal(beetle.extra.inStock, false);
+    assert.equal(beetle.extra.listPrice, 1331.18);
+    assert.deepEqual(beetle.priceBreaks, [
+      { quantity: 1, unitPrice: 1277.3, unitPriceExVat: null, unitPriceIncVat: null, currency: "TRY" },
+    ]);
+    assert.deepEqual(beetle.vat, { rate: null, source: null });
+    assert.equal(beetle.priceBasis.vat, "unknown");
+    assert.deepEqual(akimlaProvider.meta.terms?.freeShippingFrom, { amount: 1000, currency: "TRY" });
+  });
+
+  it("reads ALPGEN Robotics' other theme: no cart button says nothing about stock", async () => {
+    const { provider } = shopWith(alpgenroboticsProvider, page("alpgenrobotics-search-arduino.html"));
+    const answer = await provider.search("motor", { limit: 10 });
+    assert.deepEqual(answer.warnings, []);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const [motor] = answer.offers;
+    assert.match(motor!.description!, /Redüktörlü DC Motor/);
+    assert.equal(motor!.stock, null);
+    assert.equal(motor!.extra.inStock, undefined);
+
+    const camp = answer.offers.find((offer) => offer.description?.includes("Yaz Kampı"))!;
+    assert.equal(camp.priceBreaks[0]!.unitPrice, 9900);
+    assert.equal(camp.extra.listPrice, 11900);
+  });
+
+  it("puts what can be bought first among equal matches", async () => {
+    const html = page("akimla-search-arduino.html").replace("btn btn-cart btn-color-1 disabled", "btn btn-cart btn-color-1");
+    const { provider } = shopWith(akimlaProvider, html);
+    const { offers } = await provider.search("arduino", { limit: 10 });
+    assert.equal(offers[0]!.stock, null);
+    assert.equal(offers[0]!.extra.inStock, true);
+  });
+
+  it("finds nothing on a page of the platform with no cards", async () => {
+    const { provider } = shopWith(
+      akimlaProvider,
+      '<link href="https://www.akimla.com/template/smartv2/default/a.css"><div class="no-container"></div>'
+    );
+    assert.deepEqual(await provider.search("zzqqxx", { limit: 5 }), { offers: [], warnings: [] });
+  });
+
+  it("calls a page that is not the platform's a format change", async () => {
+    const { provider } = shopWith(akimlaProvider, "<html><body>yeni site</body></html>");
+    await assert.rejects(provider.search("arduino", { limit: 5 }), (error: { subject?: string }) => error.subject === "search page");
+  });
+
+  it("warns about a price it cannot read", async () => {
+    const html = page("akimla-search-arduino.html").replace("1.277,30 TL", "1277.30 USD");
+    const { provider } = shopWith(akimlaProvider, html);
+    const answer = await provider.search("arduino", { limit: 10 });
+    assert.equal(answer.offers.length, 2);
+    assert.deepEqual(answer.warnings[0]!.issues, ["[].price: expected an amount in TL, written like 1.234,56 TL"]);
+  });
+
+  it("get_product: schema.org codes and the first tab; the shop's own brand is no manufacturer", async () => {
+    const { provider } = shopWith(akimlaProvider, page("akimla-product.html"));
+    const { product } = await provider.getProduct!("https://www.akimla.com/dm-021-sensor-kutusu-siyah-72-x-19-x-20mm");
+    ProductDetailsSchema.parse(product);
+    assert.equal(product.sku, "AK1M008782");
+    assert.equal(product.manufacturer, null);
+    assert.match(product.description!, /DM-021 Sensör Kutusu/);
+    assert.deepEqual(product.extra.barcodes, ["971547114102"]);
+  });
+
+  it("names the platform and spaces requests", () => {
+    assert.equal(akimlaProvider.meta.platform, "superKET");
+    assert.equal(akimlaProvider.meta.capabilities.details, "yes");
+    assert.deepEqual(alpgenroboticsProvider.hostIntervals, { "www.alpgenrobotics.com": 1500 });
+  });
+});
