@@ -12,7 +12,7 @@ One request per search: the first 40 products in the shop's order, ranked by how
 
 - The shop shows prices without VAT ("+ KDV"), so `unitPrice` is the price without VAT here; compare `unitPriceIncVat` or `unitPriceExVat` with other shops.
 - Most products are priced in euros: the offer's price is the shop's own TL conversion, and the euro price is in `extra.priceInProductCurrency`.
-- Some products are listed at price 0 with a VAT rate of 0. Those give an empty `priceBreaks` and an unknown `vat`.
+- Some products are listed at price 0 with a VAT rate of 0. Those give `extra.priceOnRequest: true`, an empty `priceBreaks` and an unknown `vat`.
 - Stock codes are usually the manufacturer's part number (XZCPV0666L2) and `extra.barcodes` holds the GTIN, but the brand field is often "Markasız", which gives `manufacturer: null`.
 - Both VAT views come from the shop (`vat.source: "provider"`), and `priceBasis.vat` says which one the shop shows, product by product.
 - `stock` is the shop's count, over all variants of a product. With variants, `extra.variantCount` is set and the price is the default variant's.

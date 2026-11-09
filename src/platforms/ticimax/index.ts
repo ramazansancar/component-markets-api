@@ -72,6 +72,8 @@ export const toTicimaxOffer = (shop: TicimaxShop, raw: RawTicimaxProduct, fetche
       ...(priced && raw.productSellPrice > raw.productPriceOriginal
         ? { listPrice: { ...inProductCurrency, amount: raw.productSellPrice }, discountPercent: raw.discountRate }
         : {}),
+      // No price is how these shops say "ask for a quote" ("Fiyat Teklifi İste"); the stock is still real.
+      ...(priced ? {} : { priceOnRequest: true }),
       ...(barcode ? { barcodes: [barcode] } : {}),
       ...(raw.freeShipping ? { freeShipping: true } : {}),
       ...(raw.fastShipping ? { fastShipping: true } : {}),

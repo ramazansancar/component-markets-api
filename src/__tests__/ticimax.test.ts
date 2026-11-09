@@ -140,6 +140,9 @@ describe("Ticimax platform", () => {
       ["PH1435014", "CATA CT-9243", "PH1681538"]
     );
     assert.deepEqual(offers[1]!.priceBreaks, []);
+    assert.equal(offers[1]!.extra.priceOnRequest, true);
+    assert.equal(offers[1]!.stock, 3, "the stock is real: the shop quotes the price");
+    assert.equal(offers[0]!.extra.priceOnRequest, undefined);
     assert.equal(offers[2]!.stock, 0);
   });
 
