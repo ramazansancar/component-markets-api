@@ -1,4 +1,4 @@
-import { isNoBrand } from "../../core/brand.js";
+import { foldBrand, isNoBrand } from "../../core/brand.js";
 import { ProviderApiError } from "../../core/errors.js";
 import { decodeEntities } from "../../core/html.js";
 import { firstPdfLink, htmlToText, specsFromText } from "../../core/product-page.js";
@@ -42,7 +42,8 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
   const maximum = raw.add_to_cart.maximum ?? null;
   const counted = maximum != null && maximum < WOO_UNCOUNTED_MAXIMUM && raw.sold_individually !== true;
   const stock = !raw.is_in_stock ? 0 : counted ? maximum : null;
-  const brand = text(raw.brands?.[0]?.name);
+  const brandAttribute = raw.attributes?.find((attribute) => foldBrand(attribute.name) === "marka")?.terms?.[0]?.name;
+  const brand = text(raw.brands?.[0]?.name) ?? text(brandAttribute);
   const minimum = raw.add_to_cart.minimum ?? 1;
   const multiple = raw.add_to_cart.multiple_of ?? 1;
   return {

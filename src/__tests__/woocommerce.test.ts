@@ -71,6 +71,7 @@ describe("WooCommerce platform", () => {
 
     const [sensor, reflector, current] = offers;
     assert.equal(sensor!.sku, "E3F1-RP11");
+    assert.equal(sensor!.manufacturer, "OMRON", "stated as an attribute");
     assert.equal(sensor!.extra.priceRounded, undefined);
     assert.equal(sensor!.priceBreaks[0]!.unitPriceIncVat, 1990.9);
     assert.equal(reflector!.sku, null);

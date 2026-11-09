@@ -23,6 +23,8 @@ export const RawProductList = z.array(z.unknown());
 const minorAmount = z.string().regex(/^\d+$/, "expected an amount in minor units, digits only");
 
 export const RawWooProduct = z.looseObject({
+  /** Some shops state the brand here ("Marka") and not in brands. */
+  attributes: z.array(z.looseObject({ name: z.string(), terms: z.array(z.looseObject({ name: z.string() })).nullish() })).nullish(),
   id: z.number().int(),
   /** With HTML character references ("&#8211;"). */
   name: z.string(),
