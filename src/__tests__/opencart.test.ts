@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { HttpClient } from "../core/http.js";
 import { acilkomponentProvider } from "../providers/acilkomponent/index.js";
+import { atakaleProvider } from "../providers/atakale/index.js";
 import { faznotralgoturProvider } from "../providers/faznotralgotur/index.js";
 import { enerjiburadaProvider } from "../providers/enerjiburada/index.js";
 import { ledurunleriProvider } from "../providers/ledurunleri/index.js";
@@ -108,6 +109,25 @@ describe("OpenCart platform", () => {
       unitPriceIncVat: 171821.93,
       currency: "TRY",
     });
+  });
+
+  it("reads a price written straight into the price element (Atakale)", async () => {
+    const { provider } = shopWith(atakaleProvider, page("atakale-search-mppt.html"));
+    const { offers, warnings } = await provider.search("mppt", { limit: 10 });
+    assert.deepEqual(warnings, []);
+    assert.equal(offers.length, 2);
+    for (const offer of offers) OfferSchema.parse(offer);
+    assert.ok(offers.every((offer) => offer.priceBreaks[0]!.currency === "TRY" && offer.priceBreaks[0]!.unitPrice > 0));
+  });
+
+  it("reads only the content column, not product modules beside it", async () => {
+    const module =
+      '<div class="product-layout"><h4><a href="https://www.acilkomponent.com/x">Modül ürünü</a></h4><span class="price-new">$9,99</span></div>';
+    const html = page("acilkomponent-search-arduino.html").replace("<body>", `<body>${module}`);
+    const { provider } = shopWith(acilkomponentProvider, html);
+    const { offers } = await provider.search("arduino", { limit: 10 });
+    assert.equal(offers.length, 3);
+    assert.ok(!offers.some((offer) => offer.description === "Modül ürünü"));
   });
 
   it("takes a lower second figure as the price without VAT", async () => {

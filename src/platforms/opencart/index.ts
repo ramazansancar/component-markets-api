@@ -29,10 +29,21 @@ const spanText = (card: string, className: string): string | null => {
   return span ? textOf(span[1]!) : null;
 };
 
+/** The price element's own text, when it holds no spans of its own. */
+const plainPrice = (card: string): string | null => {
+  const element = /<(p|div) class="price">([^<]*)<\/\1>/.exec(card);
+  const text = element ? textOf(element[2]!) : "";
+  return text ? text : null;
+};
+
 /** Each card's fields as found; a card missing something is still returned, so the schema can say what changed. */
 export const extractCards = (provider: string, html: string): unknown[] => {
-  const starts = [...html.matchAll(CARD_START)].map((match) => match.index);
-  if (starts.length === 0 && (SHOWING_RESULTS.test(html) || !html.includes(SEARCH_ROUTE))) {
+  // Results are in the content column; product modules elsewhere on the page (Güneş Dükkan) are not results.
+  const content = html.indexOf('id="content"');
+  const starts = [...html.matchAll(CARD_START)].map((match) => match.index).filter((at) => at > content);
+  // A shop with its own search addresses (/arama/...) keeps the route only as the body's class.
+  const isSearchPage = html.includes(SEARCH_ROUTE) || html.includes("route-product-search");
+  if (starts.length === 0 && (SHOWING_RESULTS.test(html) || !isSearchPage)) {
     throw new ProviderSchemaError(provider, "search page", [
       "product-layout: no cards found on a page with results, or the page is not a search page; the shop's theme has probably changed",
     ]);
@@ -49,7 +60,8 @@ export const extractCards = (provider: string, html: string): unknown[] => {
       name: title ? textOf(title[2]!) : null,
       url: title ? decodeEntities(title[1]!) : null,
       // The Journal theme writes an undiscounted price as price-normal (Enerji Burada, SolarSeti).
-      price: spanText(card, "price-new") ?? spanText(card, "price-normal"),
+      // An older theme writes the price straight into the price element (Atakale: <p class="price"> 5.190,24₺ </p>).
+      price: spanText(card, "price-new") ?? spanText(card, "price-normal") ?? plainPrice(card),
       listPrice: spanText(card, "price-old"),
       otherPrice: spanText(card, "price-tax"),
       // Faz Nötr: <div class="img-wrap" data-id="3RU1116-0HB0" ...>
