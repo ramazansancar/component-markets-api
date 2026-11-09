@@ -1,0 +1,183 @@
+{
+ "Products": [
+  {
+   "Name": "1.5KW HV MPPT AKILLI İNVERTER 12V SOROTEC",
+   "ShortDescription": "1.5KW HV MPPT AKILLI İNVERTER 12V SOROTEC",
+   "FullDescription": "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"357\" style=\"border-collapse: collapse; color: #000000; font-family: 'Open Sans', sans-serif; font-size: 13px; background-color: #f9f9f9; width:",
+   "SeName": "15kw-hv-mppt-akilli-inverter-12v-sorotec",
+   "Sku": "ep-SRT-1.5K-MPPT",
+   "ProductType": 5,
+   "MarkAsNew": false,
+   "ProductPrice": {
+    "OldPrice": null,
+    "OldPriceValue": null,
+    "Price": "12.514,18 TL",
+    "PriceValue": 12514.176,
+    "BasePricePAngV": null,
+    "BasePricePAngVValue": 12514.176,
+    "DisableBuyButton": false,
+    "DisableWishlistButton": false,
+    "DisableAddToCompareListButton": false,
+    "AvailableForPreOrder": false,
+    "PreOrderAvailabilityStartDateTimeUtc": null,
+    "IsRental": false,
+    "ForceRedirectionAfterAddingToCart": false,
+    "DisplayTaxShippingInfo": false,
+    "CustomProperties": {}
+   },
+   "PictureModels": [
+    {
+     "ImageUrl": "https://solaravm.com/images/thumbs/0008363_15kw-hv-mppt-akilli-inverter-12v-sorotec_60.png",
+     "ThumbImageUrl": null,
+     "FullSizeImageUrl": "https://solaravm.com/images/thumbs/0008363_15kw-hv-mppt-akilli-inverter-12v-sorotec.png",
+     "Title": "1.5KW HV MPPT AKILLI İNVERTER 12V SOROTEC için ayrıntıları göster",
+     "AlternateText": "1.5KW HV MPPT AKILLI İNVERTER 12V SOROTEC resmi",
+     "CustomProperties": {}
+    }
+   ],
+   "ProductSpecificationModel": {
+    "Groups": [
+     {
+      "Name": null,
+      "Attributes": [],
+      "Id": 0,
+      "CustomProperties": {}
+     }
+    ],
+    "CustomProperties": {}
+   },
+   "ReviewOverviewModel": {
+    "ProductId": 3256,
+    "RatingSum": 0,
+    "TotalReviews": 0,
+    "AllowCustomerReviews": true,
+    "CanAddNewReview": true,
+    "CustomProperties": {}
+   },
+   "Id": 3256,
+   "CustomProperties": {
+    "Url": "/15kw-hv-mppt-akilli-inverter-12v-sorotec"
+   }
+  },
+  {
+   "Name": "11KW HV 2XMPPT AKILLI INVERTER 48V (PARALELLENEBİLİR)",
+   "ShortDescription": "11KW HV 2XMPPT AKILLI INVERTER 48V (PARALELLENEBİLİR)",
+   "FullDescription": "<br />\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"357\" style=\"color: #333333; font-family: tahoma, sans-serif; font-size: 11px; width: 357px; height: 308px;\">\n<tbody>\n<tr height=\"19\" sty",
+   "SeName": "11kw-hv-2xmppt-akilli-inverter-48v-paralellenebilir",
+   "Sku": "ep-MAX-E-11K-P",
+   "ProductType": 5,
+   "MarkAsNew": false,
+   "ProductPrice": {
+    "OldPrice": null,
+    "OldPriceValue": null,
+    "Price": "56.487,60 TL",
+    "PriceValue": 56487.6,
+    "BasePricePAngV": null,
+    "BasePricePAngVValue": 56487.6,
+    "DisableBuyButton": false,
+    "DisableWishlistButton": false,
+    "DisableAddToCompareListButton": false,
+    "AvailableForPreOrder": false,
+    "PreOrderAvailabilityStartDateTimeUtc": null,
+    "IsRental": false,
+    "ForceRedirectionAfterAddingToCart": false,
+    "DisplayTaxShippingInfo": false,
+    "CustomProperties": {}
+   },
+   "PictureModels": [
+    {
+     "ImageUrl": "https://solaravm.com/images/thumbs/0008532_11kw-hv-2xmppt-akilli-inverter-48v-paralellenebilir_60.jpeg",
+     "ThumbImageUrl": null,
+     "FullSizeImageUrl": "https://solaravm.com/images/thumbs/0008532_11kw-hv-2xmppt-akilli-inverter-48v-paralellenebilir.jpeg",
+     "Title": "11KW HV 2XMPPT AKILLI INVERTER 48V (PARALELLENEBİLİR) için ayrıntıları göster",
+     "AlternateText": "11KW HV 2XMPPT AKILLI INVERTER 48V (PARALELLENEBİLİR) resmi",
+     "CustomProperties": {}
+    }
+   ],
+   "ProductSpecificationModel": {
+    "Groups": [
+     {
+      "Name": null,
+      "Attributes": [],
+      "Id": 0,
+      "CustomProperties": {}
+     }
+    ],
+    "CustomProperties": {}
+   },
+   "ReviewOverviewModel": {
+    "ProductId": 3325,
+    "RatingSum": 0,
+    "TotalReviews": 0,
+    "AllowCustomerReviews": true,
+    "CanAddNewReview": true,
+    "CustomProperties": {}
+   },
+   "Id": 3325,
+   "CustomProperties": {
+    "Url": "/11kw-hv-2xmppt-akilli-inverter-48v-paralellenebilir"
+   }
+  },
+  {
+   "Name": "1KW MPPT PLUS AKILLI İNVERTER 12V",
+   "ShortDescription": "1KW MPPT PLUS AKILLI İNVERTER 12V",
+   "FullDescription": "<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"357\" style=\"width: 268pt;\"><colgroup><col width=\"208\" style=\"mso-width-source: userset; mso-width-alt: 7395; width: 156pt;\" /><col width=\"149\" ",
+   "SeName": "1kw-mppt-plus-akilli-inverter-12v",
+   "Sku": "ep-HMS-1.5K-MPPT-PLUS",
+   "ProductType": 5,
+   "MarkAsNew": false,
+   "ProductPrice": {
+    "OldPrice": null,
+    "OldPriceValue": null,
+    "Price": "13.513,57 TL",
+    "PriceValue": 13513.572,
+    "BasePricePAngV": null,
+    "BasePricePAngVValue": 13513.572,
+    "DisableBuyButton": false,
+    "DisableWishlistButton": false,
+    "DisableAddToCompareListButton": false,
+    "AvailableForPreOrder": false,
+    "PreOrderAvailabilityStartDateTimeUtc": null,
+    "IsRental": false,
+    "ForceRedirectionAfterAddingToCart": false,
+    "DisplayTaxShippingInfo": false,
+    "CustomProperties": {}
+   },
+   "PictureModels": [
+    {
+     "ImageUrl": "https://solaravm.com/images/thumbs/0008374_1kw-mppt-plus-akilli-inverter-12v_60.jpeg",
+     "ThumbImageUrl": null,
+     "FullSizeImageUrl": "https://solaravm.com/images/thumbs/0008374_1kw-mppt-plus-akilli-inverter-12v.jpeg",
+     "Title": "1KW MPPT PLUS AKILLI İNVERTER 12V için ayrıntıları göster",
+     "AlternateText": "1KW MPPT PLUS AKILLI İNVERTER 12V resmi",
+     "CustomProperties": {}
+    }
+   ],
+   "ProductSpecificationModel": {
+    "Groups": [
+     {
+      "Name": null,
+      "Attributes": [],
+      "Id": 0,
+      "CustomProperties": {}
+     }
+    ],
+    "CustomProperties": {}
+   },
+   "ReviewOverviewModel": {
+    "ProductId": 3260,
+    "RatingSum": 0,
+    "TotalReviews": 0,
+    "AllowCustomerReviews": true,
+    "CanAddNewReview": true,
+    "CustomProperties": {}
+   },
+   "Id": 3260,
+   "CustomProperties": {
+    "Url": "/1kw-mppt-plus-akilli-inverter-12v"
+   }
+  }
+ ],
+ "TotalProducts": 3,
+ "ShowAllButtonHtml": "\r\n"
+}
