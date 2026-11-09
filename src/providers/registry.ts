@@ -35,6 +35,7 @@ import { gorsuelektronikProvider } from "./gorsuelektronik/index.js";
 import { grafenmarketProvider } from "./grafenmarket/index.js";
 import { gunesdukkanProvider } from "./gunesdukkan/index.js";
 import { hatfonelektronikProvider } from "./hatfonelektronik/index.js";
+import { jetsolarProvider } from "./jetsolar/index.js";
 import { karakoydepoProvider } from "./karakoydepo/index.js";
 import { karakoyelektronikProvider } from "./karakoyelektronik/index.js";
 import { kartalotomasyonProvider } from "./kartalotomasyon/index.js";
@@ -130,6 +131,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   grafenmarketProvider,
   gunesdukkanProvider,
   hatfonelektronikProvider,
+  jetsolarProvider,
   karakoydepoProvider,
   karakoyelektronikProvider,
   kartalotomasyonProvider,
