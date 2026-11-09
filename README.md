@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-107-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-70-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-37-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-12-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-108-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-70-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-38-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-12-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -98,6 +98,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `robotelektronik` | [Robot Elektronik](https://robotelektronik.com) | Maker shop | TR | WooCommerce | Store API | None | Count, or in stock | [robotelektronik.md](docs/providers/robotelektronik.md) |
 | `robotikdepo` | [RobotikDepo](https://robotikdepo.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robotikdepo.md](docs/providers/robotikdepo.md) |
 | `robotikdevre` | [Robotik Devre](https://robotikdevre.com) | Maker shop | TR | WooCommerce | Store API | None | Count, or in stock | [robotikdevre.md](docs/providers/robotikdevre.md) |
+| `robotikprogramlama` | [Robotik Programlama](https://www.robotikprogramlama.com) | Maker shop | TR | Own software | Search page | None | In stock only | [robotikprogramlama.md](docs/providers/robotikprogramlama.md) |
 | `robotistan` | [Robotistan](https://www.robotistan.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robotistan.md](docs/providers/robotistan.md) |
 | `robotnom` | [Robotnom](https://www.robotnom.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robotnom.md](docs/providers/robotnom.md) |
 | `robotronik` | [Robotronik](https://www.robotronik.com.tr) | Maker shop | TR | softtr | Search page | None | In stock only | [robotronik.md](docs/providers/robotronik.md) |
