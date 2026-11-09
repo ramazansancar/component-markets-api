@@ -1,0 +1,907 @@
+[
+ {
+  "id": 5316,
+  "name": "E3F1-RP11 Fotoelektrik Sensör Fotoelektrik sensör, M18 eksenel, plastik gövde, kırmızı LED, reflektörlü, 0.1-3m, PNP, L-ON/D-ON seçilebilir, 2m kablolu",
+  "slug": "e3f1-rp11-fotoelektrik-sensor-fotoelektrik-sensor-m18-eksenel-plastik-govde-kirmizi-led-reflektorlu-0-1-3m-pnp-l-on-d-on-secilebilir-2m-kablolu",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://watelotomasyon.com.tr/urun/e3f1-rp11-fotoelektrik-sensor-fotoelektrik-sensor-m18-eksenel-plastik-govde-kirmizi-led-reflektorlu-0-1-3m-pnp-l-on-d-on-secilebilir-2m-kablolu/",
+  "sku": "E3F1-RP11",
+  "short_description": "<p>OMRON E3F1-RP11, 10–30 V DC besleme aralığında çalışan, PNP transistör çıkışlı reflektörlü fotoelektrik sensördür. En…",
+  "description": "<p>OMRON E3F1-RP11 fotoelektrik sensör, üretim hatlarında ve otomatik makine sistemlerinde temassız nesne algılama amacı…",
+  "on_sale": false,
+  "prices": {
+   "price": "199090",
+   "regular_price": "199090",
+   "sale_price": "199090",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "",
+   "currency_suffix": " ₺"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">1.990,90&nbsp;<span class=\"woocommerce-Price-currencySymbol\">&#8378;</span></span><span class=\"watel-usd\">$33,59 <small>+ KDV</small></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 5317,
+    "src": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e.webp",
+    "thumbnail": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-400x400.webp",
+    "srcset": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e.webp 1200w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-300x300.webp 300w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-1024x1024.webp 1024w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-150x150.webp 150w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-768x768.webp 768w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-400x400.webp 400w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-100x100.webp 100w",
+    "sizes": "(max-width: 1200px) 100vw, 1200px",
+    "thumbnail_srcset": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-400x400.webp 400w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-300x300.webp 300w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-1024x1024.webp 1024w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-150x150.webp 150w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-768x768.webp 768w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e-100x100.webp 100w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5316-0e92ef6e.webp 1200w",
+    "thumbnail_sizes": "(max-width: 400px) 100vw, 400px",
+    "name": "urun-5316-0e92ef6e.webp",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 18,
+    "name": "Sensörler",
+    "slug": "sensorler",
+    "link": "https://watelotomasyon.com.tr/urun-kategori/sensorler/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "Marka",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "OMRON",
+      "slug": "OMRON"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Model",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "E3F1-RP11",
+      "slug": "E3F1-RP11"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Ürün tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Fotoelektrik sensör",
+      "slug": "Fotoelektrik sensör"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Algılama yöntemi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Reflektörlü (retro-reflektif)",
+      "slug": "Reflektörlü (retro-reflektif)"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Besleme gerilimi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "10–30 V DC",
+      "slug": "10–30 V DC"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Çıkış tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "PNP",
+      "slug": "PNP"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Algılama mesafesi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "0,1–3 m (E39-R1S reflektör ile)",
+      "slug": "0,1–3 m (E39-R1S reflektör ile)"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Bağlantı tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Kablolu",
+      "slug": "Kablolu"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Kablo uzunluğu",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "2 m (E3F1-RP11 2M varyantı)",
+      "slug": "2 m (E3F1-RP11 2M varyantı)"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Işık kaynağı",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Görünür kırmızı LED",
+      "slug": "Görünür kırmızı LED"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Tepki süresi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "0,5 ms",
+      "slug": "0,5 ms"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Gövde tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Silindirik",
+      "slug": "Silindirik"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Gövde çapı",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "M18",
+      "slug": "M18"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Koruma sınıfı",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "IP66 (ürün teknik kayıtlarında belirtilen değer)",
+      "slug": "IP66 (ürün teknik kayıtlarında belirtilen değer)"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Reflektör",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Ayrı satılır",
+      "slug": "Ayrı satılır"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Kullanım alanı",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Endüstriyel otomasyon, ürün algılama ve sayma sistemleri",
+      "slug": "Endüstriyel otomasyon, ürün algılama ve sayma sistemleri"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Marka",
+    "taxonomy": "pa_marka",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 31,
+      "name": "Omron",
+      "slug": "omron"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "1 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete ekle",
+   "description": "Sepete ekle: “E3F1-RP11 Fotoelektrik Sensör Fotoelektrik sensör, M18 eksenel, plastik gövde, kırmızı LED, reflektörlü, 0.1-3m, PNP, L-ON/D-ON seçilebilir, 2m kablolu”",
+   "url": "/wp-json/wc/store/v1/products?search=sensor&#038;per_page=3&#038;add-to-cart=5316",
+   "single_text": "Sepete ekle",
+   "minimum": 1,
+   "maximum": 1,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ },
+ {
+  "id": 5259,
+  "name": "Altıgen Fotoelektrik Sensör Reflektörü",
+  "slug": "altigen-fotoelektrik-sensor-reflektoru",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://watelotomasyon.com.tr/urun/altigen-fotoelektrik-sensor-reflektoru/",
+  "sku": "",
+  "short_description": "<p>Altıgen formda, retro-reflektif fotoelektrik sensörlerle kullanılan prizmatik sensör reflektörüdür. Vidalı montaj yap…",
+  "description": "<p>Altıgen reflektör, fotoelektrik sensörlerden gönderilen ışığın sensöre geri yansıtılması amacıyla kullanılır. Özellik…",
+  "on_sale": false,
+  "prices": {
+   "price": "19800",
+   "regular_price": "19800",
+   "sale_price": "19800",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "",
+   "currency_suffix": " ₺"
+  },
+  "price_html": "<span class=\"woocommerce-Price-amount amount\">198,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\">&#8378;</span></span><span class=\"watel-usd\">$3,36 <small>+ KDV</small></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 5260,
+    "src": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27.webp",
+    "thumbnail": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-400x400.webp",
+    "srcset": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27.webp 1200w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-300x300.webp 300w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-1024x1024.webp 1024w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-150x150.webp 150w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-768x768.webp 768w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-400x400.webp 400w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-100x100.webp 100w",
+    "sizes": "(max-width: 1200px) 100vw, 1200px",
+    "thumbnail_srcset": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-400x400.webp 400w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-300x300.webp 300w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-1024x1024.webp 1024w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-150x150.webp 150w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-768x768.webp 768w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27-100x100.webp 100w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5259-278efa27.webp 1200w",
+    "thumbnail_sizes": "(max-width: 400px) 100vw, 400px",
+    "name": "urun-5259-278efa27.webp",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 18,
+    "name": "Sensörler",
+    "slug": "sensorler",
+    "link": "https://watelotomasyon.com.tr/urun-kategori/sensorler/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "Ürün Tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Fotoelektrik sensör reflektörü",
+      "slug": "Fotoelektrik sensör reflektörü"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Reflektör Tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Altıgen / Prizmatik",
+      "slug": "Altıgen / Prizmatik"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Form",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Altıgen",
+      "slug": "Altıgen"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Yapı",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Prizmatik reflektör yüzeyi",
+      "slug": "Prizmatik reflektör yüzeyi"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Montaj Tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Vidalı montaj",
+      "slug": "Vidalı montaj"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Montaj Deliği",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "2 adet",
+      "slug": "2 adet"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Anahtar Ağzı Ölçüsü",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "48 mm",
+      "slug": "48 mm"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Malzeme",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Belirtilmemiş",
+      "slug": "Belirtilmemiş"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Kullanım",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Retro-reflektif fotoelektrik sensörler",
+      "slug": "Retro-reflektif fotoelektrik sensörler"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Uygulama",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Endüstriyel otomasyon ve algılama sistemleri",
+      "slug": "Endüstriyel otomasyon ve algılama sistemleri"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 2,
+  "stock_availability": {
+   "text": "2 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete ekle",
+   "description": "Sepete ekle: “Altıgen Fotoelektrik Sensör Reflektörü”",
+   "url": "/wp-json/wc/store/v1/products?search=sensor&#038;per_page=3&#038;add-to-cart=5259",
+   "single_text": "Sepete ekle",
+   "minimum": 1,
+   "maximum": 2,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ },
+ {
+  "id": 5129,
+  "name": "TA30 Kapalı Toroid Akım Sensörü – Ø30 mm, 65A",
+  "slug": "ta30-kapali-toroid-akim-sensoru-o30-mm-65a",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://watelotomasyon.com.tr/urun/ta30-kapali-toroid-akim-sensoru-o30-mm-65a/",
+  "sku": "50437",
+  "short_description": "<p>Schneider Electric 50437, VigiPacT/Vigilohm sistemlerinde kullanılan TA30 tipi kapalı toroid akım sensörüdür. 30 mm i…",
+  "description": "<p>Schneider Electric TA30 50437, toprak kaçağı ve artık akım koruma/izleme sistemlerinde kullanılan A tipi kapalı toroi…",
+  "on_sale": true,
+  "prices": {
+   "price": "402078",
+   "regular_price": "670129",
+   "sale_price": "402078",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 2,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "",
+   "currency_suffix": " ₺"
+  },
+  "price_html": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">6.701,29&nbsp;<span class=\"woocommerce-Price-currencySymbol\">&#8378;</span></span></del> <span class=\"screen-reader-text\">Orijinal fiyat: 6.701,29&nbsp;&#8378;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\">4.020,78&nbsp;<span class=\"woocommerce-Price-currencySymbol\">&#8378;</span></span></ins><span class=\"screen-reader-text\">Şu andaki fiyat: 4.020,78&nbsp;&#8378;.</span><span class=\"watel-usd\">$68,30 <small>+ KDV</small></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 5130,
+    "src": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234.webp",
+    "thumbnail": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-400x400.webp",
+    "srcset": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234.webp 1200w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-300x300.webp 300w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-1024x1024.webp 1024w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-150x150.webp 150w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-768x768.webp 768w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-400x400.webp 400w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-100x100.webp 100w",
+    "sizes": "(max-width: 1200px) 100vw, 1200px",
+    "thumbnail_srcset": "https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-400x400.webp 400w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-300x300.webp 300w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-1024x1024.webp 1024w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-150x150.webp 150w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-768x768.webp 768w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234-100x100.webp 100w, https://watelotomasyon.com.tr/wp-content/uploads/2026/10/urun-5129-0b035234.webp 1200w",
+    "thumbnail_sizes": "(max-width: 400px) 100vw, 400px",
+    "name": "urun-5129-0b035234.webp",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 24,
+    "name": "Şalt Malzemeleri",
+    "slug": "salt-malzemeleri",
+    "link": "https://watelotomasyon.com.tr/urun-kategori/salt-malzemeleri/"
+   }
+  ],
+  "tags": [],
+  "brands": [],
+  "attributes": [
+   {
+    "id": 0,
+    "name": "Marka",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Schneider Electric",
+      "slug": "Schneider Electric"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Seri",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "VigiPacT",
+      "slug": "VigiPacT"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Model",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "TA30",
+      "slug": "TA30"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "P/N",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "50437",
+      "slug": "50437"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Ürün Tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Kapalı Toroid Akım Sensörü",
+      "slug": "Kapalı Toroid Akım Sensörü"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Sensör Tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "A Tipi Kapalı Toroid",
+      "slug": "A Tipi Kapalı Toroid"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Nominal Çalışma Akımı (Ie)",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "65 A",
+      "slug": "65 A"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "İç Çap",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "30 mm",
+      "slug": "30 mm"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Transformatör Oranı",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1/1000",
+      "slug": "1/1000"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Şebeke Tipi",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "AC/DC",
+      "slug": "AC/DC"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Frekans",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "45...440 Hz",
+      "slug": "45...440 Hz"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Nominal İzolasyon Gerilimi (Ui)",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "1000 V",
+      "slug": "1000 V"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Darbe Dayanım Gerilimi (Uimp)",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "12 kV",
+      "slug": "12 kV"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Kısa Süreli Dayanım Akımı (Icw)",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "100 kA / 0,5 s",
+      "slug": "100 kA / 0,5 s"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Standart",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "IEC 60947-2",
+      "slug": "IEC 60947-2"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Koruma Sınıfı",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "IP20 / IP30 (bağlantı noktaları)",
+      "slug": "IP20 / IP30 (bağlantı noktaları)"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Çalışma Sıcaklığı",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "-35...+70 °C",
+      "slug": "-35...+70 °C"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Ağırlık",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "0,12 kg",
+      "slug": "0,12 kg"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Montaj",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Sabit / DIN rayı / röle üzerine klipsli montaj seçenekleri",
+      "slug": "Sabit / DIN rayı / röle üzerine klipsli montaj seçenekleri"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Sertifikasyon",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "CE",
+      "slug": "CE"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "Üretim Yeri",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "Fransa",
+      "slug": "Fransa"
+     }
+    ]
+   },
+   {
+    "id": 0,
+    "name": "EAN",
+    "taxonomy": null,
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 0,
+      "name": "3303430504375",
+      "slug": "3303430504375"
+     }
+    ]
+   },
+   {
+    "id": 1,
+    "name": "Marka",
+    "taxonomy": "pa_marka",
+    "has_variations": false,
+    "terms": [
+     {
+      "id": 47,
+      "name": "Schneider Electric",
+      "slug": "schneider-electric"
+     }
+    ]
+   }
+  ],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": 1,
+  "stock_availability": {
+   "text": "1 adet stokta",
+   "class": "in-stock"
+  },
+  "sold_individually": false,
+  "weight": "",
+  "dimensions": {
+   "length": "",
+   "width": "",
+   "height": ""
+  },
+  "formatted_weight": "Yok",
+  "formatted_dimensions": "Yok",
+  "add_to_cart": {
+   "text": "Sepete ekle",
+   "description": "Sepete ekle: “TA30 Kapalı Toroid Akım Sensörü – Ø30 mm, 65A”",
+   "url": "/wp-json/wc/store/v1/products?search=sensor&#038;per_page=3&#038;add-to-cart=5129",
+   "single_text": "Sepete ekle",
+   "minimum": 1,
+   "maximum": 1,
+   "multiple_of": 1
+  },
+  "is_password_protected": false,
+  "extensions": {}
+ }
+]

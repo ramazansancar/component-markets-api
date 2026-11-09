@@ -1,0 +1,272 @@
+[
+ {
+  "id": 10550,
+  "name": "Arduino DHT11 Isı ve Nem Sensörü",
+  "slug": "arduino-dht11-isi-ve-nem-sensoru",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://robotelektronik.com/urun/arduino-dht11-isi-ve-nem-sensoru/",
+  "sku": "RBEL0293",
+  "short_description": "<p>DHT11 Isı ve Nem Sensörü, sıcaklık ve nem ölçümüne olanak sağlar.</p>",
+  "description": "<p>Çalışma Gerilimi : 3.3V – 5.5V (Tavsiye edilen 5V)<br />\nSıcaklık Ölçüm Aralığı : 0⁰C &#8211; 50⁰C<br />\nSıcaklık Has…",
+  "on_sale": false,
+  "prices": {
+   "price": "21",
+   "regular_price": "21",
+   "sale_price": "21",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₺",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"wmc-cache-pid \" data-wmc_product_id=\"10550\"><span class=\"woocommerce-Price-amount amount\">21<span class=\"woocommerce-Price-currencySymbol\">&#8378;</span></span></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 10551,
+    "src": "https://robotelektronik.com/wp-content/uploads/2025/12/dht11-sicaklik-ve-nem-sensoru-nem-ve-sicaklik-sensorleri.jpg",
+    "thumbnail": "https://robotelektronik.com/wp-content/uploads/2025/12/dht11-sicaklik-ve-nem-sensoru-nem-ve-sicaklik-sensorleri-600x600.jpg",
+    "srcset": "https://robotelektronik.com/wp-content/uploads/2025/12/dht11-sicaklik-ve-nem-sensoru-nem-ve-sicaklik-sensorleri.jpg 750w, https://robotelektronik.com/wp-content/uploads/2025/12/dht11-sicaklik-ve-nem-sensoru-nem-ve-sicaklik-sensorleri-600x600.jpg 600w, https://robotelektronik.com/wp-content/uploads/2025/12/dht11-sicaklik-ve-nem-sensoru-nem-ve-sicaklik-sensorleri-150x150.jpg 150w, https://robotelektronik.com/wp-content/uploads/2025/12/dht11-sicaklik-ve-nem-sensoru-nem-ve-sicaklik-sensorleri-300x300.jpg 300w, https://robotelektronik.com/wp-content/uploads/2025/12/dht11-sicaklik-ve-nem-sensoru-nem-ve-sicaklik-sensorleri-768x768.jpg 768w, https://robotelektronik.com/wp-content/uploads/2025/12/dht11-sicaklik-ve-nem-sensoru-nem-ve-sicaklik-sensorleri-1024x1024.jpg 1024w",
+    "sizes": "(max-width: 750px) 100vw, 750px",
+    "name": "dht11-sicaklik-ve-nem-sensoru-nem-ve-sicaklik-sensorleri",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 303,
+    "name": "Arduino",
+    "slug": "arduino",
+    "link": "https://robotelektronik.com/urun-kategori/arduino/"
+   },
+   {
+    "id": 308,
+    "name": "Arduino Sensör Shield Devresi",
+    "slug": "arduino-sensor-shield-devresi",
+    "link": "https://robotelektronik.com/urun-kategori/arduino/arduino-shield/arduino-sensor-shield-devresi/"
+   },
+   {
+    "id": 315,
+    "name": "Arduino Sensör-Modül",
+    "slug": "arduino-sensor-modul",
+    "link": "https://robotelektronik.com/urun-kategori/arduino/arduino-sensor-modul/"
+   },
+   {
+    "id": 337,
+    "name": "Sıcaklık Ve Isı Sensörü",
+    "slug": "sicaklik-ve-isi-sensoru",
+    "link": "https://robotelektronik.com/urun-kategori/sensorler/sicaklik-ve-isi-sensoru/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 373,
+    "name": "OEM",
+    "slug": "oem",
+    "link": "https://robotelektronik.com/marka/oem/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "Stokta",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “Arduino DHT11 Isı ve Nem Sensörü”",
+   "url": "/wp-json/wc/store/v1/products?search=dht11&#038;per_page=3&#038;wmc-currency=TRY&#038;add-to-cart=10550",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 5,
+   "multiple_of": 1
+  },
+  "extensions": {}
+ },
+ {
+  "id": 7937,
+  "name": "Arduino DHT11 Isı ve Nem Sensörü Kart Modülü",
+  "slug": "arduino-dht11-isi-ve-nem-sensoru-kart-modulu",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://robotelektronik.com/urun/arduino-dht11-isi-ve-nem-sensoru-kart-modulu/",
+  "sku": "RBEL0110",
+  "short_description": "",
+  "description": "<div><span style=\"font-family: arial, helvetica, sans-serif;font-size: 10pt\"><span><span style=\"font-weight: bold\">DHT11…",
+  "on_sale": false,
+  "prices": {
+   "price": "36",
+   "regular_price": "36",
+   "sale_price": "36",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₺",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"wmc-cache-pid \" data-wmc_product_id=\"7937\"><span class=\"woocommerce-Price-amount amount\">36<span class=\"woocommerce-Price-currencySymbol\">&#8378;</span></span></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 7939,
+    "src": "https://robotelektronik.com/wp-content/uploads/2025/12/41015728-1.jpg",
+    "thumbnail": "https://robotelektronik.com/wp-content/uploads/2025/12/41015728-1-600x600.jpg",
+    "srcset": "https://robotelektronik.com/wp-content/uploads/2025/12/41015728-1.jpg 1280w, https://robotelektronik.com/wp-content/uploads/2025/12/41015728-1-150x113.jpg 150w, https://robotelektronik.com/wp-content/uploads/2025/12/41015728-1-1200x900.jpg 1200w",
+    "sizes": "(max-width: 1280px) 100vw, 1280px",
+    "name": "41015728-1",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 303,
+    "name": "Arduino",
+    "slug": "arduino",
+    "link": "https://robotelektronik.com/urun-kategori/arduino/"
+   },
+   {
+    "id": 315,
+    "name": "Arduino Sensör-Modül",
+    "slug": "arduino-sensor-modul",
+    "link": "https://robotelektronik.com/urun-kategori/arduino/arduino-sensor-modul/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 373,
+    "name": "OEM",
+    "slug": "oem",
+    "link": "https://robotelektronik.com/marka/oem/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "Stokta",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “Arduino DHT11 Isı ve Nem Sensörü Kart Modülü”",
+   "url": "/wp-json/wc/store/v1/products?search=dht11&#038;per_page=3&#038;wmc-currency=TRY&#038;add-to-cart=7937",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 6,
+   "multiple_of": 1
+  },
+  "extensions": {}
+ },
+ {
+  "id": 6272,
+  "name": "Keyestudio DHT11 Sıcaklık ve Nem Sensörü",
+  "slug": "keyestudio-dht11-sicaklik-ve-nem-sensoru",
+  "parent": 0,
+  "type": "simple",
+  "variation": "",
+  "permalink": "https://robotelektronik.com/urun/keyestudio-dht11-sicaklik-ve-nem-sensoru/",
+  "sku": "KS0034",
+  "short_description": "",
+  "description": "<p><span style=\"color: #eb4600\"><span id=\"DataGridSpan_HMXl9\" style=\"font-weight: bold;font-size: 12pt\">Keyestudio DHT11…",
+  "on_sale": false,
+  "prices": {
+   "price": "183",
+   "regular_price": "183",
+   "sale_price": "183",
+   "price_range": null,
+   "currency_code": "TRY",
+   "currency_symbol": "₺",
+   "currency_minor_unit": 0,
+   "currency_decimal_separator": ",",
+   "currency_thousand_separator": ".",
+   "currency_prefix": "₺",
+   "currency_suffix": ""
+  },
+  "price_html": "<span class=\"wmc-cache-pid \" data-wmc_product_id=\"6272\"><span class=\"woocommerce-Price-amount amount\">183<span class=\"woocommerce-Price-currencySymbol\">&#8378;</span></span></span>",
+  "average_rating": "0",
+  "review_count": 0,
+  "images": [
+   {
+    "id": 6274,
+    "src": "https://robotelektronik.com/wp-content/uploads/2025/11/1-154.jpg",
+    "thumbnail": "https://robotelektronik.com/wp-content/uploads/2025/11/1-154-600x600.jpg",
+    "srcset": "https://robotelektronik.com/wp-content/uploads/2025/11/1-154.jpg 1000w, https://robotelektronik.com/wp-content/uploads/2025/11/1-154-600x600.jpg 600w, https://robotelektronik.com/wp-content/uploads/2025/11/1-154-150x150.jpg 150w, https://robotelektronik.com/wp-content/uploads/2025/11/1-154-300x300.jpg 300w, https://robotelektronik.com/wp-content/uploads/2025/11/1-154-768x768.jpg 768w, https://robotelektronik.com/wp-content/uploads/2025/11/1-154-1024x1024.jpg 1024w",
+    "sizes": "(max-width: 1000px) 100vw, 1000px",
+    "name": "1",
+    "alt": ""
+   }
+  ],
+  "categories": [
+   {
+    "id": 332,
+    "name": "Sensörler",
+    "slug": "sensorler",
+    "link": "https://robotelektronik.com/urun-kategori/sensorler/"
+   },
+   {
+    "id": 337,
+    "name": "Sıcaklık Ve Isı Sensörü",
+    "slug": "sicaklik-ve-isi-sensoru",
+    "link": "https://robotelektronik.com/urun-kategori/sensorler/sicaklik-ve-isi-sensoru/"
+   }
+  ],
+  "tags": [],
+  "brands": [
+   {
+    "id": 302,
+    "name": "KEYESTUDIO",
+    "slug": "keyestudio",
+    "link": "https://robotelektronik.com/marka/keyestudio/"
+   }
+  ],
+  "attributes": [],
+  "variations": [],
+  "grouped_products": [],
+  "has_options": false,
+  "is_purchasable": true,
+  "is_in_stock": true,
+  "is_on_backorder": false,
+  "low_stock_remaining": null,
+  "stock_availability": {
+   "text": "Stokta",
+   "class": "in-stock wd-style-default"
+  },
+  "sold_individually": false,
+  "add_to_cart": {
+   "text": "Sepete Ekle",
+   "description": "Sepete ekle: “Keyestudio DHT11 Sıcaklık ve Nem Sensörü”",
+   "url": "/wp-json/wc/store/v1/products?search=dht11&#038;per_page=3&#038;wmc-currency=TRY&#038;add-to-cart=6272",
+   "single_text": "Sepete Ekle",
+   "minimum": 1,
+   "maximum": 3,
+   "multiple_of": 1
+  },
+  "extensions": {}
+ }
+]

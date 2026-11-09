@@ -5,8 +5,10 @@ import { isNoBrand } from "../core/brand.js";
 import { decodeEntities } from "../core/html.js";
 import { HttpClient } from "../core/http.js";
 import { entegreciProvider } from "../providers/entegreci/index.js";
+import { robotelektronikProvider } from "../providers/robotelektronik/index.js";
 import { robotikdevreProvider } from "../providers/robotikdevre/index.js";
 import { OfferSchema, type ProviderModule } from "../providers/types.js";
+import { watelotomasyonProvider } from "../providers/watelotomasyon/index.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-08T10:00:00.000Z");
@@ -40,6 +42,38 @@ describe("WooCommerce platform", () => {
     assert.equal(nano!.manufacturer, null, "'Made In China' is an origin, not a manufacturer");
     assert.equal(nano!.extra.brand, "Made In China");
     assert.equal(answer.offers[3]!.manufacturer, "IMRAD");
+  });
+
+  it("asks Robot Elektronik for TL, since its plugin otherwise answers in whole dollars, and claims nothing about VAT", async () => {
+    const { provider, calls } = shopWith(robotelektronikProvider, list("robotelektronik-search-dht11.json"));
+    const answer = await provider.search("dht11", { limit: 3 });
+    assert.equal(calls[0]!.url, "https://robotelektronik.com/wp-json/wc/store/v1/products?search=dht11&per_page=3&wmc-currency=TRY");
+    assert.deepEqual(answer.warnings, []);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const [sensor] = answer.offers;
+    assert.equal(sensor!.sku, "RBEL0293");
+    assert.equal(sensor!.stock, 5);
+    assert.equal(sensor!.manufacturer, null);
+    assert.equal(sensor!.priceBasis.vat, "unknown");
+    assert.deepEqual(sensor!.vat, { rate: null, source: null });
+    assert.deepEqual(sensor!.priceBreaks, [{ quantity: 1, unitPrice: 21, unitPriceExVat: null, unitPriceIncVat: null, currency: "TRY" }]);
+    assert.equal(answer.offers[2]!.manufacturer, "KEYESTUDIO");
+  });
+
+  it("reads Watel Otomasyon: TL with VAT, a discount, a product without a stock code", async () => {
+    const { provider, calls } = shopWith(watelotomasyonProvider, list("watelotomasyon-search-sensor.json"));
+    const { offers, warnings } = await provider.search("sensor", { limit: 3 });
+    assert.equal(calls[0]!.url, "https://watelotomasyon.com.tr/wp-json/wc/store/v1/products?search=sensor&per_page=3");
+    assert.deepEqual(warnings, []);
+    for (const offer of offers) OfferSchema.parse(offer);
+
+    const [sensor, reflector, current] = offers;
+    assert.equal(sensor!.sku, "E3F1-RP11");
+    assert.equal(sensor!.priceBreaks[0]!.unitPriceIncVat, 1990.9);
+    assert.equal(reflector!.sku, null);
+    assert.equal(current!.priceBreaks[0]!.unitPriceIncVat, 4020.78);
+    assert.equal(current!.extra.listPrice, 6701.29);
   });
 
   it("reads products out of stock, and decodes references in stock codes", async () => {

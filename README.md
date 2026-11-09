@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-45-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-21-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-24-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-7-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-48-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-23-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-25-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-7-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -32,6 +32,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `domirobot` | [Domirobot](https://www.domirobot.com) | Maker shop | TR | PlatinMarket | Search page | None | In stock only | [domirobot.md](docs/providers/domirobot.md) |
 | `e-komponent` | [e-komponent](https://www.e-komponent.com) | Distributor | TR | T-Soft | Search page | None | In stock only | [e-komponent.md](docs/providers/e-komponent.md) |
 | `e2onlinemarket` | [E2 Online Market](https://www.e2onlinemarket.com) | Distributor | TR | Ticimax | Product list API | None | Count | [e2onlinemarket.md](docs/providers/e2onlinemarket.md) |
+| `elektrix` | [Elektrix](https://www.elektrix.com) | Distributor | TR | T-Soft | Search page | None | Count | [elektrix.md](docs/providers/elektrix.md) |
 | `elektrodepo` | [Elektrodepo](https://www.elektrodepo.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektrodepo.md](docs/providers/elektrodepo.md) |
 | `elektronikport` | [Elektronikport](https://www.elektronikport.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektronikport.md](docs/providers/elektronikport.md) |
 | `elektrovadi` | [Elektrovadi](https://www.elektrovadi.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektrovadi.md](docs/providers/elektrovadi.md) |
@@ -58,6 +59,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `robo90` | [Robo90](https://www.robo90.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robo90.md](docs/providers/robo90.md) |
 | `robocombo` | [Robocombo](https://robocombo.com) | Maker shop | TR | ikas | Storefront API | None | Count | [robocombo.md](docs/providers/robocombo.md) |
 | `robolinkmarket` | [Robolink Market](https://www.robolinkmarket.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robolinkmarket.md](docs/providers/robolinkmarket.md) |
+| `robotelektronik` | [Robot Elektronik](https://robotelektronik.com) | Maker shop | TR | WooCommerce | Store API | None | Count, or in stock | [robotelektronik.md](docs/providers/robotelektronik.md) |
 | `robotikdepo` | [RobotikDepo](https://robotikdepo.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robotikdepo.md](docs/providers/robotikdepo.md) |
 | `robotikdevre` | [Robotik Devre](https://robotikdevre.com) | Maker shop | TR | WooCommerce | Store API | None | Count, or in stock | [robotikdevre.md](docs/providers/robotikdevre.md) |
 | `robotistan` | [Robotistan](https://www.robotistan.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robotistan.md](docs/providers/robotistan.md) |
@@ -67,6 +69,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `sersateknoloji` | [Sersa Teknoloji](https://www.sersateknoloji.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [sersateknoloji.md](docs/providers/sersateknoloji.md) |
 | `tlsrobotik` | [TLS Robotik](https://www.tlsrobotik.com) | Maker shop | TR | Ticimax | Product list API | None | Count | [tlsrobotik.md](docs/providers/tlsrobotik.md) |
 | `ulutaselektronik` | [Ulutaş Elektronik](https://www.ulutaselektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [ulutaselektronik.md](docs/providers/ulutaselektronik.md) |
+| `watelotomasyon` | [Watel Otomasyon](https://watelotomasyon.com.tr) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [watelotomasyon.md](docs/providers/watelotomasyon.md) |
 
 All of them answer one search together; `GET /providers` and the MCP tool `providers_list` show the same list with each provider's shipping, customs model and price basis.
 
@@ -77,9 +80,8 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 | Platform | Shops |
 | --- | --- |
 | OpenCart | Faz Nötr (adapter ready; its Cloudflare rejects requests from this project's Docker image) |
-| WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page), Robot Elektronik, Watel Otomasyon |
+| WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page) |
 | PlatinMarket | Teknoloji Pazar, Proof Teknoloji, Enerji Paneli |
-| T-Soft | Elektrix |
 | Not identified yet | Bayrak Elektronik, Akımla, Malzemeiste, Robotik Programlama, Deneystore, Sinepar Elektronik, ALPGEN Robotics, Robotronik, BBC Elektronik |
 | Official APIs | Mouser, DigiKey, LCSC (global) |
 

@@ -8,6 +8,7 @@ import { direncProvider } from "./direnc/index.js";
 import { domirobotProvider } from "./domirobot/index.js";
 import { eKomponentProvider } from "./e-komponent/index.js";
 import { e2onlinemarketProvider } from "./e2onlinemarket/index.js";
+import { elektrixProvider } from "./elektrix/index.js";
 import { elektrodepoProvider } from "./elektrodepo/index.js";
 import { elektronikportProvider } from "./elektronikport/index.js";
 import { elektrovadiProvider } from "./elektrovadi/index.js";
@@ -34,6 +35,7 @@ import { robizProvider } from "./robiz/index.js";
 import { robo90Provider } from "./robo90/index.js";
 import { robocomboProvider } from "./robocombo/index.js";
 import { robolinkmarketProvider } from "./robolinkmarket/index.js";
+import { robotelektronikProvider } from "./robotelektronik/index.js";
 import { robotikdepoProvider } from "./robotikdepo/index.js";
 import { robotikdevreProvider } from "./robotikdevre/index.js";
 import { robotistanProvider } from "./robotistan/index.js";
@@ -43,6 +45,7 @@ import { sammProvider } from "./samm/index.js";
 import { sersateknolojiProvider } from "./sersateknoloji/index.js";
 import { tlsrobotikProvider } from "./tlsrobotik/index.js";
 import { ulutaselektronikProvider } from "./ulutaselektronik/index.js";
+import { watelotomasyonProvider } from "./watelotomasyon/index.js";
 import type { ProviderModule } from "./types.js";
 
 /**
@@ -62,6 +65,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   domirobotProvider,
   eKomponentProvider,
   e2onlinemarketProvider,
+  elektrixProvider,
   elektrodepoProvider,
   elektronikportProvider,
   elektrovadiProvider,
@@ -88,6 +92,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   robo90Provider,
   robocomboProvider,
   robolinkmarketProvider,
+  robotelektronikProvider,
   robotikdepoProvider,
   robotikdevreProvider,
   robotistanProvider,
@@ -97,6 +102,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   sersateknolojiProvider,
   tlsrobotikProvider,
   ulutaselektronikProvider,
+  watelotomasyonProvider,
 ];
 
 /** Minimum spacing between requests to each host, collected from the providers. */
