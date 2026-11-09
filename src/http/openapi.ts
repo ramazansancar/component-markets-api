@@ -78,6 +78,26 @@ export const buildOpenApiDocument = (serverUrl: string, version: string) => ({
         responses: { "200": { description: "Providers." } },
       },
     },
+    "/product": {
+      get: {
+        summary: "One product's description and technical data, from a provider and an offer's url",
+        parameters: [
+          { name: "provider", in: "query", required: true, schema: { type: "string" } },
+          {
+            name: "url",
+            in: "query",
+            required: true,
+            description: "The offer's url. Must be on the provider's own site.",
+            schema: { type: "string" },
+          },
+        ],
+        responses: {
+          "200": { description: "The product, or null with warnings when its page could not be read." },
+          "400": { description: "Unknown provider, or an address that is not on its site." },
+          "501": { description: "This provider cannot read product details yet." },
+        },
+      },
+    },
     "/search": {
       get: {
         summary: "Search parts across providers in parallel",

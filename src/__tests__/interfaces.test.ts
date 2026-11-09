@@ -71,10 +71,10 @@ describe("HTTP API", () => {
 });
 
 describe("MCP over Streamable HTTP", () => {
-  it("serves providers_list and part_search, and no issue tool without GITHUB_TOKEN", async () => {
+  it("serves providers_list, part_search and get_product, and no issue tool without GITHUB_TOKEN", async () => {
     const client = await connect(appWith());
     const names = (await client.listTools()).tools.map((tool) => tool.name).sort();
-    assert.deepEqual(names, ["part_search", "providers_list"]);
+    assert.deepEqual(names, ["get_product", "part_search", "providers_list"]);
     assert.match(client.getInstructions() ?? "", /reportIssueUrl/);
     assert.match(
       client.getInstructions() ?? "",

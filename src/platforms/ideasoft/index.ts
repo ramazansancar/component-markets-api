@@ -1,5 +1,6 @@
 import { isNoBrand } from "../../core/brand.js";
 import { rankByQuery } from "../../core/rank.js";
+import { type ProductPageShape, readProductPage } from "../../providers/details.js";
 import { parseEnvelope, parseItems } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "../../providers/types.js";
 import { objectLiteralToJson, pageParamsLiteral, RawCatalogProduct, RawCatalogSearch, RawPageProduct } from "./api.js";
@@ -85,55 +86,62 @@ export const toIdeasoftOffer = (shop: IdeasoftShop, listed: RawCatalogProduct, p
  * A search reads the suggestion list (stock) and then the pages of the best
  * matching products (price, VAT, stock code, brand).
  */
-export const createIdeasoftProvider = (shop: IdeasoftShop): ProviderModule => ({
-  meta: { ...shop.meta, platform: "IdeaSoft" },
-  hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1000 },
-  create: ({ http, now = () => new Date() }: ProviderContext) => ({
-    meta: { ...shop.meta, platform: "IdeaSoft" },
-    async search(query, { limit }) {
-      const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/catalog/search?${new URLSearchParams({ q: query })}`, {
-        headers: { accept: "application/json", "accept-language": "tr", "x-requested-with": "XMLHttpRequest" },
-      });
-      let data: unknown;
-      try {
-        data = JSON.parse(body);
-      } catch {
-        data = body.trim().slice(0, 1);
-      }
-      const entries = parseEnvelope(shop.meta.id, "catalog search response", RawCatalogSearch, data);
-      const listedProducts = entries.filter(
-        (entry) => typeof entry === "object" && entry !== null && (entry as { type?: unknown }).type === "product"
-      );
-      const listed = parseItems(shop.meta.id, "catalog search product", RawCatalogProduct, listedProducts);
-      // The suggestion list comes in the shop's own order (alphabetical on the shops seen).
-      const ranked = rankByQuery(query, listed.items, (product) => ({ text: product.name, available: product.stockAmount > 0 }));
-      const chosen = ranked.slice(0, Math.min(limit, shop.detailLimit ?? DEFAULT_DETAIL_LIMIT));
+/** Where a product page keeps its description. */
+const PRODUCT_PAGE: ProductPageShape = { description: ["product-detail"] };
 
-      const pages = await Promise.allSettled(
-        chosen.map(async (product) => {
-          const page = await http.text(shop.meta.id, new URL(product.url, shop.baseUrl).toString(), {
-            headers: { accept: "text/html", "accept-language": "tr" },
-          });
-          return extractPageProduct(page.body);
-        })
-      );
-      const failed = pages.filter((page) => page.status === "rejected");
-      // One product page that fails (removed meanwhile) must not hide the others; all failing is the shop failing.
-      if (chosen.length > 0 && failed.length === chosen.length) throw failed[0]!.reason;
+export const createIdeasoftProvider = (shop: IdeasoftShop): ProviderModule => {
+  const withDetails: ProviderMeta = { ...shop.meta, platform: "IdeaSoft", capabilities: { ...shop.meta.capabilities, details: "yes" } };
+  return {
+    meta: withDetails,
+    hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1000 },
+    create: ({ http, now = () => new Date() }: ProviderContext) => ({
+      meta: withDetails,
+      getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
+      async search(query, { limit }) {
+        const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/catalog/search?${new URLSearchParams({ q: query })}`, {
+          headers: { accept: "application/json", "accept-language": "tr", "x-requested-with": "XMLHttpRequest" },
+        });
+        let data: unknown;
+        try {
+          data = JSON.parse(body);
+        } catch {
+          data = body.trim().slice(0, 1);
+        }
+        const entries = parseEnvelope(shop.meta.id, "catalog search response", RawCatalogSearch, data);
+        const listedProducts = entries.filter(
+          (entry) => typeof entry === "object" && entry !== null && (entry as { type?: unknown }).type === "product"
+        );
+        const listed = parseItems(shop.meta.id, "catalog search product", RawCatalogProduct, listedProducts);
+        // The suggestion list comes in the shop's own order (alphabetical on the shops seen).
+        const ranked = rankByQuery(query, listed.items, (product) => ({ text: product.name, available: product.stockAmount > 0 }));
+        const chosen = ranked.slice(0, Math.min(limit, shop.detailLimit ?? DEFAULT_DETAIL_LIMIT));
 
-      // parseItems drops what does not parse, so each page carries the position of its listed product.
-      const raws = pages.flatMap((page, index) => {
-        if (page.status === "rejected") return [];
-        const raw = page.value;
-        return [typeof raw === "object" && raw !== null ? { ...raw, [LISTED_INDEX]: index } : raw];
-      });
-      const parsed = parseItems(shop.meta.id, "product page", RawPageProduct, raws);
-      const fetchedAt = now().toISOString();
-      const offers = parsed.items.map((page) =>
-        toIdeasoftOffer(shop, chosen[(page as Record<string, unknown>)[LISTED_INDEX] as number]!, page, fetchedAt)
-      );
-      const warnings: ProviderWarning[] = [...listed.warnings, ...parsed.warnings];
-      return { offers, warnings };
-    },
-  }),
-});
+        const pages = await Promise.allSettled(
+          chosen.map(async (product) => {
+            const page = await http.text(shop.meta.id, new URL(product.url, shop.baseUrl).toString(), {
+              headers: { accept: "text/html", "accept-language": "tr" },
+            });
+            return extractPageProduct(page.body);
+          })
+        );
+        const failed = pages.filter((page) => page.status === "rejected");
+        // One product page that fails (removed meanwhile) must not hide the others; all failing is the shop failing.
+        if (chosen.length > 0 && failed.length === chosen.length) throw failed[0]!.reason;
+
+        // parseItems drops what does not parse, so each page carries the position of its listed product.
+        const raws = pages.flatMap((page, index) => {
+          if (page.status === "rejected") return [];
+          const raw = page.value;
+          return [typeof raw === "object" && raw !== null ? { ...raw, [LISTED_INDEX]: index } : raw];
+        });
+        const parsed = parseItems(shop.meta.id, "product page", RawPageProduct, raws);
+        const fetchedAt = now().toISOString();
+        const offers = parsed.items.map((page) =>
+          toIdeasoftOffer(shop, chosen[(page as Record<string, unknown>)[LISTED_INDEX] as number]!, page, fetchedAt)
+        );
+        const warnings: ProviderWarning[] = [...listed.warnings, ...parsed.warnings];
+        return { offers, warnings };
+      },
+    }),
+  };
+};

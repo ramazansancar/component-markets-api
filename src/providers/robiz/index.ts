@@ -2,6 +2,8 @@ import { foldBrand, isNoBrand } from "../../core/brand.js";
 import { ProviderApiError, ProviderSchemaError } from "../../core/errors.js";
 import { REPO_URL, SERVICE_NAME } from "../../core/project.js";
 import { rankByQuery } from "../../core/rank.js";
+import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
+import { detailsFromPage, type ProductPageShape } from "../details.js";
 import { parseEnvelope, parseItems } from "../schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "../types.js";
 import { FEED_URL, RawRobizFeed, RawRobizProduct } from "./api.js";
@@ -16,7 +18,7 @@ export const meta: ProviderMeta = {
   storefronts: [{ country: "TR", currency: "TRY", url: "https://robiz.net" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
   priceBasis: { vat: "included", duties: "n/a" },
-  capabilities: { search: "yes" },
+  capabilities: { search: "yes", details: "yes" },
   platform: "OpenCart",
   docs: "docs/providers/robiz.md",
   contract: { query: "arduino" },
@@ -112,6 +114,20 @@ export const toRobizOffer = (product: RawRobizProduct, fetchedAt: string): Offer
   };
 };
 
+/** The description tab, and the facts under the price: brand, model, stock code. */
+const PRODUCT_PAGE: ProductPageShape = { description: ["product-extra-description"], specs: ["product-stats"] };
+
+/** "10 adet ve üzeri 126,23TL": with VAT, as the price above it. Not every product has one. */
+const QUANTITY_PRICE = /<div class="product-discount">\s*(\d+) adet ve üzeri\s*([\d.]*\d(?:,\d+)?)\s*TL\s*<\/div>/gi;
+
+export const quantityPrices = (html: string) =>
+  [...html.matchAll(QUANTITY_PRICE)].map((match) =>
+    priceBreak(Number(match[1]), Number(match[2]!.replace(/\./g, "").replace(",", ".")), "TRY", meta.priceBasis, {
+      rate: TR_STANDARD_VAT,
+      source: "standard-rate",
+    })
+  );
+
 /**
  * Robiz publishes its whole catalogue as one file and asks clients to use it
  * instead of its pages, so searches run here, on a copy refreshed no more
@@ -186,6 +202,17 @@ export const robizProvider: ProviderModule = {
 
     return {
       meta,
+      /**
+       * The file has no description, and the shop's rules leave product pages
+       * open for what the file does not hold, one page at a time.
+       */
+      async getProduct(url) {
+        const { body } = await http.text(meta.id, url, {
+          headers: { "user-agent": USER_AGENT, accept: "text/html", "accept-language": "tr" },
+        });
+        const product = detailsFromPage(meta, url, body, PRODUCT_PAGE, now().toISOString());
+        return { product: { ...product, priceBreaks: quantityPrices(body) }, warnings: [] };
+      },
       async search(query, { limit }) {
         const { products, warnings, fetchedAt } = await load();
         const words = wordsOf(query);

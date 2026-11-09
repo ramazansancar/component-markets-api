@@ -94,9 +94,30 @@ export const OfferSchema = z.object({
 });
 export type Offer = z.infer<typeof OfferSchema>;
 
+/** What a shop says about one product beyond a search result: for telling apart and matching products. */
+export const ProductDetailsSchema = z.object({
+  provider: z.string().min(1),
+  url: z.url(),
+  name: z.string().nullable(),
+  /** The shop's description as plain text, one line per paragraph. */
+  description: z.string().nullable(),
+  /** "Name: value" lines and table rows found in it, as the shop writes them. Not normalised or checked. */
+  specs: z.array(z.object({ name: z.string().min(1), value: z.string().min(1) })),
+  sku: z.string().min(1).nullable(),
+  /** As the shop states it; some shops fill it with their own code. */
+  mpn: z.string().min(1).nullable(),
+  manufacturer: z.string().min(1).nullable(),
+  datasheetUrl: z.url().nullable(),
+  /** Quantity prices shown only on this page. Empty when there are none or the page shows none. */
+  priceBreaks: z.array(PriceBreakSchema),
+  extra: z.record(z.string(), z.unknown()),
+  fetchedAt: z.iso.datetime(),
+});
+export type ProductDetails = z.infer<typeof ProductDetailsSchema>;
+
 export const PROVIDER_KINDS = ["distributor", "maker-shop", "marketplace", "aggregator"] as const;
 export const PROVIDER_ACCESS = ["official-api", "public-endpoints", "scrape"] as const;
-export const CAPABILITIES = ["search", "byMpn", "bySku"] as const;
+export const CAPABILITIES = ["search", "byMpn", "bySku", "details"] as const;
 export type Capability = (typeof CAPABILITIES)[number];
 
 export const ProviderMetaSchema = z.object({
@@ -165,12 +186,19 @@ export interface ProviderAnswer {
   warnings: ProviderWarning[];
 }
 
+export interface ProductAnswer {
+  product: ProductDetails;
+  warnings: ProviderWarning[];
+}
+
 export interface Provider {
   readonly meta: ProviderMeta;
   search(query: string, options: SearchOptions): Promise<ProviderAnswer>;
   /** Exact manufacturer part number match; no offers when not found. One MPN can come in several packagings. */
   byMpn?(mpn: string, options: LookupOptions): Promise<ProviderAnswer>;
   bySku?(sku: string): Promise<ProviderAnswer>;
+  /** One product's details, from an address on this shop that a search returned. Costs a request, so it is asked for per product. */
+  getProduct?(url: string): Promise<ProductAnswer>;
 }
 
 export interface ProviderContext {

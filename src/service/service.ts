@@ -1,16 +1,28 @@
 import { ResponseCache, cacheKey } from "../core/cache.js";
 import type { Config } from "../core/config.js";
-import { type ErrorBody, errorBody, ProviderSchemaError, ValidationError } from "../core/errors.js";
+import { type ErrorBody, errorBody, NotSupportedError, ProviderSchemaError, ValidationError } from "../core/errors.js";
 import { HttpClient } from "../core/http.js";
 import { Redactor } from "../core/redact.js";
 import { hostIntervalsOf, PROVIDERS } from "../providers/registry.js";
 import { checkOffers, schemaWarning } from "../providers/schema.js";
-import type { Offer, Provider, ProviderAnswer, ProviderMeta, ProviderModule, ProviderWarning } from "../providers/types.js";
+import {
+  type Offer,
+  type ProductDetails,
+  ProductDetailsSchema,
+  type Provider,
+  type ProviderAnswer,
+  type ProviderMeta,
+  type ProviderModule,
+  type ProviderWarning,
+} from "../providers/types.js";
 import { createIssueReporter } from "./issues.js";
 
 export const DEFAULT_SEARCH_LIMIT = 10;
 export const MAX_SEARCH_LIMIT = 50;
 export const MAX_QUERY_LENGTH = 200;
+
+/** Descriptions change rarely, and each read is a whole page from the shop. */
+const PRODUCT_TTL_MS = 24 * 60 * 60_000;
 
 export interface ProviderInfo extends Omit<ProviderMeta, "env" | "contract"> {
   /** Ready to query: needs no variables, or has all of them. */
@@ -53,6 +65,20 @@ export interface SearchResult {
   warnings: ProviderWarning[];
 }
 
+export interface ProductRequest {
+  provider: string;
+  /** The offer's url from a search. */
+  url: string;
+}
+
+export interface ProductResult {
+  provider: string;
+  cached: boolean;
+  /** null when the page could not be read; warnings say why. */
+  product: ProductDetails | null;
+  warnings: ProviderWarning[];
+}
+
 export interface ServiceDeps {
   http?: HttpClient;
   /** Replaces the registry, in tests. */
@@ -88,6 +114,7 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
   const redactor = new Redactor(config.secrets);
   const http = deps.http ?? new HttpClient({ redactor, hostIntervals: hostIntervalsOf(modules) });
   const cache = new ResponseCache(config.cacheTtlMs, config.cacheMaxEntries);
+  const productCache = new ResponseCache(config.cacheTtlMs > 0 ? PRODUCT_TTL_MS : 0, config.cacheMaxEntries);
 
   const onWarning =
     deps.onWarning ??
@@ -211,9 +238,56 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
     return { query, limit, results, skipped, warnings };
   };
 
+  /** The address has to be on the shop's own site, so a tool call cannot make this server fetch anything else. */
+  const productUrl = (module: ProviderModule, value: string): string => {
+    const bareHost = (host: string) => host.toLowerCase().replace(/^www\./, "");
+    let url: URL;
+    try {
+      url = new URL(value);
+    } catch {
+      throw new ValidationError("url must be the address of a product, as a search returned it");
+    }
+    const hosts = [module.meta.homepage, ...module.meta.storefronts.map((storefront) => storefront.url)].map((site) =>
+      bareHost(new URL(site).hostname)
+    );
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || !hosts.includes(bareHost(url.hostname))) {
+      throw new ValidationError(`url must be on ${module.meta.name}'s site (${hosts[0]})`);
+    }
+    return url.toString();
+  };
+
+  /** One product's details, for telling apart products a search found. A request per product, kept for a day. */
+  const getProduct = async (request: ProductRequest): Promise<ProductResult> => {
+    const id = request.provider.trim().toLowerCase();
+    const { chosen, skipped } = select([id]);
+    const module = chosen[0];
+    if (!module) throw new ValidationError(`${id} cannot be used: ${skipped[0]?.reason ?? "not available"}`);
+    const url = productUrl(module, request.url);
+    const provider = instance(module);
+    if (!provider.getProduct) throw new NotSupportedError(id, "get_product", "this provider cannot read product details yet");
+
+    try {
+      const before = productCache.stats().hits;
+      const answer = await productCache.resolve(cacheKey({ op: "product", provider: id, url }), async () => {
+        const raw = await provider.getProduct!(url);
+        const checked = ProductDetailsSchema.safeParse(raw.product);
+        if (checked.success) return { product: checked.data, warnings: raw.warnings };
+        const lines = checked.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`);
+        return { product: null, warnings: [...raw.warnings, schemaWarning("adapter_output_invalid", id, "product details", lines, 1)] };
+      });
+      for (const warning of answer.warnings) onWarning(warning);
+      return { provider: id, cached: productCache.stats().hits > before, ...answer };
+    } catch (error) {
+      if (!(error instanceof ProviderSchemaError)) throw error;
+      const warning = schemaWarning("provider_schema_changed", id, error.subject, error.issues, "all");
+      onWarning(warning);
+      return { provider: id, cached: false, product: null, warnings: [warning] };
+    }
+  };
+
   const issues = createIssueReporter(config, { knownProviders: knownIds, fetch: deps.githubFetch, redactor });
 
-  return { config, cache, providers, search, issues };
+  return { config, cache, providers, search, getProduct, issues };
 };
 
 export type Service = ReturnType<typeof createService>;

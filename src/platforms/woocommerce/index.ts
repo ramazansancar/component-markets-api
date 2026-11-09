@@ -1,9 +1,12 @@
 import { isNoBrand } from "../../core/brand.js";
+import { ProviderApiError } from "../../core/errors.js";
 import { decodeEntities } from "../../core/html.js";
+import { firstPdfLink, htmlToText, specsFromText } from "../../core/product-page.js";
 import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
+import { separateSpecs } from "../../providers/details.js";
 import { parseEnvelope, parseItems } from "../../providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
-import { RawProductList, RawWooProduct, STORE_API_PATH, WOO_UNCOUNTED_MAXIMUM } from "./api.js";
+import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
+import { RawProductList, RawWooDetails, RawWooProduct, STORE_API_PATH, WOO_UNCOUNTED_MAXIMUM } from "./api.js";
 
 export interface WooShop {
   meta: ProviderMeta;
@@ -77,6 +80,35 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
   };
 };
 
+export const toWooDetails = (shop: WooShop, url: string, raw: RawWooDetails, fetchedAt: string): ProductDetails => {
+  const html = raw.description || raw.short_description || "";
+  const description = htmlToText(html);
+  const attributes = (raw.attributes ?? []).flatMap((attribute) => {
+    const value = (attribute.terms ?? [])
+      .map((term) => text(term.name))
+      .filter(Boolean)
+      .join(", ");
+    const name = text(attribute.name);
+    return name && value ? [{ name, value }] : [];
+  });
+  const { sku, brand: brandSpec, model, specs } = separateSpecs([...attributes, ...specsFromText(description)]);
+  const brand = text(raw.brands?.[0]?.name) ?? brandSpec;
+  return {
+    provider: shop.meta.id,
+    url,
+    name: text(raw.name),
+    description: description || null,
+    specs,
+    sku: text(raw.sku) ?? sku,
+    mpn: null,
+    manufacturer: brand && !isNoBrand(brand) ? brand : null,
+    datasheetUrl: firstPdfLink(html, url),
+    priceBreaks: [],
+    extra: model ? { model } : {},
+    fetchedAt,
+  };
+};
+
 /**
  * A provider for one WooCommerce shop with the Store API. The shop's provider
  * folder only passes its meta and address:
@@ -84,10 +116,20 @@ export const toWooOffer = (shop: WooShop, raw: RawWooProduct, fetchedAt: string)
  *   export const entegreciProvider = createWooProvider({ meta, baseUrl: "https://www.entegreci.com" });
  */
 export const createWooProvider = (shop: WooShop): ProviderModule => ({
-  meta: { ...shop.meta, platform: "WooCommerce" },
+  meta: { ...shop.meta, platform: "WooCommerce", capabilities: { ...shop.meta.capabilities, details: "yes" } },
   hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1000 },
   create: ({ http, now = () => new Date() }: ProviderContext) => ({
-    meta: { ...shop.meta, platform: "WooCommerce" },
+    meta: { ...shop.meta, platform: "WooCommerce", capabilities: { ...shop.meta.capabilities, details: "yes" } },
+    async getProduct(url) {
+      // The last part of a product's address is its slug.
+      const slug = decodeURIComponent(new URL(url).pathname.split("/").filter(Boolean).at(-1) ?? "");
+      const params = new URLSearchParams({ slug, ...shop.storeParams });
+      const data = await http.json(shop.meta.id, `${shop.baseUrl}${STORE_API_PATH}?${params}`, { headers: { "accept-language": "tr" } });
+      const [found] = parseEnvelope(shop.meta.id, "product list", RawProductList, data);
+      if (!found) throw new ProviderApiError(shop.meta.id, `No product at ${url}`, 404);
+      const raw = parseEnvelope(shop.meta.id, "product", RawWooDetails, found);
+      return { product: toWooDetails(shop, url, raw, now().toISOString()), warnings: [] };
+    },
     async search(query, { limit }) {
       const params = new URLSearchParams({ search: query, per_page: String(Math.min(limit, MAX_PER_PAGE)), ...shop.storeParams });
       const data = await http.json(shop.meta.id, `${shop.baseUrl}${STORE_API_PATH}?${params}`, { headers: { "accept-language": "tr" } });

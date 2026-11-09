@@ -1,4 +1,5 @@
 import { ProviderSchemaError } from "../../core/errors.js";
+import { type ProductPageShape, readProductPage } from "../../providers/details.js";
 import { parseItems } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
 import { decodeJsString, PRODUCT_DATA_MARKER, PRODUCT_DATA_PUSH, RawTsoftProduct, TSOFT_UNCOUNTED_STOCK } from "./api.js";
@@ -101,18 +102,25 @@ export const toTsoftOffer = (shop: TsoftShop, raw: RawTsoftProduct, fetchedAt: s
  *
  *   export const robotistanProvider = createTsoftProvider({ meta, baseUrl: "https://www.robotistan.com" });
  */
-export const createTsoftProvider = (shop: TsoftShop): ProviderModule => ({
-  meta: { ...shop.meta, platform: "T-Soft" },
-  hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
-  create: ({ http, now = () => new Date() }: ProviderContext) => ({
-    meta: { ...shop.meta, platform: "T-Soft" },
-    async search(query, { limit }) {
-      const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${new URLSearchParams({ q: query })}`, {
-        headers: { accept: "text/html", "accept-language": "tr" },
-      });
-      const { items, warnings } = parseItems(shop.meta.id, "search result product", RawTsoftProduct, extractProducts(shop.meta.id, body));
-      const fetchedAt = now().toISOString();
-      return { offers: items.slice(0, limit).map((item) => toTsoftOffer(shop, item, fetchedAt)), warnings };
-    },
-  }),
-});
+/** Where a product page keeps its description. */
+const PRODUCT_PAGE: ProductPageShape = { description: [/^tab-features-\d+$/] };
+
+export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
+  const withDetails: ProviderMeta = { ...shop.meta, platform: "T-Soft", capabilities: { ...shop.meta.capabilities, details: "yes" } };
+  return {
+    meta: withDetails,
+    hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
+    create: ({ http, now = () => new Date() }: ProviderContext) => ({
+      meta: withDetails,
+      getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
+      async search(query, { limit }) {
+        const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${new URLSearchParams({ q: query })}`, {
+          headers: { accept: "text/html", "accept-language": "tr" },
+        });
+        const { items, warnings } = parseItems(shop.meta.id, "search result product", RawTsoftProduct, extractProducts(shop.meta.id, body));
+        const fetchedAt = now().toISOString();
+        return { offers: items.slice(0, limit).map((item) => toTsoftOffer(shop, item, fetchedAt)), warnings };
+      },
+    }),
+  };
+};

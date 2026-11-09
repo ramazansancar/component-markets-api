@@ -133,6 +133,7 @@ export const createApp = (service: Service): Hono => {
         "GET /health": "Liveness probe, never authenticated.",
         "GET /openapi.json": "OpenAPI 3.1 description of this API.",
         "GET /providers": "Installed providers, whether each is configured, region, customs model and price basis.",
+        "GET /product?provider=&url=": "One product's description and technical data, from an offer's url.",
         "GET /search?q=&providers=&limit=": "Search across providers in parallel. Warnings flag providers whose format changed.",
         "GET /cache": "Cache statistics. DELETE /cache empties it.",
         "POST /mcp": "MCP over Streamable HTTP (stateless, JSON responses): the same tools as the stdio server.",
@@ -156,6 +157,10 @@ export const createApp = (service: Service): Hono => {
       })
     );
   });
+
+  app.get("/product", async (c) =>
+    c.json(await service.getProduct({ provider: c.req.query("provider") ?? "", url: c.req.query("url") ?? "" }))
+  );
 
   app.get("/cache", (c) => c.json(service.cache.stats()));
 

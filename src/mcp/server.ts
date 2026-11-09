@@ -25,6 +25,12 @@ const BASE_INSTRUCTIONS =
   "not know whether the user buys as a company or as an individual, ask, or show both. " +
   "Duties are separate: read priceBasis.duties and shipping (warehouse country, customs model) before " +
   "calling an imported offer cheaper than a local one. A value of null means the provider did not say. " +
+  "Currencies differ between providers (some shops price in USD) and nothing is converted yet: never rank prices in " +
+  "different currencies against each other as they stand. " +
+  "get_product reads one product's description and technical data. It costs the shop a page, so use it on the few " +
+  "offers you are deciding between, not on every result. Shops sell the same imported module under different names " +
+  "and brands: compare what is in the specs and description (size, voltage, pack quantity, contents), and say when a " +
+  "match is a judgement rather than the same part number. " +
   "If a result has warnings with code provider_schema_changed, a provider changed its response format: tell " +
   "the user plainly that the provider's format (types) changed and some results may be missing, and suggest " +
   "reporting it.";
@@ -112,6 +118,27 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
       safely(({ query, providers, limit }: { query: string; providers?: string[]; limit?: number }) =>
         service.search({ query, providers, limit })
       )
+    )
+  );
+
+  server.registerTool(
+    "get_product",
+    {
+      title: "Get product details",
+      description:
+        "One product's description and technical data from its shop: plain-text description, specs as the shop writes " +
+        "them, stock code, part number, brand, datasheet link and any quantity prices shown only there. Pass an offer's " +
+        "provider and url from part_search. Use it to tell apart or match products, on the few you are deciding between: " +
+        "each call reads a page from the shop. Results are kept for a day.",
+      inputSchema: {
+        provider: z.string().min(1).describe("The offer's provider."),
+        url: z.string().min(1).max(2000).describe("The offer's url, as part_search returned it."),
+      },
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    logger.wrap(
+      "get_product",
+      safely(({ provider, url }: { provider: string; url: string }) => service.getProduct({ provider, url }))
     )
   );
 

@@ -3,6 +3,7 @@ import { ProviderSchemaError } from "../../core/errors.js";
 import { decodeEntities } from "../../core/html.js";
 import { rankByQuery } from "../../core/rank.js";
 import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
+import { type ProductPageShape, readProductPage } from "../../providers/details.js";
 import { parseItems } from "../../providers/schema.js";
 import type { Offer, PriceBasis, PriceBreak, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
 import { CARD_START, RawOpenCartCard, SEARCH_ROUTE, SHOWING_RESULTS } from "./api.js";
@@ -124,6 +125,12 @@ export const toOpenCartOffer = (shop: OpenCartShop, card: RawOpenCartCard, fetch
   };
 };
 
+/** Where a product page keeps its description. */
+const PRODUCT_PAGE: ProductPageShape = {
+  description: ["pm-description-content", "tab-pane"],
+  specs: ["product-box-desc", "product-description"],
+};
+
 /**
  * A provider for one OpenCart storefront. The shop's provider folder only
  * passes its meta and address:
@@ -131,12 +138,13 @@ export const toOpenCartOffer = (shop: OpenCartShop, card: RawOpenCartCard, fetch
  *   export const acilkomponentProvider = createOpenCartProvider({ meta, baseUrl: "https://www.acilkomponent.com" });
  */
 export const createOpenCartProvider = (shop: OpenCartShop): ProviderModule => {
-  const meta: ProviderMeta = { ...shop.meta, platform: "OpenCart" };
+  const meta: ProviderMeta = { ...shop.meta, platform: "OpenCart", capabilities: { ...shop.meta.capabilities, details: "yes" } };
   return {
     meta,
     hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
     create: ({ http, now = () => new Date() }: ProviderContext) => ({
       meta,
+      getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
       async search(query, { limit }) {
         const params = new URLSearchParams({ route: "product/search", search: query, limit: String(Math.max(limit, CANDIDATES)) });
         const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/index.php?${params}`, {

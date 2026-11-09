@@ -1,6 +1,7 @@
 import { ProviderSchemaError } from "../../core/errors.js";
 import { decodeEntities } from "../../core/html.js";
 import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
+import { type ProductPageShape, readProductPage } from "../../providers/details.js";
 import { parseItems } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
 import { CARD_STARTS, RawPlatinCard, RESULT_LIST_MARKER } from "./api.js";
@@ -119,19 +120,26 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
  *
  *   export const komponentciProvider = createPlatinProvider({ meta, baseUrl: "https://www.komponentci.net" });
  */
-export const createPlatinProvider = (shop: PlatinShop): ProviderModule => ({
-  meta: { ...shop.meta, platform: "PlatinMarket" },
-  hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
-  create: ({ http, now = () => new Date() }: ProviderContext) => ({
-    meta: { ...shop.meta, platform: "PlatinMarket" },
-    async search(query, { limit }) {
-      const params = new URLSearchParams({ tip: "1", kat: "0", word: query });
-      const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${params}`, {
-        headers: { accept: "text/html", "accept-language": "tr" },
-      });
-      const { items, warnings } = parseItems(shop.meta.id, "search result card", RawPlatinCard, extractCards(shop.meta.id, body));
-      const fetchedAt = now().toISOString();
-      return { offers: items.slice(0, limit).map((card) => toPlatinOffer(shop, card, fetchedAt)), warnings };
-    },
-  }),
-});
+/** Where a product page keeps its description. */
+const PRODUCT_PAGE: ProductPageShape = { description: ["urun_aciklama"], specs: ["urun_ozellikler"] };
+
+export const createPlatinProvider = (shop: PlatinShop): ProviderModule => {
+  const withDetails: ProviderMeta = { ...shop.meta, platform: "PlatinMarket", capabilities: { ...shop.meta.capabilities, details: "yes" } };
+  return {
+    meta: withDetails,
+    hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
+    create: ({ http, now = () => new Date() }: ProviderContext) => ({
+      meta: withDetails,
+      getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
+      async search(query, { limit }) {
+        const params = new URLSearchParams({ tip: "1", kat: "0", word: query });
+        const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${params}`, {
+          headers: { accept: "text/html", "accept-language": "tr" },
+        });
+        const { items, warnings } = parseItems(shop.meta.id, "search result card", RawPlatinCard, extractCards(shop.meta.id, body));
+        const fetchedAt = now().toISOString();
+        return { offers: items.slice(0, limit).map((card) => toPlatinOffer(shop, card, fetchedAt)), warnings };
+      },
+    }),
+  };
+};

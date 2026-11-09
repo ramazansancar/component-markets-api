@@ -10,4 +10,6 @@ Many shops run on the same e-commerce platform (T-Soft, ikas, Ticimax, IdeaSoft,
 - `ticimax/`: Ticimax storefronts, read from the JSON endpoint their pages draw product lists from (`/api/product/GetProductList`): prices without VAT and the VAT on them, stock count, stock code, barcode, brand, free-shipping flag. The list is ranked here, since the platform's search also matches descriptions. `createTicimaxProvider({ meta, baseUrl })`.
 - `opencart/`: OpenCart storefronts, read from the search result page. Themes differ but keep the core's card and price classes; the VAT view of each price is told from the amounts, since the labels vary. `createOpenCartProvider({ meta, baseUrl })`. Robiz runs on OpenCart too, but publishes a product file and asks clients to use that: see `src/providers/robiz`.
 
+A platform adapter also says where a product page keeps its description, in its `PRODUCT_PAGE` (see `src/providers/details.ts`): that is all `get_product` needs. WooCommerce reads the same from its Store API.
+
 Platform adapters follow the same rules as providers: raw responses are described with zod schemas and parsed with `parseEnvelope` / `parseItems` from `src/providers/schema.ts`, so a platform update shows up as a format-change warning instead of wrong data.

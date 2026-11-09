@@ -1,5 +1,6 @@
 import { ProviderApiError, ProviderSchemaError } from "../../core/errors.js";
 import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
+import { type ProductPageShape, readProductPage } from "../../providers/details.js";
 import { parseEnvelope, parseItems, schemaWarning } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning, Vat } from "../../providers/types.js";
 import {
@@ -124,6 +125,9 @@ interface Cached {
   expires: number;
 }
 
+/** Where a product page keeps its description: the theme's text block on the shops seen. */
+const PRODUCT_PAGE: ProductPageShape = { description: ["prose"], longestDescription: true };
+
 /**
  * A provider for one ikas storefront. The shop's provider folder only passes
  * its meta and address:
@@ -131,7 +135,7 @@ interface Cached {
  *   export const sammProvider = createIkasProvider({ meta, baseUrl: "https://market.samm.com" });
  */
 export const createIkasProvider = (shop: IkasShop): ProviderModule => ({
-  meta: { ...shop.meta, platform: "ikas" },
+  meta: { ...shop.meta, platform: "ikas", capabilities: { ...shop.meta.capabilities, details: "yes" } },
   hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500, [new URL(DEFAULT_IKAS_API_URL).host]: API_INTERVAL_MS },
   create: ({ http, now = () => new Date() }: ProviderContext) => {
     const id = shop.meta.id;
@@ -191,7 +195,8 @@ export const createIkasProvider = (shop: IkasShop): ProviderModule => ({
     };
 
     return {
-      meta: { ...shop.meta, platform: "ikas" },
+      meta: { ...shop.meta, platform: "ikas", capabilities: { ...shop.meta.capabilities, details: "yes" } },
+      getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
       async search(query, { limit }) {
         const perPage = Math.min(limit, MAX_PER_PAGE);
         let settings = await config();

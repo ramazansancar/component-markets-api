@@ -74,6 +74,8 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 
 All of them answer one search together; `GET /providers` and the MCP tool `providers_list` show the same list with each provider's shipping, customs model and price basis.
 
+A search gives names, prices and stock. To tell products apart, the MCP tool `get_product` and `GET /product?provider=&url=` read one product's description and technical data from its shop: size, voltage, pack contents, part number, datasheet link, and quantity prices where a shop shows them only there. It costs the shop a page, so it runs per product when asked, and the answer is kept for a day. Every provider has it except Özdisan so far.
+
 ### Coming
 
 Found while surveying Turkish shops that sell development boards, sensors and components, grouped by the e-commerce platform they run on, since one platform adapter serves every shop on it:

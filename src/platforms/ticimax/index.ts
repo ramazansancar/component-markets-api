@@ -2,6 +2,7 @@ import { isNoBrand } from "../../core/brand.js";
 import { ProviderApiError } from "../../core/errors.js";
 import { rankByQuery } from "../../core/rank.js";
 import { UNKNOWN_VAT } from "../../core/vat.js";
+import { type ProductPageShape, readProductPage } from "../../providers/details.js";
 import { parseEnvelope, parseItems } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
 import { RawTicimaxList, RawTicimaxProduct, searchFilter, searchPaging } from "./api.js";
@@ -92,6 +93,9 @@ export const toTicimaxOffer = (shop: TicimaxShop, raw: RawTicimaxProduct, fetche
   };
 };
 
+/** Where a product page keeps its description. */
+const PRODUCT_PAGE: ProductPageShape = { description: ["urunDetayPanel"] };
+
 /**
  * A provider for one Ticimax storefront. The shop's provider folder only
  * passes its meta and address:
@@ -99,12 +103,13 @@ export const toTicimaxOffer = (shop: TicimaxShop, raw: RawTicimaxProduct, fetche
  *   export const tlsrobotikProvider = createTicimaxProvider({ meta, baseUrl: "https://www.tlsrobotik.com" });
  */
 export const createTicimaxProvider = (shop: TicimaxShop): ProviderModule => {
-  const meta: ProviderMeta = { ...shop.meta, platform: "Ticimax" };
+  const meta: ProviderMeta = { ...shop.meta, platform: "Ticimax", capabilities: { ...shop.meta.capabilities, details: "yes" } };
   return {
     meta,
     hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
     create: ({ http, now = () => new Date() }: ProviderContext) => ({
       meta,
+      getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
       async search(query, { limit }) {
         const params = new URLSearchParams({
           FilterJson: JSON.stringify(searchFilter(query)),

@@ -60,3 +60,14 @@ export type RawWooProduct = z.infer<typeof RawWooProduct>;
 
 /** The quantity limit sent for products whose stock is not counted (seen on both shops). */
 export const WOO_UNCOUNTED_MAXIMUM = 9999;
+
+/** What a product's details are read from, in the same answer. */
+export const RawWooDetails = z.looseObject({
+  name: z.string().nullish(),
+  sku: z.string().nullish(),
+  description: z.string().nullish(),
+  short_description: z.string().nullish(),
+  brands: z.array(z.looseObject({ name: z.string() })).nullish(),
+  attributes: z.array(z.looseObject({ name: z.string(), terms: z.array(z.looseObject({ name: z.string() })).nullish() })).nullish(),
+});
+export type RawWooDetails = z.infer<typeof RawWooDetails>;

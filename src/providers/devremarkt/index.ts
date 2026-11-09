@@ -1,6 +1,7 @@
 import { ProviderSchemaError } from "../../core/errors.js";
 import { decodeEntities } from "../../core/html.js";
 import { TR_STANDARD_VAT } from "../../core/vat.js";
+import { type ProductPageShape, readProductPage } from "../details.js";
 import { parseItems } from "../schema.js";
 import type { Offer, PriceBreak, ProviderMeta, ProviderModule, Vat } from "../types.js";
 import { CARD_START, QUANTITY_DISCOUNTS, RawDevremarktCard, RESULT_LIST_MARKER } from "./api.js";
@@ -18,7 +19,7 @@ export const meta: ProviderMeta = {
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
   // Search cards show prices without VAT; product pages show the same price with 20 % VAT added.
   priceBasis: { vat: "excluded", duties: "n/a" },
-  capabilities: { search: "yes" },
+  capabilities: { search: "yes", details: "yes" },
   docs: "docs/providers/devremarkt.md",
   contract: { query: "arduino" },
 };
@@ -107,11 +108,18 @@ export const toDevremarktOffer = (card: RawDevremarktCard, fetchedAt: string): O
   };
 };
 
+/** The description tab, then the summary beside the price; the stock code is in the facts under it. */
+const PRODUCT_PAGE: ProductPageShape = {
+  description: ["tabs-aciklama", "urun-detay-sag-alan-no-stok"],
+  specs: ["urun-detay-sag-alan-d-bilgiler"],
+};
+
 export const devremarktProvider: ProviderModule = {
   meta,
   hostIntervals: { "www.devremarkt.com": 1500 },
   create: ({ http, now = () => new Date() }) => ({
     meta,
+    getProduct: readProductPage(http, meta, PRODUCT_PAGE, now),
     async search(query, { limit }) {
       const { body } = await http.text(meta.id, `${BASE_URL}/arama/?${new URLSearchParams({ s: "1", q: query })}`, {
         headers: { accept: "text/html", "accept-language": "tr" },

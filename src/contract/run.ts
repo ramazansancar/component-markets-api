@@ -46,6 +46,17 @@ const main = async (): Promise<number> => {
     const problems: string[] = [];
     if (!entry.ok) problems.push(`${entry.error.code}: ${entry.error.message}`);
     else if (entry.offers.length === 0) problems.push(`no offers for "${contract.query}"`);
+    // The first offer's details too, for providers that can read them.
+    const firstUrl = entry.ok ? entry.offers[0]?.url : undefined;
+    if (firstUrl && module.meta.capabilities.details === "yes") {
+      try {
+        const details = await service.getProduct({ provider: id, url: firstUrl });
+        warnings.push(...details.warnings);
+        if (details.product && !details.product.description && !details.product.name) problems.push(`nothing read from ${firstUrl}`);
+      } catch (error) {
+        problems.push(`get_product ${firstUrl}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
     for (const warning of warnings) {
       problems.push(
         `${warning.code} (${warning.subject}, skipped ${warning.skipped}): ${warning.issues.join("; ")}\n    report: ${warning.reportIssueUrl}`
