@@ -1,10 +1,12 @@
 import { altanelektronikProvider } from "./altanelektronik/index.js";
+import { ankaOnlineProvider } from "./anka-online/index.js";
 import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
 import { cakirelektronikProvider } from "./cakirelektronik/index.js";
 import { devremarktProvider } from "./devremarkt/index.js";
 import { direncProvider } from "./direnc/index.js";
 import { domirobotProvider } from "./domirobot/index.js";
 import { eKomponentProvider } from "./e-komponent/index.js";
+import { e2onlinemarketProvider } from "./e2onlinemarket/index.js";
 import { elektrodepoProvider } from "./elektrodepo/index.js";
 import { elektronikportProvider } from "./elektronikport/index.js";
 import { elektrovadiProvider } from "./elektrovadi/index.js";
@@ -14,11 +16,13 @@ import { entegredunyasiProvider } from "./entegredunyasi/index.js";
 import { f1depoProvider } from "./f1depo/index.js";
 import { gorsuelektronikProvider } from "./gorsuelektronik/index.js";
 import { hatfonelektronikProvider } from "./hatfonelektronik/index.js";
+import { karakoydepoProvider } from "./karakoydepo/index.js";
 import { karakoyelektronikProvider } from "./karakoyelektronik/index.js";
 import { kartalotomasyonProvider } from "./kartalotomasyon/index.js";
 import { komponentciProvider } from "./komponentci/index.js";
 import { komponentstoreProvider } from "./komponentstore/index.js";
 import { meonotomasyonProvider } from "./meonotomasyon/index.js";
+import { merterelektronikProvider } from "./merterelektronik/index.js";
 import { modulelektronikProvider } from "./modulelektronik/index.js";
 import { motorobitProvider } from "./motorobit/index.js";
 import { ozdisanProvider } from "./ozdisan/index.js";
@@ -34,6 +38,7 @@ import { robotnomProvider } from "./robotnom/index.js";
 import { robotzadeProvider } from "./robotzade/index.js";
 import { sammProvider } from "./samm/index.js";
 import { sersateknolojiProvider } from "./sersateknoloji/index.js";
+import { tlsrobotikProvider } from "./tlsrobotik/index.js";
 import { ulutaselektronikProvider } from "./ulutaselektronik/index.js";
 import type { ProviderModule } from "./types.js";
 
@@ -45,12 +50,14 @@ import type { ProviderModule } from "./types.js";
  */
 export const PROVIDERS: readonly ProviderModule[] = [
   altanelektronikProvider,
+  ankaOnlineProvider,
   arkotekelektronikProvider,
   cakirelektronikProvider,
   devremarktProvider,
   direncProvider,
   domirobotProvider,
   eKomponentProvider,
+  e2onlinemarketProvider,
   elektrodepoProvider,
   elektronikportProvider,
   elektrovadiProvider,
@@ -60,11 +67,13 @@ export const PROVIDERS: readonly ProviderModule[] = [
   f1depoProvider,
   gorsuelektronikProvider,
   hatfonelektronikProvider,
+  karakoydepoProvider,
   karakoyelektronikProvider,
   kartalotomasyonProvider,
   komponentciProvider,
   komponentstoreProvider,
   meonotomasyonProvider,
+  merterelektronikProvider,
   modulelektronikProvider,
   motorobitProvider,
   ozdisanProvider,
@@ -80,6 +89,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   robotzadeProvider,
   sammProvider,
   sersateknolojiProvider,
+  tlsrobotikProvider,
   ulutaselektronikProvider,
 ];
 

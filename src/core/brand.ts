@@ -1,9 +1,22 @@
 /**
- * Brand names shops use for "no brand", or for an origin, instead of a
- * manufacturer: "Diğer" (IdeaSoft shops), "Made In China" (Entegreci).
+ * Brand names shops use for "no brand", for an origin or for an assortment,
+ * instead of a manufacturer: "Diğer" (IdeaSoft shops), "Made In China"
+ * (Entegreci), "İTHAL" (Karaköy Depo), "MUHTELİF" (Anka Online).
  * Written folded (see foldBrand).
  */
-const NOT_A_MANUFACTURER = new Set(["diger", "other", "markasiz", "genel", "oem", "made in china", "china", "cin", "yerli uretim"]);
+const NOT_A_MANUFACTURER = new Set([
+  "diger",
+  "other",
+  "markasiz",
+  "genel",
+  "oem",
+  "made in china",
+  "china",
+  "cin",
+  "yerli uretim",
+  "ithal",
+  "muhtelif",
+]);
 
 /** Lower case without Turkish diacritics: "Made In China" and "MADE IN CHINA" both become "made in china", "Diğer" becomes "diger". */
 export const foldBrand = (name: string): string =>

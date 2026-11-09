@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-37-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-15-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-22-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-5-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-42-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-19-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-23-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-6-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -23,12 +23,14 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | Id | Provider | Kind | Region | Platform | Access | Keys | Stock | Guide |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `altanelektronik` | [Altan Elektronik](https://www.altanelektronik.net) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [altanelektronik.md](docs/providers/altanelektronik.md) |
+| `anka-online` | [Anka Online](https://www.anka-online.com) | Distributor | TR | Ticimax | Product list API | None | Count | [anka-online.md](docs/providers/anka-online.md) |
 | `arkotekelektronik` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | TR | T-Soft | Search page | None | Count | [arkotekelektronik.md](docs/providers/arkotekelektronik.md) |
 | `cakirelektronik` | [Çakır Elektronik](https://www.cakirelektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [cakirelektronik.md](docs/providers/cakirelektronik.md) |
 | `devremarkt` | [Devremarkt](https://www.devremarkt.com) | Maker shop | TR | Own software | Search page | None | In stock only | [devremarkt.md](docs/providers/devremarkt.md) |
 | `direnc` | [Direnç.net](https://www.direnc.net) | Maker shop | TR | T-Soft | Search page | None | Count, or in stock | [direnc.md](docs/providers/direnc.md) |
 | `domirobot` | [Domirobot](https://www.domirobot.com) | Maker shop | TR | PlatinMarket | Search page | None | In stock only | [domirobot.md](docs/providers/domirobot.md) |
 | `e-komponent` | [e-komponent](https://www.e-komponent.com) | Distributor | TR | T-Soft | Search page | None | In stock only | [e-komponent.md](docs/providers/e-komponent.md) |
+| `e2onlinemarket` | [E2 Online Market](https://www.e2onlinemarket.com) | Distributor | TR | Ticimax | Product list API | None | Count | [e2onlinemarket.md](docs/providers/e2onlinemarket.md) |
 | `elektrodepo` | [Elektrodepo](https://www.elektrodepo.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektrodepo.md](docs/providers/elektrodepo.md) |
 | `elektronikport` | [Elektronikport](https://www.elektronikport.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektronikport.md](docs/providers/elektronikport.md) |
 | `elektrovadi` | [Elektrovadi](https://www.elektrovadi.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektrovadi.md](docs/providers/elektrovadi.md) |
@@ -38,11 +40,13 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `f1depo` | [F1Depo](https://www.f1depo.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [f1depo.md](docs/providers/f1depo.md) |
 | `gorsuelektronik` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | TR | T-Soft | Search page | None | Count, or in stock | [gorsuelektronik.md](docs/providers/gorsuelektronik.md) |
 | `hatfonelektronik` | [Hatfon Elektronik](https://www.hatfon.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [hatfonelektronik.md](docs/providers/hatfonelektronik.md) |
+| `karakoydepo` | [Karaköy Depo](https://www.karakoydepo.com) | Distributor | TR | Ticimax | Product list API | None | Count | [karakoydepo.md](docs/providers/karakoydepo.md) |
 | `karakoyelektronik` | [Karaköy Elektronik](https://www.karakoyelektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [karakoyelektronik.md](docs/providers/karakoyelektronik.md) |
 | `kartalotomasyon` | [Kartal Otomasyon](https://www.kartalotomasyon.com.tr) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [kartalotomasyon.md](docs/providers/kartalotomasyon.md) |
 | `komponentci` | [Komponentci](https://www.komponentci.net) | Distributor | TR | PlatinMarket | Search page | None | In stock only | [komponentci.md](docs/providers/komponentci.md) |
 | `komponentstore` | [Komponent Store](https://www.komponentstore.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [komponentstore.md](docs/providers/komponentstore.md) |
 | `meonotomasyon` | [Meon Robotik Otomasyon](https://www.meonotomasyon.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [meonotomasyon.md](docs/providers/meonotomasyon.md) |
+| `merterelektronik` | [Merter Elektronik](https://www.merterelektronik.com) | Distributor | TR | Ticimax | Product list API | None | Count | [merterelektronik.md](docs/providers/merterelektronik.md) |
 | `modulelektronik` | [Modül Elektronik](https://www.modulelektronik.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [modulelektronik.md](docs/providers/modulelektronik.md) |
 | `motorobit` | [Motorobit](https://www.motorobit.com) | Maker shop | TR | T-Soft | Search page | None | Count | [motorobit.md](docs/providers/motorobit.md) |
 | `ozdisan` | [Özdisan](https://www.ozdisan.com) | Distributor | TR | Own software | Site endpoints | None | Count | [ozdisan.md](docs/providers/ozdisan.md) |
@@ -58,6 +62,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `robotzade` | [Robotzade](https://www.robotzade.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robotzade.md](docs/providers/robotzade.md) |
 | `samm` | [Samm Market](https://market.samm.com) | Distributor | TR | ikas | Storefront API | None | Count | [samm.md](docs/providers/samm.md) |
 | `sersateknoloji` | [Sersa Teknoloji](https://www.sersateknoloji.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [sersateknoloji.md](docs/providers/sersateknoloji.md) |
+| `tlsrobotik` | [TLS Robotik](https://www.tlsrobotik.com) | Maker shop | TR | Ticimax | Product list API | None | Count | [tlsrobotik.md](docs/providers/tlsrobotik.md) |
 | `ulutaselektronik` | [Ulutaş Elektronik](https://www.ulutaselektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [ulutaselektronik.md](docs/providers/ulutaselektronik.md) |
 
 All of them answer one search together; `GET /providers` and the MCP tool `providers_list` show the same list with each provider's shipping, customs model and price basis.
@@ -68,7 +73,6 @@ Found while surveying Turkish shops that sell development boards, sensors and co
 
 | Platform | Shops |
 | --- | --- |
-| Ticimax | Merter Elektronik, TLS Robotik, Anka Online, e2onlinemarket, Karaköy Depo |
 | OpenCart | Acil Komponent, Öztürk Elektronik, Robiz, Faz Nötr |
 | WooCommerce | Devre Marketi (its Store API lists only a few products; needs the search page), Robot Elektronik, Watel Otomasyon |
 | PlatinMarket | Teknoloji Pazar, Proof Teknoloji, Enerji Paneli |
