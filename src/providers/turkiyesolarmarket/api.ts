@@ -60,6 +60,10 @@ export type RawCard = z.infer<typeof RawCard>;
 
 /** The parts of `modelData` this adapter reads. */
 export const RawModel = z.looseObject({
+  UrunAdi: z.string().min(1),
+  SefUrl: z.string().min(1),
+  Marka: z.string().nullable(),
+  StokKodu: z.string().nullable(),
   UrunDetay: z.string().nullable(),
   /** Without VAT, in `DovizCinsi`. */
   BizdekiFiyati: z.number().nonnegative(),

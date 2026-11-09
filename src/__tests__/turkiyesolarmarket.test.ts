@@ -6,10 +6,11 @@ import { turkiyesolarmarketProvider } from "@/providers/turkiyesolarmarket/index
 import { OfferSchema, ProductDetailsSchema } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
-const NOW = () => new Date("2026-11-10T10:00:00.000Z");
+const NOW = () => new Date("2026-11-09T10:00:00.000Z");
 const file = (name: string) => readFileSync(new URL(`./fixtures/turkiyesolarmarket/${name}`, import.meta.url), "utf8");
 
 const LIST = file("search-kablo.json");
+const GX_URL = "https://www.turkiyesolarmarket.com.tr/urunler/solar-malzemeler/victron-color-control-gx";
 
 const shopAnswering = (list: string, pages: Record<string, string>) => {
   const answer = (url: string) => {
@@ -25,6 +26,11 @@ const shopAnswering = (list: string, pages: Record<string, string>) => {
 };
 
 const standardShop = () => shopAnswering(LIST, { "1": file("cards-kablo-1.html"), "2": file("cards-kablo-2.html") });
+
+const productPage = (html: string) => {
+  const { impl } = fakeFetch(() => new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } }));
+  return turkiyesolarmarketProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+};
 
 describe("Türkiye Solar Market", () => {
   it("asks for the JSON list, then reads the prices from the cards", async () => {
@@ -53,7 +59,6 @@ describe("Türkiye Solar Market", () => {
     const { provider, calls } = standardShop();
     const { offers } = await provider.search("Fronius Smart Meter IP", { limit: 1 });
     assert.equal(offers[0]!.priceBreaks[0]!.unitPriceExVat, 19993.05);
-    assert.equal(offers[0]!.stock, 33);
     assert.equal(calls.length, 3);
     assert.equal(calls[2]!.url, "https://www.turkiyesolarmarket.com.tr/arama/ara?page=2&key=Fronius+Smart+Meter+IP");
   });
@@ -62,28 +67,43 @@ describe("Türkiye Solar Market", () => {
     const { provider } = shopAnswering(LIST, { "1": file("cards-kablo-1.html"), "2": file("cards-kablo-1.html") });
     const { offers, warnings } = await provider.search("Fronius Smart Meter IP", { limit: 1 });
     assert.deepEqual(offers[0]!.priceBreaks, []);
-    assert.equal(offers[0]!.extra.priceOnRequest, undefined);
     assert.deepEqual(warnings, []);
   });
 
-  it("does not take round thousands for a count, and keeps other stock", async () => {
+  it("says in stock or not, and keeps the stock figure apart from a count", async () => {
     const { provider } = standardShop();
     const { offers } = await provider.search("kablo", { limit: 40 });
     const nexans = offers.find((offer) => offer.description?.startsWith("Nexans FotoVoltaik"))!;
     assert.equal(nexans.stock, null);
     assert.equal(nexans.extra.inStock, true);
-    assert.ok(offers.some((offer) => offer.stock === 33));
+    assert.equal(nexans.extra.statedStock, 200000);
+    const meter = offers.find((offer) => offer.description?.startsWith("Fronius Smart Meter IP"))!;
+    assert.equal(meter.stock, null);
+    assert.equal(meter.extra.statedStock, 33);
   });
 
-  it("marks a zero price as sold by quote, and a name in the code field as no code", async () => {
-    const list = JSON.parse(LIST) as { SefUrl: string; StokKodu: string }[];
+  it("gives no price for a price of 0, and does not say why", async () => {
+    const list = JSON.parse(LIST) as { SefUrl: string }[];
     const charger = list.find((product) => product.SefUrl.includes("osarj-dc-30-kw"))!;
-    const { provider } = shopAnswering(JSON.stringify([{ ...charger, StokKodu: "OSARJ DC 30 KW" }]), { "1": file("cards-kablo-1.html") });
+    const { provider } = shopAnswering(JSON.stringify([charger]), { "1": file("cards-kablo-1.html") });
     const { offers } = await provider.search("osarj", { limit: 5 });
     assert.deepEqual(offers[0]!.priceBreaks, []);
-    assert.equal(offers[0]!.extra.priceOnRequest, true);
-    assert.equal(offers[0]!.sku, null);
-    assert.equal(offers[0]!.mpn, null);
+    assert.equal(offers[0]!.extra.priceOnRequest, undefined);
+  });
+
+  it("takes a code with spaces for no code, and digits alone for no part number", async () => {
+    const [first] = JSON.parse(LIST) as object[];
+    const { provider } = shopAnswering(JSON.stringify([{ ...first, StokKodu: "Solar Kablolar H1Z2Z2-K (1.5kV DC)" }]), {
+      "1": file("cards-kablo-1.html"),
+    });
+    const [named] = (await provider.search("kablo", { limit: 1 })).offers;
+    assert.equal(named!.sku, null);
+    assert.equal(named!.mpn, null);
+
+    const numbered = shopAnswering(JSON.stringify([{ ...first, StokKodu: "005" }]), { "1": file("cards-kablo-1.html") });
+    const [offer] = (await numbered.provider.search("kablo", { limit: 1 })).offers;
+    assert.equal(offer!.sku, "005");
+    assert.equal(offer!.mpn, null);
   });
 
   it("keeps the sales unit when it is not a single piece", async () => {
@@ -98,6 +118,7 @@ describe("Türkiye Solar Market", () => {
     const { offers } = await provider.search("anything", { limit: 5 });
     assert.equal(calls.length, 1);
     assert.equal(offers[0]!.stock, 0);
+    assert.equal(offers[0]!.extra.inStock, false);
     assert.deepEqual(offers[0]!.priceBreaks, []);
   });
 
@@ -121,9 +142,13 @@ describe("Türkiye Solar Market", () => {
     await assert.rejects(provider.search("kablo", { limit: 5 }), (error: { subject?: string }) => error.subject === "search list");
   });
 
-  it("calls a page without cards a format change", async () => {
+  it("calls a first page without cards a format change, a later one the end", async () => {
     const { provider } = shopAnswering(LIST, { "1": "<html><body>yeni tasarım</body></html>" });
     await assert.rejects(provider.search("kablo", { limit: 5 }), (error: { subject?: string }) => error.subject === "search page");
+
+    const short = shopAnswering(LIST, { "1": file("cards-kablo-1.html"), "2": "<html></html>" });
+    const { warnings } = await short.provider.search("Fronius Smart Meter IP", { limit: 1 });
+    assert.deepEqual(warnings, []);
   });
 
   it("warns when the VAT label beside a price changes", async () => {
@@ -133,16 +158,9 @@ describe("Türkiye Solar Market", () => {
   });
 
   it("get_product: description, specs, price with VAT, price in euros", async () => {
-    const { impl } = fakeFetch(() => new Response(file("product-gx.html"), { headers: { "content-type": "text/html; charset=utf-8" } }));
-    const provider = turkiyesolarmarketProvider.create({
-      http: new HttpClient({ fetch: impl, sleep: noSleep }),
-      credentials: {},
-      now: NOW,
-    });
-    const { product } = await provider.getProduct!(
-      "https://www.turkiyesolarmarket.com.tr/urunler/solar-malzemeler/victron-color-control-gx"
-    );
+    const { product } = await productPage(file("product-gx.html")).getProduct!(GX_URL);
     ProductDetailsSchema.parse(product);
+    assert.equal(product.url, GX_URL);
     assert.equal(product.mpn, "BPP010300100R");
     assert.equal(product.manufacturer, "Victron");
     assert.match(product.description!, /Renk Kontrolü/);
@@ -150,31 +168,41 @@ describe("Türkiye Solar Market", () => {
     assert.equal(product.priceBreaks[0]!.unitPriceIncVat, 33816.239);
     assert.deepEqual(product.otherCurrencyPrices, [{ amount: 488.39166666666665, currency: "EUR", vat: "excluded", listAmount: null }]);
     assert.equal(product.extra.inStock, true);
+    assert.equal(product.extra.statedStock, 1000);
     assert.equal(product.extra.stockText, "STOK SORUNUZ");
   });
 
-  it("get_product: the shop's own TSM- code is not a part number", async () => {
-    const page = file("product-gx.html").replaceAll("BPP010300100R", "TSM-1279");
-    const { impl } = fakeFetch(() => new Response(page, { headers: { "content-type": "text/html; charset=utf-8" } }));
-    const provider = turkiyesolarmarketProvider.create({
-      http: new HttpClient({ fetch: impl, sleep: noSleep }),
-      credentials: {},
-      now: NOW,
-    });
-    const { product } = await provider.getProduct!("https://www.turkiyesolarmarket.com.tr/urunler/a/b");
+  it("get_product: names the page it read when the address led elsewhere", async () => {
+    const { product } = await productPage(file("product-gx.html")).getProduct!("https://www.turkiyesolarmarket.com.tr/urunler/a/b");
+    assert.equal(product.url, GX_URL);
+    assert.equal(product.name, "Victron Color Control GX");
+  });
+
+  it("get_product: the shop's own TSM- number is not a code", async () => {
+    const page = file("product-gx.html")
+      .replace('"StokKodu":" BPP010300100R"', '"StokKodu":"Victron Color Control GX"')
+      .replaceAll("BPP010300100R", "TSM-1279");
+    const { product } = await productPage(page).getProduct!(GX_URL);
     assert.equal(product.mpn, null);
     assert.equal(product.sku, null);
   });
 
+  it("get_product: an out-of-stock page has no schema.org data, and hides the price", async () => {
+    const model = /this\.modelData = (\{.*\});/.exec(file("product-gx.html"))![1]!;
+    const out = { ...JSON.parse(model), Stok: 0 };
+    const { product } = await productPage(`<script>\n this.modelData = ${JSON.stringify(out)};\n</script>`).getProduct!(GX_URL);
+    ProductDetailsSchema.parse(product);
+    assert.equal(product.name, "Victron Color Control GX");
+    assert.equal(product.manufacturer, "Victron");
+    assert.equal(product.mpn, "BPP010300100R");
+    assert.equal(product.extra.inStock, false);
+    assert.equal(product.extra.priceNotShown, true);
+    assert.equal(product.priceBreaks[0]!.unitPriceIncVat, 33816.239);
+  });
+
   it("get_product: a page without the product's data is a format change", async () => {
-    const { impl } = fakeFetch(() => new Response("<html></html>", { headers: { "content-type": "text/html" } }));
-    const provider = turkiyesolarmarketProvider.create({
-      http: new HttpClient({ fetch: impl, sleep: noSleep }),
-      credentials: {},
-      now: NOW,
-    });
     await assert.rejects(
-      provider.getProduct!("https://www.turkiyesolarmarket.com.tr/urunler/a/b"),
+      productPage("<html></html>").getProduct!("https://www.turkiyesolarmarket.com.tr/urunler/a/b"),
       (error: { subject?: string }) => error.subject === "product page"
     );
   });

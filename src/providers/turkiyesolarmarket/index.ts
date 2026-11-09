@@ -18,7 +18,7 @@ export const meta: ProviderMeta = {
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.turkiyesolarmarket.com.tr" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
-  // Every card says "+ KDV".
+  // Every card says "+ KDV"; the product page's price with VAT is that figure at the rate it states.
   priceBasis: { vat: "excluded", duties: "n/a" },
   capabilities: { search: "yes", details: "yes" },
   docs: "docs/providers/turkiyesolarmarket.md",
@@ -30,24 +30,28 @@ const VAT: Vat = { rate: TR_STANDARD_VAT, source: "standard-rate" };
 const MAX_RESULTS = 500;
 /** Card pages read for one search. A price further back is left to get_product. */
 const MAX_CARD_PAGES = 3;
-/** The shop fills round thousands in for products it does not count: they say "STOK SORUNUZ". */
-const uncounted = (stock: number): boolean => stock >= 1000 && stock % 1000 === 0;
-
-const PRODUCT_PAGE: ProductPageShape = { description: [] };
 const CARD_START = '<div class="box-product">';
-/** What the shop's own pages say for a product with no code of its own, "TSM-1464": not a part number. */
-const OWN_CODE = /^TSM-\d+$/;
+
+/** The product page takes everything from `modelData`; a page without schema.org data has nothing else. */
+const PRODUCT_PAGE: ProductPageShape = { description: [] };
 
 const searchUrl = (query: string, extra: Record<string, string> = {}): string =>
   `${BASE_URL}/arama/ara?${new URLSearchParams({ ...extra, key: query })}`;
 
 const pathOf = (product: RawProduct): string => `/urunler/${product.SefUrl}`;
 
-/** A code has no spaces; with them the field holds the product's name again. */
-const codeOf = (product: RawProduct): string | null => {
-  const code = product.StokKodu?.trim();
+/**
+ * The shop's own rule: its schema.org data repeats the stock code when it has no
+ * spaces, and otherwise (the product's name again, or nothing) gives a number of
+ * its own, "TSM-1408".
+ */
+const codeOf = (stockCode: string | null): string | null => {
+  const code = stockCode?.trim();
   return code && !/\s/.test(code) ? code : null;
 };
+
+/** Digits alone are the shop's numbering ("005"), not a part number. */
+const partNumberOf = (code: string | null): string | null => (code && !/^\d+$/.test(code) ? code : null);
 
 export const extractCards = (html: string): unknown[] => {
   const [, ...cards] = html.split(CARD_START);
@@ -66,16 +70,17 @@ export const extractCards = (html: string): unknown[] => {
 };
 
 export const toTurkiyeSolarMarketOffer = (product: RawProduct, card: RawCard | undefined, fetchedAt: string): Offer => {
-  const counted = !uncounted(product.Stok);
+  const inStock = product.Stok > 0;
   const price = card?.price ?? null;
-  const code = codeOf(product);
+  const code = codeOf(product.StokKodu);
   return {
     provider: meta.id,
     sku: code,
-    mpn: code,
+    mpn: partNumberOf(code),
     manufacturer: product.Marka && !isNoBrand(product.Marka) ? product.Marka : null,
     description: product.UrunAdi,
-    stock: counted ? Math.max(product.Stok, 0) : null,
+    // Customers are told only "Stokta var" or "Stokta yok": whether the figure behind it is a real count is not known.
+    stock: inStock ? null : 0,
     moq: null,
     orderMultiple: null,
     packaging: null,
@@ -88,8 +93,8 @@ export const toTurkiyeSolarMarketOffer = (product: RawProduct, card: RawCard | u
     shipping: meta.shipping,
     priceBasis: meta.priceBasis,
     extra: {
-      ...(counted ? {} : { inStock: true }),
-      ...(price === 0 || (card === undefined && product.SiralamaFiyat === 0) ? { priceOnRequest: true } : {}),
+      inStock,
+      ...(inStock ? { statedStock: product.Stok } : {}),
       ...(product.OlcuBirimi && product.OlcuBirimi !== "Adet" ? { salesUnit: product.OlcuBirimi } : {}),
     },
     fetchedAt,
@@ -116,16 +121,22 @@ export const turkiyesolarmarketProvider: ProviderModule = {
     async getProduct(url) {
       const { body } = await http.text(meta.id, url, { headers: { accept: "text/html", "accept-language": "tr" } });
       const model = parseEnvelope(meta.id, "product page", RawModel, modelJson(body));
-      const product = detailsFromPage(meta, url, body, PRODUCT_PAGE, now().toISOString(), model.UrunDetay ?? "");
+      // An address can lead to another product (seen: 1475's goes to 1479), so the answer names the page it came from.
+      const pageUrl = new URL(`/urunler/${model.SefUrl}`, BASE_URL).toString();
+      const product = detailsFromPage(meta, pageUrl, body, PRODUCT_PAGE, now().toISOString(), model.UrunDetay ?? "");
       const vat: Vat = { rate: model.KDVOrani, source: "provider" };
       const statedSpecs = (model.Ozellikler ?? []).filter((spec) => spec.Ozellik.trim() && spec.Deger.trim());
       const inTurkishLira = model.DovizCinsi === null || model.DovizCinsi === "TL";
       const status = model.UrunStokDurumu?.[0]?.StokDurumu;
+      const code = codeOf(model.StokKodu);
+      const inStock = model.Stok > 0;
       return {
         product: {
           ...product,
-          sku: product.sku && OWN_CODE.test(product.sku) ? null : product.sku,
-          mpn: product.mpn && OWN_CODE.test(product.mpn) ? null : product.mpn,
+          name: model.UrunAdi,
+          sku: code,
+          mpn: partNumberOf(code),
+          manufacturer: product.manufacturer ?? (model.Marka && !isNoBrand(model.Marka) ? model.Marka : null),
           specs: [...statedSpecs.map((spec) => ({ name: spec.Ozellik.trim(), value: spec.Deger.trim() })), ...product.specs],
           priceBreaks:
             model.KDVDahilFiyati > 0 ? [priceBreak(1, model.KDVDahilFiyati, "TRY", { ...meta.priceBasis, vat: "included" }, vat)] : [],
@@ -143,10 +154,10 @@ export const turkiyesolarmarketProvider: ProviderModule = {
               }),
           extra: {
             ...product.extra,
-            ...(uncounted(model.Stok) ? { inStock: true } : { stock: Math.max(model.Stok, 0) }),
+            inStock,
+            ...(inStock ? { statedStock: model.Stok } : {}),
             ...(status ? { stockText: status } : {}),
-            ...(model.KDVDahilFiyati === 0 ? { priceOnRequest: true } : {}),
-            ...(model.Stok <= 0 && model.KDVDahilFiyati > 0 ? { priceNotShown: true } : {}),
+            ...(!inStock && model.KDVDahilFiyati > 0 ? { priceNotShown: true } : {}),
           },
         },
         warnings: [],

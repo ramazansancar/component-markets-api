@@ -118,7 +118,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `teknovasyonarge` | [Teknovasyon Arge](https://www.teknovasyonarge.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [teknovasyonarge.md](docs/providers/teknovasyonarge.md) |
 | `tlsrobotik` | [TLS Robotik](https://www.tlsrobotik.com) | Maker shop | TR | Ticimax | Product list API | None | Count | [tlsrobotik.md](docs/providers/tlsrobotik.md) |
 | `tuncenerji` | [Tunç Enerji](https://www.tuncenerji.com) | Distributor | TR | Qukasoft | Search page | None | In stock only | [tuncenerji.md](docs/providers/tuncenerji.md) |
-| `turkiyesolarmarket` | [Türkiye Solar Market](https://www.turkiyesolarmarket.com.tr) | Distributor | TR | estorepark | Search list + search pages | None | Count | [turkiyesolarmarket.md](docs/providers/turkiyesolarmarket.md) |
+| `turkiyesolarmarket` | [Türkiye Solar Market](https://www.turkiyesolarmarket.com.tr) | Distributor | TR | estorepark | Search list + search pages | None | In stock only | [turkiyesolarmarket.md](docs/providers/turkiyesolarmarket.md) |
 | `ulutaselektronik` | [Ulutaş Elektronik](https://www.ulutaselektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [ulutaselektronik.md](docs/providers/ulutaselektronik.md) |
 | `voltaj` | [Voltaj](https://www.voltaj.net) | Maker shop | TR | Qukasoft | Search page | None | In stock only | [voltaj.md](docs/providers/voltaj.md) |
 | `voltpilbatarya` | [Volt Pil Batarya](https://voltpilbatarya.com) | Distributor | TR | Ticimax | Product list API | None | Count | [voltpilbatarya.md](docs/providers/voltpilbatarya.md) |
