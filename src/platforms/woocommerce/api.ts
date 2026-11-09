@@ -71,3 +71,42 @@ export const RawWooDetails = z.looseObject({
   attributes: z.array(z.looseObject({ name: z.string(), terms: z.array(z.looseObject({ name: z.string() })).nullish() })).nullish(),
 });
 export type RawWooDetails = z.infer<typeof RawWooDetails>;
+
+const CURRENCY_SYMBOLS: Record<string, string> = { "₺": "TRY", TL: "TRY", $: "USD", "€": "EUR" };
+
+/** "₺ 1.187,68" as a search page writes it. */
+const pagePrice = z.string().transform((text, context) => {
+  const match = /^(₺|TL|\$|€)\s*(\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:,\d+)?)$/.exec(text.trim());
+  if (!match) {
+    context.addIssue({ code: "custom", message: "expected a price with its currency, written like ₺ 1.234,56" });
+    return z.NEVER;
+  }
+  return { amount: Number(match[2]!.replace(/\./g, "").replace(",", ".")), currency: CURRENCY_SYMBOLS[match[1]!]! };
+});
+
+/** One card of a shop's search page, as read by the extractor. */
+export const RawWooCard = z.object({
+  id: z.string().regex(/^\d+$/, "expected the product's number"),
+  name: z.string().min(1),
+  url: z.url(),
+  sku: z.string().nullable(),
+  /** One price, or the lowest and highest of a product with variations. */
+  prices: z.array(pagePrice).min(1).max(2),
+  listPrices: z.array(pagePrice),
+  discountPercent: z.number().nullable(),
+  inStock: z.boolean(),
+  outOfStock: z.boolean(),
+  variable: z.boolean(),
+});
+export type RawWooCard = z.infer<typeof RawWooCard>;
+
+/** One option of a variable product, from the product form's data-product_variations. */
+export const RawWooVariation = z.looseObject({
+  attributes: z.record(z.string(), z.string()).nullish(),
+  sku: z.string().nullish(),
+  display_price: z.number().nonnegative(),
+  display_regular_price: z.number().nonnegative(),
+  is_in_stock: z.boolean(),
+  max_qty: z.union([z.number(), z.string()]).nullish(),
+});
+export type RawWooVariation = z.infer<typeof RawWooVariation>;
