@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-101-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-67-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-34-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-11-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-102-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-68-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-34-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-11-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -118,6 +118,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `teknovasyonarge` | [Teknovasyon Arge](https://www.teknovasyonarge.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [teknovasyonarge.md](docs/providers/teknovasyonarge.md) |
 | `tlsrobotik` | [TLS Robotik](https://www.tlsrobotik.com) | Maker shop | TR | Ticimax | Product list API | None | Count | [tlsrobotik.md](docs/providers/tlsrobotik.md) |
 | `tuncenerji` | [Tunç Enerji](https://www.tuncenerji.com) | Distributor | TR | Qukasoft | Search page | None | In stock only | [tuncenerji.md](docs/providers/tuncenerji.md) |
+| `turkiyesolarmarket` | [Türkiye Solar Market](https://www.turkiyesolarmarket.com.tr) | Distributor | TR | estorepark | Search list + search pages | None | Count | [turkiyesolarmarket.md](docs/providers/turkiyesolarmarket.md) |
 | `ulutaselektronik` | [Ulutaş Elektronik](https://www.ulutaselektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [ulutaselektronik.md](docs/providers/ulutaselektronik.md) |
 | `voltaj` | [Voltaj](https://www.voltaj.net) | Maker shop | TR | Qukasoft | Search page | None | In stock only | [voltaj.md](docs/providers/voltaj.md) |
 | `voltpilbatarya` | [Volt Pil Batarya](https://voltpilbatarya.com) | Distributor | TR | Ticimax | Product list API | None | Count | [voltpilbatarya.md](docs/providers/voltpilbatarya.md) |

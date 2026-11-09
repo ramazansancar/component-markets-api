@@ -94,6 +94,7 @@ import { sunlinemarketProvider } from "./sunlinemarket/index.js";
 import { teknovasyonargeProvider } from "./teknovasyonarge/index.js";
 import { tlsrobotikProvider } from "./tlsrobotik/index.js";
 import { tuncenerjiProvider } from "./tuncenerji/index.js";
+import { turkiyesolarmarketProvider } from "./turkiyesolarmarket/index.js";
 import { ulutaselektronikProvider } from "./ulutaselektronik/index.js";
 import { voltajProvider } from "./voltaj/index.js";
 import { voltpilbataryaProvider } from "./voltpilbatarya/index.js";
@@ -204,6 +205,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   teknovasyonargeProvider,
   tlsrobotikProvider,
   tuncenerjiProvider,
+  turkiyesolarmarketProvider,
   ulutaselektronikProvider,
   voltajProvider,
   voltpilbataryaProvider,
