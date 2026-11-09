@@ -2,7 +2,7 @@
 
 Turkish shop for industrial electrics and automation (Siemens, Gemo), <https://www.faznotralgotur.net>. Id: `faznotralgotur`. Runs on OpenCart, read through the [OpenCart platform adapter](../../src/platforms/opencart/api.ts).
 
-**Not listed yet.** The shop's Cloudflare answers requests from Docker containers with 403 "Attention Required" (`node:22-alpine`, `node:24-alpine`, `node:24-slim`, `node:26-alpine`), while the same request from Node 22 on the Windows host gets through (2026-11-09). So it is not the Node version; the cause is not known. The adapter is tested on saved pages; it is one line in `src/providers/registry.ts` away from being listed. The shop is being asked whether it prefers to publish a product file, as Robiz does, or to allow this project's requests; it will be listed according to its answer.
+**Not listed yet.** The shop's Cloudflare answers requests from Docker containers with 403 "Attention Required" (`node:22-alpine`, `node:24-alpine`, `node:24-slim`, `node:26-alpine`), while the same request from Node 22 on the Windows host gets through (2026-11-09). `curl` with the same User-Agent gives the same split, from the same public address: so it is neither the Node version nor the network. The two differ in how they connect (TLS 1.3 and HTTP/2 from the container, TLS 1.2 and HTTP/1.1 from the host); the cause is not known. No attempt is made to get around it. The adapter is tested on saved pages; it is one line in `src/providers/registry.ts` away from being listed. The shop is being asked whether it prefers to publish a product file, as Robiz does, or to allow this project's requests; it will be listed according to its answer.
 
 ## Access
 

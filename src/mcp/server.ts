@@ -27,6 +27,10 @@ const BASE_INSTRUCTIONS =
   "calling an imported offer cheaper than a local one. A value of null means the provider did not say. " +
   "Currencies differ between providers (some shops price in USD) and nothing is converted yet: never rank prices in " +
   "different currencies against each other as they stand. " +
+  "extra.priceOnRequest means the shop sells that product by quote: say how many it has in stock and that a quote is needed. " +
+  "extra.priceRounded means the price is rounded to whole units and can be some percent off, which matters on cheap parts in quantity. " +
+  "extra.priceNotShown means the product is out of stock and the shop hides the figure given. " +
+  "To find the same product across shops, compare both sku and mpn: shops selling from one supplier's XML feed share stock codes, so the same code is a strong hint even when it is not a manufacturer's part number. " +
   "get_product reads one product's description and technical data. It costs the shop a page, so use it on the few " +
   "offers you are deciding between, not on every result. Shops sell the same imported module under different names " +
   "and brands: compare what is in the specs and description (size, voltage, pack quantity, contents), and say when a " +
