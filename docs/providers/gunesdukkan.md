@@ -12,6 +12,7 @@ Only the first 40 results are read, ranked by how much of the query their name a
 
 - Prices are in TL. Cards show the price with VAT and the price without it ("Vergiler Hariç"); both come from the shop.
 - A discount keeps the price before it in `extra.listPrice`.
+- An "Out Of Stock" label gives `stock: 0`, `extra.inStock: false`, and the one product page compared says "Stok: Out Of Stock". The cart button stays on the card. Without the label, `extra.inStock: true`, and the 3 pages compared say "Stok: Stokta".
 - The search page also lists product modules beside the results; only the results are read.
 
 ## Shipping

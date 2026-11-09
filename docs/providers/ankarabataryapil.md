@@ -11,7 +11,7 @@ Only the first 40 results are read, ranked by how much of the query their name a
 ## Prices and stock
 
 - Prices are in TL. Cards show the price with VAT and the price without it ("Vergiler Hariç"); both come from the shop.
-- No stock count on the cards.
+- No stock count on the cards. A "Tükendi" label gives `stock: 0`, `extra.inStock: false`. Most results carry it (61 of 70 products in two searches), the product page read shows the same label, and the cart button stays on the card. The site's banner also asks people to check stock by phone before coming to the shop ("MUTLAKA STOK SORUNUZ").
 
 ## Shipping
 

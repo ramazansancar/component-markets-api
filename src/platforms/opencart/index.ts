@@ -36,6 +36,14 @@ const plainPrice = (card: string): string | null => {
   return text ? text : null;
 };
 
+/**
+ * The labels on a card's picture, which the Journal theme writes as
+ * <span class="product-label ..."><b>Tükendi</b></span>. Only these: a card can
+ * also carry the product's description, and a menu can say "Tükendi" too.
+ */
+const labelsOf = (card: string): string[] =>
+  [...card.matchAll(/<span class="product-label\b[^"]*"[^>]*>([\s\S]*?)<\/span>/g)].map((match) => textOf(match[1]!));
+
 /** Each card's fields as found; a card missing something is still returned, so the schema can say what changed. */
 export const extractCards = (provider: string, html: string): unknown[] => {
   // Results are in the content column; product modules elsewhere on the page (Güneş Dükkan) are not results.
@@ -56,6 +64,7 @@ export const extractCards = (provider: string, html: string): unknown[] => {
     const cart = /cart\.add\('(\d+)'(?:,\s*'(\d+)')?/.exec(card);
     // LED Ürünleri: <div class="product-card-meta"><span>LEDLEN</span><b>·</b><span>LED.02017</span></div>
     const metaSpans = /<div class="product-card-meta">([\s\S]*?)<\/div>/.exec(card)?.[1]?.match(/<span>[^<]*<\/span>/g) ?? [];
+    const labels = labelsOf(card);
     return {
       name: title ? textOf(title[2]!) : null,
       url: title ? decodeEntities(title[1]!) : null,
@@ -70,7 +79,9 @@ export const extractCards = (provider: string, html: string): unknown[] => {
       productId: cart?.[1] ?? /[?&]product_id=(\d+)/.exec(title?.[1] ?? "")?.[1] ?? null,
       minimum: cart?.[2] ? Number(cart[2]) : null,
       hasCartButton: Boolean(cart),
-      outOfStock: /stokta yok|outofstock/i.test(card),
+      outOfStock: /stokta yok|outofstock/i.test(card) || labels.some((label) => /^(?:tükendi|out of stock)$/i.test(label)),
+      preOrder: labels.some((label) => /^ön sipariş$/i.test(label)),
+      freeShipping: labels.some((label) => /^ücretsiz kargo$/i.test(label)),
     };
   });
 };
@@ -100,8 +111,8 @@ export const toOpenCartOffer = (shop: OpenCartShop, card: RawOpenCartCard, fetch
   // The link repeats the search that found the product.
   url.searchParams.delete("search");
   url.searchParams.delete("limit");
-  // Without a cart button or a sold-out mark the card says nothing about stock.
-  const inStock = card.outOfStock ? false : card.hasCartButton ? true : null;
+  // Without a cart button or a sold-out mark the card says nothing about stock. Pre-order is neither in stock nor gone.
+  const inStock = card.outOfStock ? false : card.preOrder ? null : card.hasCartButton ? true : null;
   return {
     provider: shop.meta.id,
     sku: card.sku,
@@ -123,6 +134,8 @@ export const toOpenCartOffer = (shop: OpenCartShop, card: RawOpenCartCard, fetch
     extra: {
       ...(card.productId ? { productId: card.productId } : {}),
       ...(inStock === null ? {} : { inStock }),
+      ...(card.preOrder ? { stockText: "Ön sipariş" } : {}),
+      ...(card.freeShipping ? { freeShipping: true } : {}),
       ...(card.listPrice && card.listPrice.amount > card.price.amount
         ? {
             listPrice: {

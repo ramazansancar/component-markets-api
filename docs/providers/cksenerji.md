@@ -11,7 +11,8 @@ Only the first 40 results are read, ranked by how much of the query their name a
 ## Prices and stock
 
 - Prices are in TL. Cards show the price with VAT and the price without it ("Vergiler Hariç"); both come from the shop.
-- No stock count on the cards.
+- No stock count on the cards. An "Ön sipariş" (pre-order) label is passed on in `extra.stockText`, with no claim either way.
+- An "Ücretsiz Kargo" label gives `extra.freeShipping: true`: 92 of 98 products in six searches. Labelled products cost 1.621,19 TL and up, the 6 without it 979,20 TL at most. The shop's own 750 TL threshold is in `terms`; how the label relates to it is not known.
 
 ## Shipping
 

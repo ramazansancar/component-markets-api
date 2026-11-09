@@ -3,10 +3,14 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { HttpClient } from "@/core/http.js";
 import { acilkomponentProvider } from "@/providers/acilkomponent/index.js";
+import { ankarabataryapilProvider } from "@/providers/ankarabataryapil/index.js";
 import { atakaleProvider } from "@/providers/atakale/index.js";
+import { cksenerjiProvider } from "@/providers/cksenerji/index.js";
 import { faznotralgoturProvider } from "@/providers/faznotralgotur/index.js";
 import { enerjiburadaProvider } from "@/providers/enerjiburada/index.js";
+import { gunesdukkanProvider } from "@/providers/gunesdukkan/index.js";
 import { ledurunleriProvider } from "@/providers/ledurunleri/index.js";
+import { spindlemotoruProvider } from "@/providers/spindlemotoru/index.js";
 import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
@@ -118,6 +122,44 @@ describe("OpenCart platform", () => {
     assert.equal(offers.length, 2);
     for (const offer of offers) OfferSchema.parse(offer);
     assert.ok(offers.every((offer) => offer.priceBreaks[0]!.currency === "TRY" && offer.priceBreaks[0]!.unitPrice > 0));
+  });
+
+  it("takes a sold-out label over the cart button (Ankara Batarya Pil, Güneş Dükkan)", async () => {
+    const anka = shopWith(ankarabataryapilProvider, page("ankarabataryapil-search-aku.html"));
+    const { offers, warnings } = await anka.provider.search("akü", { limit: 10 });
+    assert.deepEqual(warnings, []);
+    assert.equal(offers.length, 2);
+    const soldOut = offers.find((offer) => offer.description?.includes("Ttec 12V 9Ah"))!;
+    assert.equal(soldOut.stock, 0);
+    assert.equal(soldOut.extra.inStock, false);
+    const panel = offers.find((offer) => offer.description?.includes("110 Watt Monokristal"))!;
+    assert.equal(panel.extra.inStock, true);
+
+    const gunes = shopWith(gunesdukkanProvider, page("gunesdukkan-search-inverter.html"));
+    const answer = await gunes.provider.search("inverter", { limit: 10 });
+    assert.ok(answer.offers.some((offer) => offer.extra.inStock === false && offer.stock === 0));
+    assert.ok(answer.offers.some((offer) => offer.extra.inStock === true));
+  });
+
+  it("reads free shipping from the label, not from words in the description", async () => {
+    const spindle = shopWith(spindlemotoruProvider, page("spindlemotoru-search-spindle.html"));
+    const { offers } = await spindle.provider.search("spindle", { limit: 10 });
+    assert.ok(offers.length > 0);
+    assert.ok(offers.every((offer) => offer.extra.freeShipping === true));
+
+    // This card's description says "Ücretsiz Kargo !!!"; its only label says "Tükendi".
+    const anka = shopWith(ankarabataryapilProvider, page("ankarabataryapil-search-aku.html"));
+    const answer = await anka.provider.search("akü", { limit: 10 });
+    const described = answer.offers.find((offer) => offer.description?.includes("Ttec 12V 9Ah"))!;
+    assert.equal(described.extra.freeShipping, undefined);
+  });
+
+  it("gives a pre-order as the shop's word, neither in stock nor gone (CKS Enerji)", async () => {
+    const { provider } = shopWith(cksenerjiProvider, page("cksenerji-search-inverter.html"));
+    const { offers } = await provider.search("inverter", { limit: 10 });
+    const pre = offers.find((offer) => offer.extra.stockText === "Ön sipariş")!;
+    assert.equal(pre.extra.inStock, undefined);
+    assert.equal(pre.stock, null);
   });
 
   it("reads only the content column, not product modules beside it", async () => {

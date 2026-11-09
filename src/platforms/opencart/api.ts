@@ -18,6 +18,11 @@ import { z } from "zod";
  * price-tax is read by its amount, since the label around it varies: above
  * price-new it is the price with VAT (LED Ürünleri), below it the price without
  * (core), and equal to it when price-new is already without VAT (Faz Nötr).
+ *
+ * The Journal theme adds labels on the picture, <span class="product-label ...">:
+ * "Tükendi" (Ankara Batarya Pil), "Out Of Stock" (Güneş Dükkan), "Ön sipariş" and
+ * "Ücretsiz Kargo" (CKS Enerji, Spindlemotoru). The cart button stays on a
+ * sold-out card, so the button alone does not mean in stock.
  */
 
 /** Where each product card starts. */
@@ -59,5 +64,7 @@ export const RawOpenCartCard = z.object({
   minimum: z.number().nullable(),
   hasCartButton: z.boolean(),
   outOfStock: z.boolean(),
+  preOrder: z.boolean(),
+  freeShipping: z.boolean(),
 });
 export type RawOpenCartCard = z.infer<typeof RawOpenCartCard>;

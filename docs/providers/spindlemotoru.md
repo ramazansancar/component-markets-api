@@ -11,7 +11,8 @@ Only the first 40 results are read, ranked by how much of the query their name a
 ## Prices and stock
 
 - Prices are in TL. Cards show the price with VAT and the price without it ("KDV Hariç"); both come from the shop.
-- Cards carry the brand and the maker's product code; some products are labelled "Ücretsiz Kargo" (free shipping), not read yet.
+- Cards carry the brand and the maker's product code.
+- An "Ücretsiz Kargo" (free shipping) label gives `extra.freeShipping: true`: 55 of 81 products in five searches. It goes by product, not by price: products without it go up to 9.648,63 TL, and labelled ones start at 4.305,70 TL.
 - No stock count on the cards.
 
 ## Shipping
