@@ -31,6 +31,9 @@ const BASE_INSTRUCTIONS =
   "extra.priceOnRequest means the shop sells that product by quote: say how many it has in stock and that a quote is needed. " +
   "extra.priceRounded means the price is rounded to whole units and can be some percent off, which matters on cheap parts in quantity. " +
   "extra.priceNotShown means the product is out of stock and the shop hides the figure given. " +
+  "extra.priceFrom means the price is a starting price and the product page can be higher: use get_product before relying on it. " +
+  "extra.statedStock is a figure the shop keeps but does not show its customers, and it is not known to be a count: do not quote it as how many are available. " +
+  "extra.soldOutOnCard means the search result says sold out but the product page can say otherwise: use get_product before saying either. " +
   "To find the same product across shops, compare both sku and mpn: shops selling from one supplier's XML feed share stock codes, so the same code is a strong hint even when it is not a manufacturer's part number. " +
   "get_product reads one product's description and technical data. It costs the shop a page, so use it on the few " +
   "offers you are deciding between, not on every result. Shops sell the same imported module under different names " +

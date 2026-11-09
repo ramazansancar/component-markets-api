@@ -33,6 +33,7 @@ import { entegredunyasiProvider } from "./entegredunyasi/index.js";
 import { f1depoProvider } from "./f1depo/index.js";
 import { faznotralgoturProvider } from "./faznotralgotur/index.js";
 import { filamentmarketimProvider } from "./filamentmarketim/index.js";
+import { gezegensolarProvider } from "./gezegensolar/index.js";
 import { globalenerjimarketimProvider } from "./globalenerjimarketim/index.js";
 import { gorsuelektronikProvider } from "./gorsuelektronik/index.js";
 import { grafenmarketProvider } from "./grafenmarket/index.js";
@@ -144,6 +145,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   f1depoProvider,
   faznotralgoturProvider,
   filamentmarketimProvider,
+  gezegensolarProvider,
   globalenerjimarketimProvider,
   gorsuelektronikProvider,
   grafenmarketProvider,
