@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "../core/vat.js";
+import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "@/core/vat.js";
 
 const standard = { rate: TR_STANDARD_VAT, source: "standard-rate" as const };
 

@@ -1,5 +1,5 @@
-import { createWooProvider } from "../../platforms/woocommerce/index.js";
-import type { ProviderMeta } from "../types.js";
+import { createWooProvider } from "@/platforms/woocommerce/index.js";
+import type { ProviderMeta } from "@/providers/types.js";
 
 export const meta: ProviderMeta = {
   id: "powerenerji",

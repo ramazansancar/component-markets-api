@@ -1,8 +1,8 @@
-import { ProviderApiError, ProviderSchemaError } from "../../core/errors.js";
-import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
-import { type ProductPageShape, readProductPage } from "../../providers/details.js";
-import { parseEnvelope, parseItems, schemaWarning } from "../../providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning, Vat } from "../../providers/types.js";
+import { ProviderApiError, ProviderSchemaError } from "@/core/errors.js";
+import { priceBreak, TR_STANDARD_VAT } from "@/core/vat.js";
+import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { parseEnvelope, parseItems, schemaWarning } from "@/providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning, Vat } from "@/providers/types.js";
 import {
   DEFAULT_IKAS_API_URL,
   nextDataOf,

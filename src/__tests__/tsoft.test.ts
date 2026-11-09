@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import type { ProviderSchemaError } from "../core/errors.js";
-import { HttpClient } from "../core/http.js";
-import { decodeJsString } from "../platforms/tsoft/api.js";
-import { extractProducts } from "../platforms/tsoft/index.js";
-import { direncProvider } from "../providers/direnc/index.js";
-import { eKomponentProvider } from "../providers/e-komponent/index.js";
-import { robotistanProvider } from "../providers/robotistan/index.js";
-import { OfferSchema, type ProviderModule } from "../providers/types.js";
+import type { ProviderSchemaError } from "@/core/errors.js";
+import { HttpClient } from "@/core/http.js";
+import { decodeJsString } from "@/platforms/tsoft/api.js";
+import { extractProducts } from "@/platforms/tsoft/index.js";
+import { direncProvider } from "@/providers/direnc/index.js";
+import { eKomponentProvider } from "@/providers/e-komponent/index.js";
+import { robotistanProvider } from "@/providers/robotistan/index.js";
+import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-08T10:00:00.000Z");

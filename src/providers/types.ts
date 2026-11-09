@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { HttpClient } from "../core/http.js";
+import type { HttpClient } from "@/core/http.js";
 
 /**
  * The provider contract.

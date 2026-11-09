@@ -1,9 +1,9 @@
-import { ProviderSchemaError } from "../../core/errors.js";
-import { decodeEntities } from "../../core/html.js";
-import { TR_STANDARD_VAT } from "../../core/vat.js";
-import { type ProductPageShape, readProductPage } from "../details.js";
-import { parseItems } from "../schema.js";
-import type { Offer, PriceBreak, ProviderMeta, ProviderModule, Vat } from "../types.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { decodeEntities } from "@/core/html.js";
+import { TR_STANDARD_VAT } from "@/core/vat.js";
+import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { parseItems } from "@/providers/schema.js";
+import type { Offer, PriceBreak, ProviderMeta, ProviderModule, Vat } from "@/providers/types.js";
 import { CARD_START, QUANTITY_DISCOUNTS, RawDevremarktCard, RESULT_LIST_MARKER } from "./api.js";
 
 const BASE_URL = "https://www.devremarkt.com";

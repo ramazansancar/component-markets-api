@@ -1,5 +1,5 @@
-import { createTsoftProvider } from "../../platforms/tsoft/index.js";
-import type { ProviderMeta } from "../types.js";
+import { createTsoftProvider } from "@/platforms/tsoft/index.js";
+import type { ProviderMeta } from "@/providers/types.js";
 
 export const meta: ProviderMeta = {
   id: "motorobit",

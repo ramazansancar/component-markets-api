@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ResponseCache, cacheKey } from "../core/cache.js";
-import { loadConfig } from "../core/config.js";
-import { ConfigError, ProviderApiError } from "../core/errors.js";
-import { decodeBody, HttpClient, parseRetryAfter, USER_AGENT } from "../core/http.js";
-import { providerChangeIssueUrl, REPO_URL } from "../core/project.js";
-import { Redactor } from "../core/redact.js";
+import { ResponseCache, cacheKey } from "@/core/cache.js";
+import { loadConfig } from "@/core/config.js";
+import { ConfigError, ProviderApiError } from "@/core/errors.js";
+import { decodeBody, HttpClient, parseRetryAfter, USER_AGENT } from "@/core/http.js";
+import { providerChangeIssueUrl, REPO_URL } from "@/core/project.js";
+import { Redactor } from "@/core/redact.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
 describe("HttpClient", () => {

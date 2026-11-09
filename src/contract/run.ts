@@ -1,6 +1,6 @@
-import { loadConfig } from "../core/config.js";
-import { PROVIDERS } from "../providers/registry.js";
-import { createService } from "../service/service.js";
+import { loadConfig } from "@/core/config.js";
+import { PROVIDERS } from "@/providers/registry.js";
+import { createService } from "@/service/service.js";
 
 /**
  * Live contract check: runs each configured provider's `meta.contract.query`

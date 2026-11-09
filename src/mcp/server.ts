@@ -1,10 +1,10 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { errorBody } from "../core/errors.js";
-import { REPO_URL, SERVICE_NAME } from "../core/project.js";
-import { Redactor } from "../core/redact.js";
-import { VERSION } from "../core/version.js";
-import { MAX_QUERY_LENGTH, MAX_SEARCH_LIMIT, type Service } from "../service/service.js";
+import { errorBody } from "@/core/errors.js";
+import { REPO_URL, SERVICE_NAME } from "@/core/project.js";
+import { Redactor } from "@/core/redact.js";
+import { VERSION } from "@/core/version.js";
+import { MAX_QUERY_LENGTH, MAX_SEARCH_LIMIT, type Service } from "@/service/service.js";
 import { createMcpLogger } from "./logger.js";
 
 type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean };

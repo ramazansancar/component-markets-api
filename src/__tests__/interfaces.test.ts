@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import type { Config } from "../core/config.js";
-import { createApp } from "../http/app.js";
-import { createService, type ProviderInfo, type SearchResult } from "../service/service.js";
+import type { Config } from "@/core/config.js";
+import { createApp } from "@/http/app.js";
+import { createService, type ProviderInfo, type SearchResult } from "@/service/service.js";
 import { configFor, fakeFetch, fakeModule, metaFor, offerFor } from "./helpers.js";
 
 type ErrorResponse = { error: { code: string } };

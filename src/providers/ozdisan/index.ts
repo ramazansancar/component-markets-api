@@ -1,7 +1,7 @@
-import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
-import { readProductPage } from "../details.js";
-import { parseEnvelope, parseItems } from "../schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../types.js";
+import { priceBreak, TR_STANDARD_VAT } from "@/core/vat.js";
+import { readProductPage } from "@/providers/details.js";
+import { parseEnvelope, parseItems } from "@/providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "@/providers/types.js";
 import { type RawCategoryNode, RawCategorySearch, RawListResponse, RawVariant } from "./api.js";
 
 export const meta: ProviderMeta = {

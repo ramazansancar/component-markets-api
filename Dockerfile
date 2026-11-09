@@ -25,6 +25,8 @@ RUN npm install -g "$(node -p "require('./package.json').packageManager")" \
 FROM deps AS source
 
 COPY tsconfig.json tsconfig.test.json biome.json ./
+# Turns the "@/" imports into relative ones after the build.
+COPY scripts ./scripts
 # Provider docs: the tests check every registered provider has one.
 COPY docs/providers ./docs/providers
 # The README lists every provider; a test checks it against the registry.

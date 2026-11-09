@@ -1,10 +1,10 @@
-import { ResponseCache, cacheKey } from "../core/cache.js";
-import type { Config } from "../core/config.js";
-import { type ErrorBody, errorBody, NotSupportedError, ProviderSchemaError, ValidationError } from "../core/errors.js";
-import { HttpClient } from "../core/http.js";
-import { Redactor } from "../core/redact.js";
-import { hostIntervalsOf, PROVIDERS } from "../providers/registry.js";
-import { checkOffers, schemaWarning } from "../providers/schema.js";
+import { ResponseCache, cacheKey } from "@/core/cache.js";
+import type { Config } from "@/core/config.js";
+import { type ErrorBody, errorBody, NotSupportedError, ProviderSchemaError, ValidationError } from "@/core/errors.js";
+import { HttpClient } from "@/core/http.js";
+import { Redactor } from "@/core/redact.js";
+import { hostIntervalsOf, PROVIDERS } from "@/providers/registry.js";
+import { checkOffers, schemaWarning } from "@/providers/schema.js";
 import {
   type Offer,
   type ProductDetails,
@@ -15,7 +15,7 @@ import {
   type ProviderModule,
   type ProviderWarning,
   type ShopTerms,
-} from "../providers/types.js";
+} from "@/providers/types.js";
 import { createIssueReporter } from "./issues.js";
 
 export const DEFAULT_SEARCH_LIMIT = 10;

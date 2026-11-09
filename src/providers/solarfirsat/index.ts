@@ -1,5 +1,5 @@
-import { createPlatinProvider } from "../../platforms/platinmarket/index.js";
-import type { ProviderMeta } from "../types.js";
+import { createPlatinProvider } from "@/platforms/platinmarket/index.js";
+import type { ProviderMeta } from "@/providers/types.js";
 
 export const meta: ProviderMeta = {
   id: "solarfirsat",

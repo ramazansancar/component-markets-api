@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import type { Config } from "../core/config.js";
-import type { Offer, Provider, ProviderAnswer, ProviderMeta, ProviderModule } from "../providers/types.js";
+import type { Config } from "@/core/config.js";
+import type { Offer, Provider, ProviderAnswer, ProviderMeta, ProviderModule } from "@/providers/types.js";
 
 export const configFor = (overrides: Partial<Config> = {}): Config => ({
   host: "127.0.0.1",

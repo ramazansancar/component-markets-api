@@ -1,8 +1,8 @@
-import { rankByQuery } from "../../core/rank.js";
-import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "../../core/vat.js";
-import { type ProductPageShape, readProductPage } from "../../providers/details.js";
-import { parseEnvelope, parseItems } from "../../providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
+import { rankByQuery } from "@/core/rank.js";
+import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "@/core/vat.js";
+import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { parseEnvelope, parseItems } from "@/providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
 import { INSTANT_SEARCH_PATH, RawInstantSearch, RawNopProduct } from "./api.js";
 
 export interface NopShop {

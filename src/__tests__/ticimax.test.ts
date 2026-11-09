@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { HttpClient } from "../core/http.js";
-import { ankaOnlineProvider } from "../providers/anka-online/index.js";
-import { e2onlinemarketProvider } from "../providers/e2onlinemarket/index.js";
-import { karakoydepoProvider } from "../providers/karakoydepo/index.js";
-import { merterelektronikProvider } from "../providers/merterelektronik/index.js";
-import { tlsrobotikProvider } from "../providers/tlsrobotik/index.js";
-import { OfferSchema, type ProviderModule } from "../providers/types.js";
+import { HttpClient } from "@/core/http.js";
+import { ankaOnlineProvider } from "@/providers/anka-online/index.js";
+import { e2onlinemarketProvider } from "@/providers/e2onlinemarket/index.js";
+import { karakoydepoProvider } from "@/providers/karakoydepo/index.js";
+import { merterelektronikProvider } from "@/providers/merterelektronik/index.js";
+import { tlsrobotikProvider } from "@/providers/tlsrobotik/index.js";
+import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-09T10:00:00.000Z");

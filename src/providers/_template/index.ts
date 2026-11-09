@@ -1,6 +1,6 @@
-import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
-import { parseEnvelope, parseItems } from "../schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../types.js";
+import { priceBreak, TR_STANDARD_VAT } from "@/core/vat.js";
+import { parseEnvelope, parseItems } from "@/providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "@/providers/types.js";
 import { RawProduct, RawSearchResponse } from "./api.js";
 
 /**
@@ -9,7 +9,7 @@ import { RawProduct, RawSearchResponse } from "./api.js";
  *   1. Copy this folder to src/providers/<id>/ and fill in `meta`.
  *   2. Describe the raw response in api.ts (only the fields you read).
  *   3. Map raw → Offer in `toOffer`. Unknown values are null, never left out.
- *   4. Add the module to PROVIDERS in ../registry.ts.
+ *   4. Add the module to PROVIDERS in src/providers/registry.ts.
  *   5. Save real responses under src/__tests__/fixtures/<id>/ (strip anything
  *      personal) and test the mapping against them.
  *   6. Write docs/providers/<id>.md: access, limits, keys, price basis, with

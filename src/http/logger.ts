@@ -1,7 +1,7 @@
 import { type NetworkInterfaceInfo, networkInterfaces } from "node:os";
 import { getConnInfo } from "@hono/node-server/conninfo";
 import type { Context, Next } from "hono";
-import type { Config, LogLevel } from "../core/config.js";
+import type { Config, LogLevel } from "@/core/config.js";
 
 const RANK: Record<LogLevel, number> = {
   silent: 0,

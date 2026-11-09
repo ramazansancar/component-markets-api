@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { AppError } from "../core/errors.js";
-import { REPO_SLUG } from "../core/project.js";
-import { Redactor } from "../core/redact.js";
-import { createIssueReporter } from "../service/issues.js";
+import type { AppError } from "@/core/errors.js";
+import { REPO_SLUG } from "@/core/project.js";
+import { Redactor } from "@/core/redact.js";
+import { createIssueReporter } from "@/service/issues.js";
 import { configFor, fakeFetch } from "./helpers.js";
 
 const report = { provider: "ozdisan", subject: "search item", issues: ["[].price: expected number, received string"] };

@@ -1,11 +1,11 @@
-import { foldBrand, isNoBrand } from "../../core/brand.js";
-import { ProviderApiError, ProviderSchemaError } from "../../core/errors.js";
-import { REPO_URL, SERVICE_NAME } from "../../core/project.js";
-import { rankByQuery } from "../../core/rank.js";
-import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
-import { detailsFromPage, type ProductPageShape } from "../details.js";
-import { parseEnvelope, parseItems } from "../schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "../types.js";
+import { foldBrand, isNoBrand } from "@/core/brand.js";
+import { ProviderApiError, ProviderSchemaError } from "@/core/errors.js";
+import { REPO_URL, SERVICE_NAME } from "@/core/project.js";
+import { rankByQuery } from "@/core/rank.js";
+import { priceBreak, TR_STANDARD_VAT } from "@/core/vat.js";
+import { detailsFromPage, type ProductPageShape } from "@/providers/details.js";
+import { parseEnvelope, parseItems } from "@/providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "@/providers/types.js";
 import { FEED_URL, RawRobizFeed, RawRobizProduct } from "./api.js";
 
 export const meta: ProviderMeta = {

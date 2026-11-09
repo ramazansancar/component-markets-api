@@ -1,4 +1,4 @@
-import type { Config } from "../core/config.js";
+import type { Config } from "@/core/config.js";
 
 const RANK = { silent: 0, error: 1, info: 2, debug: 3 } as const;
 

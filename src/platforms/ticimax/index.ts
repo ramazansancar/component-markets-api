@@ -1,10 +1,10 @@
-import { isNoBrand } from "../../core/brand.js";
-import { ProviderApiError } from "../../core/errors.js";
-import { rankByQuery } from "../../core/rank.js";
-import { UNKNOWN_VAT } from "../../core/vat.js";
-import { type ProductPageShape, readProductPage } from "../../providers/details.js";
-import { parseEnvelope, parseItems } from "../../providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
+import { isNoBrand } from "@/core/brand.js";
+import { ProviderApiError } from "@/core/errors.js";
+import { rankByQuery } from "@/core/rank.js";
+import { UNKNOWN_VAT } from "@/core/vat.js";
+import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { parseEnvelope, parseItems } from "@/providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
 import { RawTicimaxList, RawTicimaxProduct, searchFilter, searchPaging } from "./api.js";
 
 export interface TicimaxShop {

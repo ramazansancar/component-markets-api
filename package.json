@@ -11,7 +11,7 @@
     ".env.example"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/resolve-aliases.mjs",
     "start": "node --env-file-if-exists=.env dist/main.js",
     "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
     "mcp": "node --env-file-if-exists=.env dist/mcp/stdio.js",

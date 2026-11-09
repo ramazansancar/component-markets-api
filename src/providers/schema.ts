@@ -1,6 +1,6 @@
 import type { z } from "zod";
-import { ProviderSchemaError } from "../core/errors.js";
-import { providerChangeIssueUrl } from "../core/project.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { providerChangeIssueUrl } from "@/core/project.js";
 import { type Offer, OfferSchema, type ProviderWarning } from "./types.js";
 
 /**

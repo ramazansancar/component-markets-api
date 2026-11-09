@@ -1,5 +1,5 @@
-import { createNopProvider } from "../../platforms/nopcommerce/index.js";
-import type { ProviderMeta } from "../types.js";
+import { createNopProvider } from "@/platforms/nopcommerce/index.js";
+import type { ProviderMeta } from "@/providers/types.js";
 
 export const meta: ProviderMeta = {
   id: "solaravm",

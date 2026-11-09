@@ -1,5 +1,5 @@
-import { createTicimaxProvider } from "../../platforms/ticimax/index.js";
-import type { ProviderMeta } from "../types.js";
+import { createTicimaxProvider } from "@/platforms/ticimax/index.js";
+import type { ProviderMeta } from "@/providers/types.js";
 
 export const meta: ProviderMeta = {
   id: "tlsrobotik",

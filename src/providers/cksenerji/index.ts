@@ -1,5 +1,5 @@
-import { createOpenCartProvider } from "../../platforms/opencart/index.js";
-import type { ProviderMeta } from "../types.js";
+import { createOpenCartProvider } from "@/platforms/opencart/index.js";
+import type { ProviderMeta } from "@/providers/types.js";
 
 export const meta: ProviderMeta = {
   id: "cksenerji",

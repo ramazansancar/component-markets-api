@@ -1,9 +1,9 @@
-import type { Config } from "../core/config.js";
-import { AppError, ValidationError } from "../core/errors.js";
-import { HttpClient } from "../core/http.js";
-import { PROVIDER_CHANGE_LABEL, providerChangeIssueTitle, providerChangeIssueUrl, REPO_SLUG, REPO_URL } from "../core/project.js";
-import type { Redactor } from "../core/redact.js";
-import { VERSION } from "../core/version.js";
+import type { Config } from "@/core/config.js";
+import { AppError, ValidationError } from "@/core/errors.js";
+import { HttpClient } from "@/core/http.js";
+import { PROVIDER_CHANGE_LABEL, providerChangeIssueTitle, providerChangeIssueUrl, REPO_SLUG, REPO_URL } from "@/core/project.js";
+import type { Redactor } from "@/core/redact.js";
+import { VERSION } from "@/core/version.js";
 
 const GITHUB_API = "https://api.github.com";
 const MAX_NOTE = 2000;

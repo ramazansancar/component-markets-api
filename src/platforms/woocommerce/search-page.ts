@@ -1,11 +1,11 @@
-import { isNoBrand } from "../../core/brand.js";
-import { ProviderSchemaError } from "../../core/errors.js";
-import { decodeEntities } from "../../core/html.js";
-import { rankByQuery } from "../../core/rank.js";
-import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "../../core/vat.js";
-import { detailsFromPage, type ProductPageShape } from "../../providers/details.js";
-import { parseItems } from "../../providers/schema.js";
-import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
+import { isNoBrand } from "@/core/brand.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { decodeEntities } from "@/core/html.js";
+import { rankByQuery } from "@/core/rank.js";
+import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "@/core/vat.js";
+import { detailsFromPage, type ProductPageShape } from "@/providers/details.js";
+import { parseItems } from "@/providers/schema.js";
+import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
 import { RawWooCard, RawWooVariation } from "./api.js";
 
 /**

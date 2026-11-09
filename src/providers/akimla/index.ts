@@ -1,5 +1,5 @@
-import { createQukasoftProvider } from "../../platforms/qukasoft/index.js";
-import type { ProviderMeta } from "../types.js";
+import { createQukasoftProvider } from "@/platforms/qukasoft/index.js";
+import type { ProviderMeta } from "@/providers/types.js";
 
 export const meta: ProviderMeta = {
   id: "akimla",

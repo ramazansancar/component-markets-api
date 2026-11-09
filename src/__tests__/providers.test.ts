@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { z } from "zod";
-import type { ProviderSchemaError } from "../core/errors.js";
-import { HttpClient } from "../core/http.js";
-import { templateProvider } from "../providers/_template/index.js";
-import { PROVIDERS } from "../providers/registry.js";
-import { checkOffers, parseEnvelope, parseItems } from "../providers/schema.js";
-import { OfferSchema, ProviderMetaSchema } from "../providers/types.js";
+import type { ProviderSchemaError } from "@/core/errors.js";
+import { HttpClient } from "@/core/http.js";
+import { templateProvider } from "@/providers/_template/index.js";
+import { PROVIDERS } from "@/providers/registry.js";
+import { checkOffers, parseEnvelope, parseItems } from "@/providers/schema.js";
+import { OfferSchema, ProviderMetaSchema } from "@/providers/types.js";
 import { fakeFetch, fixture, noSleep, offerFor } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-08T10:00:00.000Z");

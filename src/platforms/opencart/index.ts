@@ -1,11 +1,11 @@
-import { isNoBrand } from "../../core/brand.js";
-import { ProviderSchemaError } from "../../core/errors.js";
-import { decodeEntities } from "../../core/html.js";
-import { rankByQuery } from "../../core/rank.js";
-import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
-import { type ProductPageShape, readProductPage } from "../../providers/details.js";
-import { parseItems } from "../../providers/schema.js";
-import type { Offer, PriceBasis, PriceBreak, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
+import { isNoBrand } from "@/core/brand.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { decodeEntities } from "@/core/html.js";
+import { rankByQuery } from "@/core/rank.js";
+import { priceBreak, TR_STANDARD_VAT } from "@/core/vat.js";
+import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { parseItems } from "@/providers/schema.js";
+import type { Offer, PriceBasis, PriceBreak, ProviderContext, ProviderMeta, ProviderModule, Vat } from "@/providers/types.js";
 import { CARD_START, RawOpenCartCard, SEARCH_ROUTE, SHOWING_RESULTS } from "./api.js";
 
 export interface OpenCartShop {

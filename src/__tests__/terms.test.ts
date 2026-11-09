@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { HttpClient } from "../core/http.js";
-import { PROVIDERS } from "../providers/registry.js";
-import { ProviderMetaSchema, type ProviderModule } from "../providers/types.js";
-import { createService } from "../service/service.js";
+import { HttpClient } from "@/core/http.js";
+import { PROVIDERS } from "@/providers/registry.js";
+import { ProviderMetaSchema, type ProviderModule } from "@/providers/types.js";
+import { createService } from "@/service/service.js";
 import { configFor, noSleep } from "./helpers.js";
 
 const shop = (terms?: ProviderModule["meta"]["terms"]): ProviderModule => {

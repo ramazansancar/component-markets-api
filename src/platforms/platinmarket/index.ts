@@ -1,9 +1,9 @@
-import { ProviderSchemaError } from "../../core/errors.js";
-import { decodeEntities } from "../../core/html.js";
-import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
-import { type ProductPageShape, readProductPage } from "../../providers/details.js";
-import { parseItems } from "../../providers/schema.js";
-import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { decodeEntities } from "@/core/html.js";
+import { priceBreak, TR_STANDARD_VAT } from "@/core/vat.js";
+import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { parseItems } from "@/providers/schema.js";
+import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule, Vat } from "@/providers/types.js";
 import { CARD_STARTS, RawPlatinCard, RawPlatinProduct, RESULT_LIST_MARKER } from "./api.js";
 
 export interface PlatinShop {

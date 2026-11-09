@@ -1,10 +1,10 @@
-import { ProviderSchemaError } from "../../core/errors.js";
-import { decodeEntities } from "../../core/html.js";
-import { rankByQuery } from "../../core/rank.js";
-import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "../../core/vat.js";
-import { type ProductPageShape, readProductPage } from "../../providers/details.js";
-import { parseItems } from "../../providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { decodeEntities } from "@/core/html.js";
+import { rankByQuery } from "@/core/rank.js";
+import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "@/core/vat.js";
+import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { parseItems } from "@/providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
 import { CARD_START, PLATFORM_MARK, RawQukasoftCard } from "./api.js";
 
 export interface QukasoftShop {

@@ -1,7 +1,7 @@
-import { ProviderSchemaError } from "../../core/errors.js";
-import { type ProductPageShape, readProductPage } from "../../providers/details.js";
-import { parseItems } from "../../providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { parseItems } from "@/providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
 import { decodeJsString, PRODUCT_DATA_MARKER, PRODUCT_DATA_PUSH, RawTsoftProduct, TSOFT_UNCOUNTED_STOCK } from "./api.js";
 
 export interface TsoftShop {

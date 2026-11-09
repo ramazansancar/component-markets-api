@@ -1,4 +1,4 @@
-import type { PriceBasis, PriceBreak, Vat } from "../providers/types.js";
+import type { PriceBasis, PriceBreak, Vat } from "@/providers/types.js";
 
 /**
  * Standard VAT (KDV) rate in Turkey: 20 percent since 2023-07-10, the rate

@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { HttpClient } from "../core/http.js";
-import { domirobotProvider } from "../providers/domirobot/index.js";
-import { enerjipaneliProvider } from "../providers/enerjipaneli/index.js";
-import { komponentciProvider } from "../providers/komponentci/index.js";
-import { OfferSchema, type ProviderModule } from "../providers/types.js";
+import { HttpClient } from "@/core/http.js";
+import { domirobotProvider } from "@/providers/domirobot/index.js";
+import { enerjipaneliProvider } from "@/providers/enerjipaneli/index.js";
+import { komponentciProvider } from "@/providers/komponentci/index.js";
+import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-08T10:00:00.000Z");

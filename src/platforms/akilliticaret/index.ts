@@ -1,10 +1,10 @@
-import { isNoBrand } from "../../core/brand.js";
-import { ProviderSchemaError } from "../../core/errors.js";
-import { flightPayload, flightText, flightValue } from "../../core/next-flight.js";
-import { rankByQuery } from "../../core/rank.js";
-import { detailsFromPage, type ProductPageShape } from "../../providers/details.js";
-import { parseItems } from "../../providers/schema.js";
-import type { Offer, OtherCurrencyPrice, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
+import { isNoBrand } from "@/core/brand.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { flightPayload, flightText, flightValue } from "@/core/next-flight.js";
+import { rankByQuery } from "@/core/rank.js";
+import { detailsFromPage, type ProductPageShape } from "@/providers/details.js";
+import { parseItems } from "@/providers/schema.js";
+import type { Offer, OtherCurrencyPrice, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
 import { RawAkilliProduct } from "./api.js";
 
 export interface AkilliShop {

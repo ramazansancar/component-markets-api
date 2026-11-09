@@ -1,5 +1,5 @@
-import { createIdeasoftProvider } from "../../platforms/ideasoft/index.js";
-import type { ProviderMeta } from "../types.js";
+import { createIdeasoftProvider } from "@/platforms/ideasoft/index.js";
+import type { ProviderMeta } from "@/providers/types.js";
 
 export const meta: ProviderMeta = {
   id: "ulutaselektronik",

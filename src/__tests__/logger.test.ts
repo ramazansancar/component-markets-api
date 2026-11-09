@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import type { NetworkInterfaceInfo } from "node:os";
 import { describe, it } from "node:test";
 import { Hono } from "hono";
-import { accessLog, isHealthProbe, ownAddresses } from "../http/logger.js";
+import { accessLog, isHealthProbe, ownAddresses } from "@/http/logger.js";
 import { configFor } from "./helpers.js";
 
 const iface = (address: string, internal = false): NetworkInterfaceInfo =>

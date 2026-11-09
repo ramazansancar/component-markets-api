@@ -1,10 +1,10 @@
-import { isNoBrand } from "../../core/brand.js";
-import { ProviderSchemaError } from "../../core/errors.js";
-import { flightPayload, flightValue } from "../../core/next-flight.js";
-import { rankByQuery } from "../../core/rank.js";
-import { detailsFromPage, type ProductPageShape } from "../details.js";
-import { parseItems } from "../schema.js";
-import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "../types.js";
+import { isNoBrand } from "@/core/brand.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { flightPayload, flightValue } from "@/core/next-flight.js";
+import { rankByQuery } from "@/core/rank.js";
+import { detailsFromPage, type ProductPageShape } from "@/providers/details.js";
+import { parseItems } from "@/providers/schema.js";
+import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "@/providers/types.js";
 import { RawRadikalProduct } from "./api.js";
 
 export const meta: ProviderMeta = {

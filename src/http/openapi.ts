@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { REPO_URL, SERVICE_NAME } from "../core/project.js";
-import { OfferSchema } from "../providers/types.js";
-import { DEFAULT_SEARCH_LIMIT, MAX_QUERY_LENGTH, MAX_SEARCH_LIMIT } from "../service/service.js";
+import { REPO_URL, SERVICE_NAME } from "@/core/project.js";
+import { OfferSchema } from "@/providers/types.js";
+import { DEFAULT_SEARCH_LIMIT, MAX_QUERY_LENGTH, MAX_SEARCH_LIMIT } from "@/service/service.js";
 
 const error = {
   type: "object",

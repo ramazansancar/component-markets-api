@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { PROVIDERS } from "../providers/registry.js";
+import { PROVIDERS } from "@/providers/registry.js";
 
 const readme = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
 

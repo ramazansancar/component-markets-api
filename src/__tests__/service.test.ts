@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ProviderApiError, ProviderSchemaError, ValidationError } from "../core/errors.js";
-import type { ProviderWarning } from "../providers/types.js";
-import { createService } from "../service/service.js";
+import { ProviderApiError, ProviderSchemaError, ValidationError } from "@/core/errors.js";
+import type { ProviderWarning } from "@/providers/types.js";
+import { createService } from "@/service/service.js";
 import { configFor, fakeModule, metaFor, offerFor } from "./helpers.js";
 
 const keyed = metaFor("keyed", { env: [{ name: "KEYED_API_KEY", secret: true, description: "key" }], access: "official-api" });

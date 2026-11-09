@@ -1,6 +1,6 @@
-import { foldBrand, isNoBrand } from "../core/brand.js";
-import { ProviderSchemaError } from "../core/errors.js";
-import type { HttpClient } from "../core/http.js";
+import { foldBrand, isNoBrand } from "@/core/brand.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import type { HttpClient } from "@/core/http.js";
 import {
   type ElementMatch,
   elementMatching,
@@ -10,7 +10,7 @@ import {
   specsFromText,
   type Spec,
   structuredProduct,
-} from "../core/product-page.js";
+} from "@/core/product-page.js";
 import type { ProductAnswer, ProductDetails, ProviderMeta } from "./types.js";
 
 /** Long enough for a datasheet's worth of text, short enough for one tool result. */

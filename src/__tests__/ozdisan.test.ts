@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { ProviderSchemaError } from "../core/errors.js";
-import { HttpClient } from "../core/http.js";
-import { datasheetUrl, leafCategories, ozdisanProvider } from "../providers/ozdisan/index.js";
-import { OfferSchema } from "../providers/types.js";
+import type { ProviderSchemaError } from "@/core/errors.js";
+import { HttpClient } from "@/core/http.js";
+import { datasheetUrl, leafCategories, ozdisanProvider } from "@/providers/ozdisan/index.js";
+import { OfferSchema } from "@/providers/types.js";
 import { fakeFetch, fixture, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-08T10:00:00.000Z");

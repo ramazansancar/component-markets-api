@@ -1,7 +1,7 @@
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { loadConfig } from "../core/config.js";
-import { PROVIDERS } from "../providers/registry.js";
-import { createService } from "../service/service.js";
+import { loadConfig } from "@/core/config.js";
+import { PROVIDERS } from "@/providers/registry.js";
+import { createService } from "@/service/service.js";
 import { createMcpServer } from "./server.js";
 
 /**

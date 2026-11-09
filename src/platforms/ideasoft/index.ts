@@ -1,8 +1,8 @@
-import { isNoBrand } from "../../core/brand.js";
-import { rankByQuery } from "../../core/rank.js";
-import { type ProductPageShape, readProductPage } from "../../providers/details.js";
-import { parseEnvelope, parseItems } from "../../providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "../../providers/types.js";
+import { isNoBrand } from "@/core/brand.js";
+import { rankByQuery } from "@/core/rank.js";
+import { type ProductPageShape, readProductPage } from "@/providers/details.js";
+import { parseEnvelope, parseItems } from "@/providers/schema.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "@/providers/types.js";
 import { objectLiteralToJson, pageParamsLiteral, RawCatalogProduct, RawCatalogSearch, RawPageProduct } from "./api.js";
 
 export interface IdeasoftShop {

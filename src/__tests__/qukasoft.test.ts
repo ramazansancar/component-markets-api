@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { HttpClient } from "../core/http.js";
-import { akimlaProvider } from "../providers/akimla/index.js";
-import { alpgenroboticsProvider } from "../providers/alpgenrobotics/index.js";
-import { OfferSchema, ProductDetailsSchema, type ProviderModule } from "../providers/types.js";
+import { HttpClient } from "@/core/http.js";
+import { akimlaProvider } from "@/providers/akimla/index.js";
+import { alpgenroboticsProvider } from "@/providers/alpgenrobotics/index.js";
+import { OfferSchema, ProductDetailsSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-09T10:00:00.000Z");

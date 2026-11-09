@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
-import { HttpClient } from "../core/http.js";
-import { rankByQuery } from "../core/rank.js";
-import { objectLiteralToJson, pageParamsLiteral } from "../platforms/ideasoft/api.js";
-import { extractPageProduct } from "../platforms/ideasoft/index.js";
-import { hatfonelektronikProvider } from "../providers/hatfonelektronik/index.js";
-import { kartalotomasyonProvider } from "../providers/kartalotomasyon/index.js";
-import { komponentstoreProvider } from "../providers/komponentstore/index.js";
-import { robotzadeProvider } from "../providers/robotzade/index.js";
-import { OfferSchema, type ProviderModule } from "../providers/types.js";
+import { HttpClient } from "@/core/http.js";
+import { rankByQuery } from "@/core/rank.js";
+import { objectLiteralToJson, pageParamsLiteral } from "@/platforms/ideasoft/api.js";
+import { extractPageProduct } from "@/platforms/ideasoft/index.js";
+import { hatfonelektronikProvider } from "@/providers/hatfonelektronik/index.js";
+import { kartalotomasyonProvider } from "@/providers/kartalotomasyon/index.js";
+import { komponentstoreProvider } from "@/providers/komponentstore/index.js";
+import { robotzadeProvider } from "@/providers/robotzade/index.js";
+import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-08T10:00:00.000Z");

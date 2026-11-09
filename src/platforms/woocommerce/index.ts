@@ -1,11 +1,11 @@
-import { foldBrand, isNoBrand } from "../../core/brand.js";
-import { ProviderApiError } from "../../core/errors.js";
-import { decodeEntities } from "../../core/html.js";
-import { firstPdfLink, htmlToText, specsFromText } from "../../core/product-page.js";
-import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "../../core/vat.js";
-import { separateSpecs } from "../../providers/details.js";
-import { parseEnvelope, parseItems } from "../../providers/schema.js";
-import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
+import { foldBrand, isNoBrand } from "@/core/brand.js";
+import { ProviderApiError } from "@/core/errors.js";
+import { decodeEntities } from "@/core/html.js";
+import { firstPdfLink, htmlToText, specsFromText } from "@/core/product-page.js";
+import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "@/core/vat.js";
+import { separateSpecs } from "@/providers/details.js";
+import { parseEnvelope, parseItems } from "@/providers/schema.js";
+import type { Offer, ProductDetails, ProviderContext, ProviderMeta, ProviderModule, Vat } from "@/providers/types.js";
 import { RawProductList, RawWooDetails, RawWooProduct, STORE_API_PATH, WOO_UNCOUNTED_MAXIMUM } from "./api.js";
 
 export interface WooShop {

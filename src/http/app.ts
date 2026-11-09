@@ -2,12 +2,12 @@ import { hostname } from "node:os";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { Hono } from "hono";
 import type { Context, Next } from "hono";
-import { errorBody, errorStatus, ValidationError } from "../core/errors.js";
-import { SERVICE_NAME } from "../core/project.js";
-import { Redactor } from "../core/redact.js";
-import { VERSION } from "../core/version.js";
-import { createMcpServer } from "../mcp/server.js";
-import type { Service } from "../service/service.js";
+import { errorBody, errorStatus, ValidationError } from "@/core/errors.js";
+import { SERVICE_NAME } from "@/core/project.js";
+import { Redactor } from "@/core/redact.js";
+import { VERSION } from "@/core/version.js";
+import { createMcpServer } from "@/mcp/server.js";
+import type { Service } from "@/service/service.js";
 import { accessLog } from "./logger.js";
 import { buildOpenApiDocument } from "./openapi.js";
 
