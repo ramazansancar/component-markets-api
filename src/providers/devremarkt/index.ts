@@ -20,6 +20,12 @@ export const meta: ProviderMeta = {
   // Search cards show prices without VAT; product pages show the same price with 20 % VAT added.
   priceBasis: { vat: "excluded", duties: "n/a" },
   capabilities: { search: "yes", details: "yes" },
+  terms: {
+    freeShippingFrom: { amount: 1500, currency: "TRY" },
+    flatShippingFee: null,
+    source: "https://www.devremarkt.com",
+    checkedAt: "2026-11-08",
+  },
   docs: "docs/providers/devremarkt.md",
   contract: { query: "arduino" },
 };

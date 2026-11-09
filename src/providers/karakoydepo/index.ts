@@ -13,6 +13,12 @@ export const meta: ProviderMeta = {
   // How the shop shows its prices; each offer states its own, since the platform sets it per product.
   priceBasis: { vat: "included", duties: "n/a" },
   capabilities: { search: "yes" },
+  terms: {
+    freeShippingFrom: { amount: 4000, currency: "TRY" },
+    flatShippingFee: null,
+    source: "https://www.karakoydepo.com",
+    checkedAt: "2026-11-09",
+  },
   docs: "docs/providers/karakoydepo.md",
   contract: { query: "sensör" },
 };

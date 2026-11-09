@@ -13,6 +13,12 @@ export const meta: ProviderMeta = {
   // Prices are without VAT: the cart adds it as a line of its own.
   priceBasis: { vat: "excluded", duties: "n/a" },
   capabilities: { search: "yes" },
+  terms: {
+    freeShippingFrom: null,
+    flatShippingFee: { amount: 275, currency: "TRY" },
+    source: "https://robotelektronik.com",
+    checkedAt: "2026-11-09",
+  },
   docs: "docs/providers/robotelektronik.md",
   contract: { query: "arduino" },
 };

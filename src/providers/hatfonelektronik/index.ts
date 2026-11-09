@@ -13,6 +13,12 @@ export const meta: ProviderMeta = {
   // Prices are read without VAT (priceWithCurrency - discountWithCurrency); the price with VAT comes from the shop as well.
   priceBasis: { vat: "excluded", duties: "n/a" },
   capabilities: { search: "yes" },
+  terms: {
+    freeShippingFrom: { amount: 2500, currency: "TRY" },
+    flatShippingFee: null,
+    source: "https://www.hatfon.com",
+    checkedAt: "2026-11-08",
+  },
   docs: "docs/providers/hatfonelektronik.md",
   contract: { query: "sensör" },
 };

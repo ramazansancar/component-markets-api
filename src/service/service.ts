@@ -14,6 +14,7 @@ import {
   type ProviderMeta,
   type ProviderModule,
   type ProviderWarning,
+  type ShopTerms,
 } from "../providers/types.js";
 import { createIssueReporter } from "./issues.js";
 
@@ -34,7 +35,7 @@ export interface ProviderInfo extends Omit<ProviderMeta, "env" | "contract"> {
 }
 
 export type ProviderResult =
-  | { provider: string; ok: true; cached: boolean; offers: Offer[] }
+  | { provider: string; ok: true; cached: boolean; offers: Offer[]; terms?: ShopTerms }
   | { provider: string; ok: false; error: ErrorBody };
 
 export interface SkippedProvider {
@@ -222,7 +223,14 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
       const provider = chosen[index]!.meta.id;
       if (outcome.status === "fulfilled") {
         warnings.push(...outcome.value.warnings);
-        return { provider, ok: true, cached: outcome.value.cached, offers: outcome.value.offers.slice(0, limit) };
+        const { terms } = chosen[index]!.meta;
+        return {
+          provider,
+          ok: true,
+          cached: outcome.value.cached,
+          offers: outcome.value.offers.slice(0, limit),
+          ...(terms ? { terms } : {}),
+        };
       }
       const error = outcome.reason;
       if (error instanceof ProviderSchemaError) {

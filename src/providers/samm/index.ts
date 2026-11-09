@@ -13,6 +13,12 @@ export const meta: ProviderMeta = {
   // ikas shows prices with VAT; the price without VAT is worked out at the standard rate.
   priceBasis: { vat: "included", duties: "n/a" },
   capabilities: { search: "yes" },
+  terms: {
+    freeShippingFrom: { amount: 1500, currency: "TRY" },
+    flatShippingFee: null,
+    source: "https://market.samm.com",
+    checkedAt: "2026-11-08",
+  },
   docs: "docs/providers/samm.md",
   contract: { query: "raspberry pi" },
 };

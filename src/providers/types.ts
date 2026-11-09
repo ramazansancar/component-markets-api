@@ -115,6 +115,23 @@ export const ProductDetailsSchema = z.object({
 });
 export type ProductDetails = z.infer<typeof ProductDetailsSchema>;
 
+const moneyAmount = z.object({ amount: z.number().nonnegative(), currency: currencyCode });
+
+/**
+ * What a shop charges beyond its prices, as it states it: changes without
+ * notice, so it carries where it was seen and when.
+ */
+export const ShopTermsSchema = z.object({
+  /** Shipping is free from this cart total. */
+  freeShippingFrom: moneyAmount.nullable(),
+  /** The same shipping fee whatever the destination. */
+  flatShippingFee: moneyAmount.nullable(),
+  /** Where it says so. */
+  source: z.url(),
+  checkedAt: z.iso.date(),
+});
+export type ShopTerms = z.infer<typeof ShopTermsSchema>;
+
 export const PROVIDER_KINDS = ["distributor", "maker-shop", "marketplace", "aggregator"] as const;
 export const PROVIDER_ACCESS = ["official-api", "public-endpoints", "scrape"] as const;
 export const CAPABILITIES = ["search", "byMpn", "bySku", "details"] as const;
@@ -146,6 +163,8 @@ export const ProviderMetaSchema = z.object({
    * by the platform adapter; absent for a provider with its own software.
    */
   platform: z.string().min(1).optional(),
+  /** Absent when not looked up. */
+  terms: ShopTermsSchema.optional(),
   /** docs/providers/<id>.md */
   docs: z.string().regex(/^docs\/providers\/[a-z0-9-]+\.md$/),
   /**
