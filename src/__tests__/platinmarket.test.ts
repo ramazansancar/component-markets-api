@@ -86,6 +86,17 @@ describe("PlatinMarket platform", () => {
     assert.equal(moto!.priceBreaks[0]!.unitPriceIncVat, 1790.16);
   });
 
+  it("does not take a discount badge beside the old price for part of it (Deneystore)", async () => {
+    const html = page("domirobot-search-arduino.html").replace(
+      /<strike>[\s\S]*?<\/strike>/,
+      '<span>20,00&nbsp;USD + KDV</span> <div class="indirimli_urun">-%25'
+    );
+    const { provider } = shopWith(domirobotProvider, html);
+    const answer = await provider.search("arduino", { limit: 10 });
+    assert.deepEqual(answer.warnings, []);
+    assert.deepEqual(answer.offers[0]!.extra.listPriceInProductCurrency, { amount: 20, currency: "USD", vat: "excluded" });
+  });
+
   it("skips a card whose price is no longer where it was and warns", async () => {
     const html = page("komponentci-search-arduino.html").replace('<div class="urun_kdvdahil_fiyati">', '<div class="fiyat_yeni">');
     const { provider } = shopWith(komponentciProvider, html);
