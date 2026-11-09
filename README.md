@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-80-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-51-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-29-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-9-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-81-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-52-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-29-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-9-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -89,6 +89,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `solarburda` | [Solarburda](https://www.solarburda.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [solarburda.md](docs/providers/solarburda.md) |
 | `solardepo` | [Solar Depo](https://www.solardepo.com) | Distributor | TR | Qukasoft | Search page | None | Not shown | [solardepo.md](docs/providers/solardepo.md) |
 | `solarenerjipazari` | [Solar Enerji Pazarı](https://www.solarenerjipazari.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [solarenerjipazari.md](docs/providers/solarenerjipazari.md) |
+| `solarmerkezi` | [Solar Merkezi](https://solarmerkezi.com) | Distributor | TR | Own software | Search page | None | In stock only | [solarmerkezi.md](docs/providers/solarmerkezi.md) |
 | `solarpanelim` | [Solarpanelim](https://www.solarpanelim.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [solarpanelim.md](docs/providers/solarpanelim.md) |
 | `solarsanalmarket` | [Solar Sanal Market](https://www.solarsanalmarket.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [solarsanalmarket.md](docs/providers/solarsanalmarket.md) |
 | `solarsepet` | [Solar Sepet](https://solarsepet.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [solarsepet.md](docs/providers/solarsepet.md) |
