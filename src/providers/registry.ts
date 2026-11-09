@@ -78,6 +78,7 @@ import { robotnomProvider } from "./robotnom/index.js";
 import { robotzadeProvider } from "./robotzade/index.js";
 import { sammProvider } from "./samm/index.js";
 import { sersateknolojiProvider } from "./sersateknoloji/index.js";
+import { sineparelektronikProvider } from "./sineparelektronik/index.js";
 import { solarakumarketProvider } from "./solarakumarket/index.js";
 import { solaravmProvider } from "./solaravm/index.js";
 import { solarburdaProvider } from "./solarburda/index.js";
@@ -191,6 +192,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   robotzadeProvider,
   sammProvider,
   sersateknolojiProvider,
+  sineparelektronikProvider,
   solarakumarketProvider,
   solaravmProvider,
   solarburdaProvider,
