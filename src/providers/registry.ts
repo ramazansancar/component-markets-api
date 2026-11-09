@@ -4,7 +4,9 @@ import { aldemirsolarmarketProvider } from "./aldemirsolarmarket/index.js";
 import { alpgenroboticsProvider } from "./alpgenrobotics/index.js";
 import { altanelektronikProvider } from "./altanelektronik/index.js";
 import { ankaOnlineProvider } from "./anka-online/index.js";
+import { ankarabataryapilProvider } from "./ankarabataryapil/index.js";
 import { arkotekelektronikProvider } from "./arkotekelektronik/index.js";
+import { atakaleProvider } from "./atakale/index.js";
 import { cakirelektronikProvider } from "./cakirelektronik/index.js";
 import { cksenerjiProvider } from "./cksenerji/index.js";
 import { cysolarmarketProvider } from "./cysolarmarket/index.js";
@@ -31,6 +33,7 @@ import { faznotralgoturProvider } from "./faznotralgotur/index.js";
 import { globalenerjimarketimProvider } from "./globalenerjimarketim/index.js";
 import { gorsuelektronikProvider } from "./gorsuelektronik/index.js";
 import { grafenmarketProvider } from "./grafenmarket/index.js";
+import { gunesdukkanProvider } from "./gunesdukkan/index.js";
 import { hatfonelektronikProvider } from "./hatfonelektronik/index.js";
 import { karakoydepoProvider } from "./karakoydepo/index.js";
 import { karakoyelektronikProvider } from "./karakoyelektronik/index.js";
@@ -95,7 +98,9 @@ export const PROVIDERS: readonly ProviderModule[] = [
   alpgenroboticsProvider,
   altanelektronikProvider,
   ankaOnlineProvider,
+  ankarabataryapilProvider,
   arkotekelektronikProvider,
+  atakaleProvider,
   cakirelektronikProvider,
   cksenerjiProvider,
   cysolarmarketProvider,
@@ -122,6 +127,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   globalenerjimarketimProvider,
   gorsuelektronikProvider,
   grafenmarketProvider,
+  gunesdukkanProvider,
   hatfonelektronikProvider,
   karakoydepoProvider,
   karakoyelektronikProvider,

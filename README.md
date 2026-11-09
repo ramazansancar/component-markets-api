@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-82-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-53-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-29-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-9-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-85-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-56-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-29-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-9-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -28,7 +28,9 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `alpgenrobotics` | [ALPGEN Robotics](https://www.alpgenrobotics.com) | Maker shop | TR | Qukasoft | Search page | None | Not shown | [alpgenrobotics.md](docs/providers/alpgenrobotics.md) |
 | `altanelektronik` | [Altan Elektronik](https://www.altanelektronik.net) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [altanelektronik.md](docs/providers/altanelektronik.md) |
 | `anka-online` | [Anka Online](https://www.anka-online.com) | Distributor | TR | Ticimax | Product list API | None | Count | [anka-online.md](docs/providers/anka-online.md) |
+| `ankarabataryapil` | [Ankara Batarya Pil](https://ankarabataryapil.com) | Distributor | TR | OpenCart | Search page | None | Not shown | [ankarabataryapil.md](docs/providers/ankarabataryapil.md) |
 | `arkotekelektronik` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | TR | T-Soft | Search page | None | Count | [arkotekelektronik.md](docs/providers/arkotekelektronik.md) |
+| `atakale` | [Atakale](https://www.atakale.com) | Distributor | TR | OpenCart | Search page | None | Not shown | [atakale.md](docs/providers/atakale.md) |
 | `cakirelektronik` | [Çakır Elektronik](https://www.cakirelektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [cakirelektronik.md](docs/providers/cakirelektronik.md) |
 | `cksenerji` | [CKS Enerji](https://cksenerji.com) | Distributor | TR | OpenCart | Search page | None | Not shown | [cksenerji.md](docs/providers/cksenerji.md) |
 | `cysolarmarket` | [CY Solar Market](https://cysolarmarket.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [cysolarmarket.md](docs/providers/cysolarmarket.md) |
@@ -55,6 +57,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `globalenerjimarketim` | [Global Enerji Marketim](https://www.globalenerjimarketim.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [globalenerjimarketim.md](docs/providers/globalenerjimarketim.md) |
 | `gorsuelektronik` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | TR | T-Soft | Search page | None | Count, or in stock | [gorsuelektronik.md](docs/providers/gorsuelektronik.md) |
 | `grafenmarket` | [Grafen Market](https://grafenmarket.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [grafenmarket.md](docs/providers/grafenmarket.md) |
+| `gunesdukkan` | [Güneş Dükkan](https://www.gunesdukkan.com) | Distributor | TR | OpenCart | Search page | None | Not shown | [gunesdukkan.md](docs/providers/gunesdukkan.md) |
 | `hatfonelektronik` | [Hatfon Elektronik](https://www.hatfon.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [hatfonelektronik.md](docs/providers/hatfonelektronik.md) |
 | `karakoydepo` | [Karaköy Depo](https://www.karakoydepo.com) | Distributor | TR | Ticimax | Product list API | None | Count | [karakoydepo.md](docs/providers/karakoydepo.md) |
 | `karakoyelektronik` | [Karaköy Elektronik](https://www.karakoyelektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [karakoyelektronik.md](docs/providers/karakoyelektronik.md) |
