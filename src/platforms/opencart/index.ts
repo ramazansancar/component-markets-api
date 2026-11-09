@@ -48,7 +48,8 @@ export const extractCards = (provider: string, html: string): unknown[] => {
     return {
       name: title ? textOf(title[2]!) : null,
       url: title ? decodeEntities(title[1]!) : null,
-      price: spanText(card, "price-new"),
+      // The Journal theme writes an undiscounted price as price-normal (Enerji Burada, SolarSeti).
+      price: spanText(card, "price-new") ?? spanText(card, "price-normal"),
       listPrice: spanText(card, "price-old"),
       otherPrice: spanText(card, "price-tax"),
       // Faz Nötr: <div class="img-wrap" data-id="3RU1116-0HB0" ...>

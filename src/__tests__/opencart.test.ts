@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import { HttpClient } from "../core/http.js";
 import { acilkomponentProvider } from "../providers/acilkomponent/index.js";
 import { faznotralgoturProvider } from "../providers/faznotralgotur/index.js";
+import { enerjiburadaProvider } from "../providers/enerjiburada/index.js";
 import { ledurunleriProvider } from "../providers/ledurunleri/index.js";
 import { OfferSchema, type ProviderModule } from "../providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
@@ -92,6 +93,21 @@ describe("OpenCart platform", () => {
     assert.equal(soldOut[0]!.extra.inStock, false);
     const soldOutFlags = offers.filter((offer) => /led/i.test(offer.description ?? "")).map((offer) => offer.stock === 0);
     assert.deepEqual(soldOutFlags, [...soldOutFlags].sort(), "among matches, what can be bought comes first");
+  });
+
+  it("reads the Journal theme's undiscounted price (Enerji Burada)", async () => {
+    const { provider } = shopWith(enerjiburadaProvider, page("enerjiburada-search-mppt.html"));
+    const { offers, warnings } = await provider.search("mppt", { limit: 10 });
+    assert.deepEqual(warnings, []);
+    assert.equal(offers.length, 2);
+    for (const offer of offers) OfferSchema.parse(offer);
+    assert.deepEqual(offers.find((offer) => offer.priceBreaks[0]!.unitPrice === 171821.93)!.priceBreaks[0], {
+      quantity: 1,
+      unitPrice: 171821.93,
+      unitPriceExVat: 143184.94,
+      unitPriceIncVat: 171821.93,
+      currency: "TRY",
+    });
   });
 
   it("takes a lower second figure as the price without VAT", async () => {
