@@ -4,8 +4,8 @@ import { z } from "zod";
  * What Qukasoft storefronts send.
  *
  * Qukasoft (https://www.qukasoft.com) shops render search results on the
- * server at \`/arama?k=<query>\` (Akımla, ALPGEN Robotics; 2026-11-09). Themes
- * differ but keep these:
+ * server at /arama?k=<query> (Akımla, ALPGEN Robotics; 2026-11-09), 24 cards a
+ * page. Themes differ but keep these:
  *
  *   <div class="card-product">
  *     <a href="https://shop/product" class="c-p-i-link" title="Name">
@@ -14,10 +14,18 @@ import { z } from "zod";
  *     <a onclick="addCart(9282, 'card')" class="btn btn-cart disabled"> Stokta Yok </a>
  *
  * Some themes have no cart button on the card, and then it says nothing about
- * stock. Product pages have a schema.org Product.
+ * stock. A shop can write its own card template instead (RobotDepom), each
+ * card followed by its own <style> block:
+ *
+ *   <div class="product-card">
+ *     <h4 class="product-title"><a href="https://shop/product">Name</a></h4>
+ *     <div class="product-price"> 110,00 TL </div>
+ *     <button class="add-btn" onclick="addCart(53, 'card')"> Sepete Ekle </button>
+ *
+ * Product pages have a schema.org Product.
  */
 
-export const CARD_START = /<div class="card-product"[\s>]/g;
+export const CARD_START = /<div class="(?:card-product|product-card)"[\s>]/g;
 
 /** In every page's asset addresses, with results or without: a page without it is not this platform's. */
 export const PLATFORM_MARK = "/template/smart";

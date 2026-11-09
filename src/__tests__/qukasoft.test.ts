@@ -5,6 +5,7 @@ import { HttpClient } from "@/core/http.js";
 import { akimlaProvider } from "@/providers/akimla/index.js";
 import { alpgenroboticsProvider } from "@/providers/alpgenrobotics/index.js";
 import { pilpaketiProvider } from "@/providers/pilpaketi/index.js";
+import { robotdepomProvider } from "@/providers/robotdepom/index.js";
 import { voltajProvider } from "@/providers/voltaj/index.js";
 import { OfferSchema, ProductDetailsSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
@@ -81,6 +82,63 @@ describe("Qukasoft platform", () => {
     assert.equal(strip!.priceBreaks[0]!.unitPrice, 1905.61);
     assert.equal(strip!.extra.salesUnit, "kilogram");
     assert.equal(strip!.extra.inStock, true);
+  });
+
+  it("reads RobotDepom's own card template, not the style sheet after each card", async () => {
+    const { provider, calls } = shopWith(robotdepomProvider, page("robotdepom-search-arduino.html"));
+    const answer = await provider.search("arduino", { limit: 10 });
+
+    assert.equal(calls[0]!.url, "https://www.robotdepom.com/arama?k=arduino");
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 3);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const set = answer.offers.find((offer) => offer.extra.productId === "50")!;
+    assert.equal(set.description, "Arduino Süper Başlangıç Uno Seti");
+    assert.equal(set.url, "https://www.robotdepom.com/arduino-super-baslangic-uno-seti");
+    assert.deepEqual(set.priceBreaks, [{ quantity: 1, unitPrice: 2640, unitPriceExVat: null, unitPriceIncVat: null, currency: "TRY" }]);
+    assert.equal(set.stock, null);
+    assert.equal(set.extra.inStock, true);
+    assert.equal(set.extra.listPrice, undefined);
+    assert.deepEqual(set.vat, { rate: null, source: null });
+
+    const deneyap = answer.offers.find((offer) => offer.extra.productId === "51")!;
+    assert.match(deneyap.description!, /WiFi & Bluetooth/);
+    assert.deepEqual(robotdepomProvider.meta.terms?.freeShippingFrom, { amount: 1000, currency: "TRY" });
+  });
+
+  it("RobotDepom: a disabled button is out of stock, another label says nothing", async () => {
+    const html = page("robotdepom-search-arduino.html")
+      .replace(`<button class="add-btn" onclick="addCart(50,`, `<button class="add-btn" disabled onclick="addCart(50,`)
+      .replace(/(addCart\(18, 'card'\)"><i class="fas fa-shopping-cart"><\/i>) Sepete Ekle/, "$1 Ön Sipariş");
+    const { provider } = shopWith(robotdepomProvider, html);
+    const { offers, warnings } = await provider.search("arduino", { limit: 10 });
+    assert.deepEqual(warnings, []);
+    const set = offers.find((offer) => offer.extra.productId === "50")!;
+    assert.equal(set.stock, 0);
+    assert.equal(set.extra.inStock, false);
+    const mega = offers.find((offer) => offer.extra.productId === "18")!;
+    assert.equal(mega.stock, null);
+    assert.equal(mega.extra.inStock, undefined);
+  });
+
+  it("RobotDepom: a second amount on a card is a format change, not a price", async () => {
+    const html = page("robotdepom-search-arduino.html").replace("2.640,00 TL", '2.640,00 TL <span class="old-price">3.000,00 TL</span>');
+    const { provider } = shopWith(robotdepomProvider, html);
+    const answer = await provider.search("arduino", { limit: 10 });
+    assert.equal(answer.offers.length, 2);
+    assert.deepEqual(answer.warnings[0]!.issues, ["[].price: expected an amount in TL, written like 1.234,56 TL"]);
+  });
+
+  it("get_product on RobotDepom: the shop's code, an empty brand and part number", async () => {
+    const { provider } = shopWith(robotdepomProvider, page("robotdepom-product.html"));
+    const { product } = await provider.getProduct!("https://www.robotdepom.com/arduino-uno-cnc-shield");
+    ProductDetailsSchema.parse(product);
+    assert.equal(product.name, "Arduino UNO CNC Shield");
+    assert.equal(product.sku, "30X8SFDYQ9");
+    assert.equal(product.mpn, null);
+    assert.equal(product.manufacturer, null);
+    assert.match(product.description!, /GRBL tabanlı CNC/);
   });
 
   it("puts what can be bought first among equal matches", async () => {

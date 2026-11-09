@@ -37,6 +37,28 @@ const unitOf = (card: string): string | null => {
   return text || null;
 };
 
+/**
+ * A shop's own card template (RobotDepom). Only what was seen is read: its
+ * cards had no struck-out price, so a second amount in the price makes the
+ * price unreadable and the schema says so; a cart button saying anything but
+ * "Sepete Ekle" says nothing about stock.
+ */
+const ownTemplateCard = (card: string) => {
+  const link = /<h4 class="product-title"[^>]*>\s*<a\b[^>]*\bhref="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(card);
+  const price = /<div class="product-price"[^>]*>([\s\S]*?)<\/div>/.exec(card)?.[1];
+  const button = /<button\b([^>]*\bclass="[^"]*\badd-btn\b[^"]*"[^>]*)>([\s\S]*?)<\/button>/.exec(card);
+  const disabled = button ? /\sdisabled(?=[\s>=]|$)/.test(` ${button[1]!.replace(/"[^"]*"/g, '""')}`) : false;
+  return {
+    id: /\baddCart\((\d+)/.exec(card)?.[1] ?? null,
+    name: link ? textOf(link[2]!) || null : null,
+    url: link ? decodeEntities(link[1]!) : null,
+    price: price === undefined ? null : textOf(price),
+    listPrice: null,
+    inStock: !button ? null : disabled ? false : textOf(button[2]!) === "Sepete Ekle" ? true : null,
+    unit: unitOf(card),
+  };
+};
+
 /** Each card's fields as found; a card missing something is still returned, so the schema can say what changed. */
 export const extractCards = (provider: string, html: string): unknown[] => {
   const starts = [...html.matchAll(CARD_START)].map((match) => match.index);
@@ -47,6 +69,8 @@ export const extractCards = (provider: string, html: string): unknown[] => {
   }
   return starts.map((start, index) => {
     const card = html.slice(start, starts[index + 1] ?? start + 6000);
+    // Its style sheet follows each card and names classes of its own (old-price, add-btn:disabled).
+    if (card.startsWith('<div class="product-card"')) return ownTemplateCard(card.split(/<style\b/)[0]!);
     const link = /<a\b[^>]*\bhref="(https?:[^"]+)"[^>]*\bclass="c-p-i-link"[^>]*\btitle="([^"]*)"/.exec(card);
     // A link on some themes, a button on others (Pil Paketi); a button may be disabled by its attribute.
     const button = /<(?:a|button)\b[^>]*\bclass="([^"]*\bbtn-cart\b[^"]*)"[^>]*>/.exec(card);

@@ -69,6 +69,7 @@ import { robizProvider } from "./robiz/index.js";
 import { robo90Provider } from "./robo90/index.js";
 import { robocomboProvider } from "./robocombo/index.js";
 import { robolinkmarketProvider } from "./robolinkmarket/index.js";
+import { robotdepomProvider } from "./robotdepom/index.js";
 import { robotelektronikProvider } from "./robotelektronik/index.js";
 import { robotikdepoProvider } from "./robotikdepo/index.js";
 import { robotikdevreProvider } from "./robotikdevre/index.js";
@@ -181,6 +182,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   robo90Provider,
   robocomboProvider,
   robolinkmarketProvider,
+  robotdepomProvider,
   robotelektronikProvider,
   robotikdepoProvider,
   robotikdevreProvider,
