@@ -51,6 +51,7 @@ import { makerfabrikaProvider } from "./makerfabrika/index.js";
 import { meonotomasyonProvider } from "./meonotomasyon/index.js";
 import { merterelektronikProvider } from "./merterelektronik/index.js";
 import { milenerjieticaretProvider } from "./milenerjieticaret/index.js";
+import { mkselektromarketProvider } from "./mkselektromarket/index.js";
 import { modulelektronikProvider } from "./modulelektronik/index.js";
 import { motorobitProvider } from "./motorobit/index.js";
 import { ozdisanProvider } from "./ozdisan/index.js";
@@ -88,6 +89,7 @@ import { solarsepetProvider } from "./solarsepet/index.js";
 import { solarsetiProvider } from "./solarseti/index.js";
 import { solartedarikProvider } from "./solartedarik/index.js";
 import { soyturksolarProvider } from "./soyturksolar/index.js";
+import { spindlemotoruProvider } from "./spindlemotoru/index.js";
 import { sunlinemarketProvider } from "./sunlinemarket/index.js";
 import { teknovasyonargeProvider } from "./teknovasyonarge/index.js";
 import { tlsrobotikProvider } from "./tlsrobotik/index.js";
@@ -159,6 +161,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   meonotomasyonProvider,
   merterelektronikProvider,
   milenerjieticaretProvider,
+  mkselektromarketProvider,
   modulelektronikProvider,
   motorobitProvider,
   ozdisanProvider,
@@ -196,6 +199,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   solarsetiProvider,
   solartedarikProvider,
   soyturksolarProvider,
+  spindlemotoruProvider,
   sunlinemarketProvider,
   teknovasyonargeProvider,
   tlsrobotikProvider,
