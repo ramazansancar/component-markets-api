@@ -17,32 +17,50 @@ import { z } from "zod";
  * stock. Product pages have a schema.org Product.
  */
 
-export const CARD_START = /<div class="card-product">/g;
+export const CARD_START = /<div class="card-product"[\s>]/g;
 
 /** In every page's asset addresses, with results or without: a page without it is not this platform's. */
 export const PLATFORM_MARK = "/template/smart";
 
-/** "1.277,30 TL" as written on the page. */
-const money = z
-  .string()
-  .regex(/^\d{1,3}(?:\.\d{3})*(?:,\d+)?\s*TL$|^\d+(?:,\d+)?\s*TL$/, "expected an amount in TL, written like 1.234,56 TL")
-  .transform((text) =>
-    Number(
-      text
-        .replace(/\s*TL$/, "")
-        .replace(/\./g, "")
-        .replace(",", ".")
-    )
-  );
+/**
+ * How a shop writes its amounts: "tr" is "1.277,30 TL", "en" is "1,277.30 TL"
+ * (Voltaj, Pil Dünyası). The shop's setting, not guessed: "1.234 TL" reads
+ * either way.
+ */
+export type NumberFormat = "tr" | "en";
+
+const MONEY: Record<NumberFormat, { pattern: RegExp; example: string; group: RegExp; decimal: string }> = {
+  tr: { pattern: /^\d{1,3}(?:\.\d{3})*(?:,\d+)?\s*TL$|^\d+(?:,\d+)?\s*TL$/, example: "1.234,56 TL", group: /\./g, decimal: "," },
+  en: { pattern: /^\d{1,3}(?:,\d{3})*(?:\.\d+)?\s*TL$|^\d+(?:\.\d+)?\s*TL$/, example: "1,234.56 TL", group: /,/g, decimal: "." },
+};
+
+const money = (format: NumberFormat) => {
+  const { pattern, example, group, decimal } = MONEY[format];
+  return z
+    .string()
+    .regex(pattern, `expected an amount in TL, written like ${example}`)
+    .transform((text) =>
+      Number(
+        text
+          .replace(/\s*TL$/, "")
+          .replace(group, "")
+          .replace(decimal, ".")
+      )
+    );
+};
 
 /** One card, as read by the adapter's extractor; fields the card lacks are null. */
-export const RawQukasoftCard = z.object({
-  id: z.string().nullable(),
-  name: z.string().min(1),
-  url: z.url(),
-  price: money,
-  listPrice: money.nullable(),
-  /** null: the card has no cart button, and says nothing about stock. */
-  inStock: z.boolean().nullable(),
-});
+export const qukasoftCard = (format: NumberFormat) =>
+  z.object({
+    id: z.string().nullable(),
+    name: z.string().min(1),
+    url: z.url(),
+    price: money(format),
+    listPrice: money(format).nullable(),
+    /** null: the card has no cart button, and says nothing about stock. */
+    inStock: z.boolean().nullable(),
+    /** What the price is for, when the card says ("1.905,61 TL / kilogram"): "kilogram". */
+    unit: z.string().min(1).nullable(),
+  });
+export const RawQukasoftCard = qukasoftCard("tr");
 export type RawQukasoftCard = z.infer<typeof RawQukasoftCard>;

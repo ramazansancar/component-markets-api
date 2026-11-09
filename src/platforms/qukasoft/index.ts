@@ -5,7 +5,7 @@ import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "@/core/vat.js";
 import { type ProductPageShape, readProductPage } from "@/providers/details.js";
 import { parseItems } from "@/providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
-import { CARD_START, PLATFORM_MARK, RawQukasoftCard } from "./api.js";
+import { CARD_START, type NumberFormat, PLATFORM_MARK, qukasoftCard, type RawQukasoftCard } from "./api.js";
 
 export interface QukasoftShop {
   meta: ProviderMeta;
@@ -13,6 +13,8 @@ export interface QukasoftShop {
   baseUrl: string;
   /** Spacing between requests to the shop, in ms. Default 1500. */
   intervalMs?: number;
+  /** How the shop writes amounts. Default "tr" (1.234,56 TL). */
+  numberFormat?: NumberFormat;
 }
 
 /** The first tab of the product page holds the description; its numbered class is on layout columns too, hence the pair. */
@@ -22,6 +24,18 @@ const textOf = (html: string): string =>
   decodeEntities(html.replace(/<[^>]*>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
+
+/** The unit after a card's price ("&nbsp;/ kilogram"), or null when it has none. */
+const unitOf = (card: string): string | null => {
+  const unit = /class="pp-kart-birim">([\s\S]*?)<\/span>/.exec(card)?.[1];
+  const text =
+    unit === undefined
+      ? ""
+      : textOf(unit)
+          .replace(/^\/\s*/, "")
+          .trim();
+  return text || null;
+};
 
 /** Each card's fields as found; a card missing something is still returned, so the schema can say what changed. */
 export const extractCards = (provider: string, html: string): unknown[] => {
@@ -34,7 +48,9 @@ export const extractCards = (provider: string, html: string): unknown[] => {
   return starts.map((start, index) => {
     const card = html.slice(start, starts[index + 1] ?? start + 6000);
     const link = /<a\b[^>]*\bhref="(https?:[^"]+)"[^>]*\bclass="c-p-i-link"[^>]*\btitle="([^"]*)"/.exec(card);
-    const button = /<a\b[^>]*\bclass="[^"]*\bbtn-cart\b([^"]*)"[^>]*>/.exec(card);
+    // A link on some themes, a button on others (Pil Paketi); a button may be disabled by its attribute.
+    const button = /<(?:a|button)\b[^>]*\bclass="([^"]*\bbtn-cart\b[^"]*)"[^>]*>/.exec(card);
+    const soldOut = button ? /\bdisabled\b/.test(button[1]!) || /\sdisabled(?=[\s>=])/.test(button[0].replace(/"[^"]*"/g, '""')) : false;
     const sale = /<[a-z]+ class="sale-price[^"]*">([\s\S]*?)<\/[a-z]+>/.exec(card)?.[1];
     const list = /<[a-z]+ class="list-price[^"]*">([\s\S]*?)<\/[a-z]+>/.exec(card)?.[1];
     return {
@@ -43,7 +59,8 @@ export const extractCards = (provider: string, html: string): unknown[] => {
       url: link ? decodeEntities(link[1]!) : null,
       price: sale === undefined ? null : textOf(sale),
       listPrice: list === undefined ? null : textOf(list),
-      inStock: button ? !/\bdisabled\b/.test(button[1]!) : null,
+      inStock: button ? !soldOut : null,
+      unit: unitOf(card),
     };
   });
 };
@@ -72,6 +89,8 @@ export const toQukasoftOffer = (shop: QukasoftShop, card: RawQukasoftCard, fetch
       ...(card.id ? { productId: card.id } : {}),
       ...(card.inStock === null ? {} : { inStock: card.inStock }),
       ...(card.listPrice && card.listPrice > card.price ? { listPrice: card.listPrice } : {}),
+      // The price is per this unit (a kilogram of nickel strip), not per piece.
+      ...(card.unit ? { salesUnit: card.unit } : {}),
     },
     fetchedAt,
   };
@@ -85,6 +104,7 @@ export const toQukasoftOffer = (shop: QukasoftShop, card: RawQukasoftCard, fetch
  */
 export const createQukasoftProvider = (shop: QukasoftShop): ProviderModule => {
   const meta: ProviderMeta = { ...shop.meta, platform: "Qukasoft", capabilities: { ...shop.meta.capabilities, details: "yes" } };
+  const card = qukasoftCard(shop.numberFormat ?? "tr");
   return {
     meta,
     hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
@@ -95,7 +115,7 @@ export const createQukasoftProvider = (shop: QukasoftShop): ProviderModule => {
         const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${new URLSearchParams({ k: query })}`, {
           headers: { accept: "text/html", "accept-language": "tr" },
         });
-        const { items, warnings } = parseItems(shop.meta.id, "search result card", RawQukasoftCard, extractCards(shop.meta.id, body));
+        const { items, warnings } = parseItems(shop.meta.id, "search result card", card, extractCards(shop.meta.id, body));
         const ranked = rankByQuery(query, items, (card) => ({ text: card.name, available: card.inStock !== false }));
         const fetchedAt = now().toISOString();
         return { offers: ranked.slice(0, limit).map((card) => toQukasoftOffer(shop, card, fetchedAt)), warnings };
