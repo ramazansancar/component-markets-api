@@ -182,7 +182,7 @@ describe("get_product by platform", () => {
     assert.equal(calls[1]!.url, "https://www.enerjipaneli.com/ajax/product/280");
     assert.deepEqual(warnings, []);
     assert.equal(product.extra.stock, 2);
-    assert.deepEqual(product.extra.priceInProductCurrency, { amount: 283.5, currency: "USD", vat: "excluded" });
+    assert.deepEqual(product.otherCurrencyPrices, [{ amount: 283.5, currency: "USD", vat: "excluded", listAmount: null }]);
     assert.equal(product.extra.barcodes, undefined, "a part number in the barcode field is not a barcode");
     assert.equal(product.mpn, "ORB-12-100AH-1280");
   });

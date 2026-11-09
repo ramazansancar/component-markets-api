@@ -26,7 +26,7 @@ const BASE_INSTRUCTIONS =
   "Duties are separate: read priceBasis.duties and shipping (warehouse country, customs model) before " +
   "calling an imported offer cheaper than a local one. A value of null means the provider did not say. " +
   "Currencies differ between providers (some shops price in USD) and nothing is converted yet: never rank prices in " +
-  "different currencies against each other as they stand. " +
+  "different currencies against each other as they stand. otherCurrencyPrices is the same product's price as the shop itself states it in another currency (often the USD or EUR it is priced in), so show it beside the TL price; it may help compare with a shop that sells in that currency. " +
   "A result's terms say what a shop charges for shipping (freeShippingFrom, flatShippingFee), with where and when it was read: add them when comparing a whole order, and say that they can change. No terms means not looked up, not free. extra.freeShipping marks a product shipped free whatever the cart. " +
   "extra.priceOnRequest means the shop sells that product by quote: say how many it has in stock and that a quote is needed. " +
   "extra.priceRounded means the price is rounded to whole units and can be some percent off, which matters on cheap parts in quantity. " +

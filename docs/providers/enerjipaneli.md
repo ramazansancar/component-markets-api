@@ -18,7 +18,7 @@ Only the first result page is read.
 
 ## Product details
 
-`get_product` reads the product page, and `GET /ajax/product/<id>`, the endpoint that page calls, for what no page shows: the stock count (`extra.stock`) and the product's own price without VAT (`extra.priceInProductCurrency`). `robots.txt` disallows `/ajax/product/`; this project reads it anyway, when asked, for one product.
+`get_product` reads the product page, and `GET /ajax/product/<id>`, the endpoint that page calls, for what no page shows: the stock count (`extra.stock`) and the product's own price without VAT (`otherCurrencyPrices`). `robots.txt` disallows `/ajax/product/`; this project reads it anyway, when asked, for one product.
 
 ## Shipping
 

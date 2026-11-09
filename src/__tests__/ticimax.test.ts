@@ -62,7 +62,7 @@ describe("Ticimax platform", () => {
     assert.equal(shield!.priceBasis.vat, "included");
     assert.deepEqual(shield!.extra.barcodes, ["171020232128"]);
     assert.equal(shield!.extra.listPrice, undefined);
-    assert.equal(shield!.extra.priceInProductCurrency, undefined);
+    assert.equal(shield!.otherCurrencyPrices, undefined);
 
     assert.equal(answer.offers[2]!.manufacturer, "Shelly");
   });
@@ -115,7 +115,7 @@ describe("Ticimax platform", () => {
     assert.deepEqual(euro.priceBreaks, [
       { quantity: 1, unitPrice: 484.06, unitPriceExVat: 484.06, unitPriceIncVat: 580.87, currency: "TRY" },
     ]);
-    assert.deepEqual(euro.extra.priceInProductCurrency, { amount: 8.65, currency: "EUR", vat: "excluded" });
+    assert.deepEqual(euro.otherCurrencyPrices, [{ amount: 8.65, currency: "EUR", vat: "excluded", listAmount: 17.3 }]);
     assert.deepEqual(euro.extra.listPrice, { amount: 17.3, currency: "EUR", vat: "excluded" });
     assert.equal(euro.manufacturer, "TELEMECANIQUE SENSORS");
     assert.equal(euro.extra.salesUnit, undefined, 'the code "02" is not a unit');
@@ -124,7 +124,7 @@ describe("Ticimax platform", () => {
     assert.equal(lira.description, "Telemecanique Sensors. ZCY45, Nihayet Şalteri Manivelası ZCY");
     assert.equal(lira.manufacturer, null, '"Markasız" names no manufacturer');
     assert.equal(lira.priceBreaks[0]!.unitPrice, 107);
-    assert.equal(lira.extra.priceInProductCurrency, undefined);
+    assert.equal(lira.otherCurrencyPrices, undefined);
 
     const unpriced = bySku.get("ZCKJ2")!;
     assert.deepEqual(unpriced.priceBreaks, []);

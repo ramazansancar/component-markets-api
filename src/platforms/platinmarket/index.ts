@@ -79,7 +79,7 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
   const own = card.price && {
     amount: card.price.amount,
     currency: currencyCode(card.price.currency),
-    vat: card.price.plusVat ? "excluded" : "included",
+    vat: card.price.plusVat ? ("excluded" as const) : ("included" as const),
   };
   return {
     provider: shop.meta.id,
@@ -92,6 +92,14 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
     moq: null,
     orderMultiple: null,
     packaging: null,
+    // The shop prices the product in this currency and converts it to TL at its own rate.
+    ...(own
+      ? {
+          otherCurrencyPrices: [
+            { ...own, listAmount: card.listPrice && card.listPrice.amount > own.amount ? card.listPrice.amount : null },
+          ],
+        }
+      : {}),
     priceBreaks:
       card.priceWithVat && withVat > 0 ? [priceBreak(1, withVat, currencyCode(card.priceWithVat.currency), shop.meta.priceBasis, VAT)] : [],
     vat: VAT,
@@ -102,11 +110,6 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
     shipping: shop.meta.shipping,
     priceBasis: shop.meta.priceBasis,
     extra: {
-      // The shop prices the product in this currency and converts it to TL at its own rate.
-      ...(own ? { priceInProductCurrency: own } : {}),
-      ...(own && card.listPrice && card.listPrice.amount > own.amount
-        ? { listPriceInProductCurrency: { amount: card.listPrice.amount, currency: currencyCode(card.listPrice.currency), vat: own.vat } }
-        : {}),
       ...(card.listPriceWithVat && card.listPriceWithVat.amount > withVat
         ? { listPriceWithVat: { amount: card.listPriceWithVat.amount, currency: currencyCode(card.listPriceWithVat.currency) } }
         : {}),
@@ -131,10 +134,10 @@ export const withPlatinStock = (product: ProductDetails, raw: RawPlatinProduct):
   return {
     ...product,
     sku: product.sku ?? (code || null),
+    otherCurrencyPrices: [{ amount: raw.pro_PRICE, currency: currencyCode(raw.pro_CURRENCY), vat: "excluded", listAmount: null }],
     extra: {
       ...product.extra,
       stock: Math.max(0, Math.floor(raw.pro_STOCK)),
-      priceInProductCurrency: { amount: raw.pro_PRICE, currency: currencyCode(raw.pro_CURRENCY), vat: "excluded" },
       vatRate: raw.pro_KDV,
       // Often the manufacturer's part number here, not a barcode: only digits count as one.
       ...(barcode && /^\d{8,14}$/.test(barcode) ? { barcodes: [barcode] } : {}),

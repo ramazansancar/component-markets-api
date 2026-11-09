@@ -10,14 +10,14 @@ Only the first result page is read (20 products).
 
 ## Prices and stock
 
-- The shop prices products in USD and shows that price without VAT ("15,00 USD + KDV"); it is in `extra.priceInProductCurrency`. The offer's price is the card's TL price with VAT ("909,00 TL"), converted by the shop at its own rate. The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`).
-- Many products are discounted; the price before the discount is in `extra.listPriceInProductCurrency`.
+- The shop prices products in USD and shows that price without VAT ("15,00 USD + KDV"); it is in `otherCurrencyPrices`. The offer's price is the card's TL price with VAT ("909,00 TL"), converted by the shop at its own rate. The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`).
+- Many products are discounted; the price before the discount is in `otherCurrencyPrices`, as `listAmount`.
 - No stock count on the cards: search results list products that can be ordered, so `stock` is `null` and `extra.inStock` is `true`. A low-stock badge sets `extra.lowStock`, a same-day shipping badge `extra.sameDayShipping`.
 - No stock codes or manufacturer part numbers on the cards: `sku` and `mpn` are `null`.
 
 ## Product details
 
-`get_product` reads the product page, and `GET /ajax/product/<id>`, the endpoint that page calls, for what no page shows: the stock count (`extra.stock`) and the product's own price without VAT (`extra.priceInProductCurrency`). `robots.txt` disallows `/ajax/product/`; this project reads it anyway, when asked, for one product.
+`get_product` reads the product page, and `GET /ajax/product/<id>`, the endpoint that page calls, for what no page shows: the stock count (`extra.stock`) and the product's own price without VAT (`otherCurrencyPrices`). `robots.txt` disallows `/ajax/product/`; this project reads it anyway, when asked, for one product.
 
 ## Shipping
 

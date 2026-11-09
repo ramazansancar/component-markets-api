@@ -53,6 +53,19 @@ export const toTicimaxOffer = (shop: TicimaxShop, raw: RawTicimaxProduct, fetche
     moq: wholePositive(raw.productQuantityBoxMinValue),
     orderMultiple: wholePositive(raw.productQuantityBoxStepValue),
     packaging: null,
+    // The shop prices the product in this currency and converts it to TL at its own rate.
+    ...(priced && raw.currencyISOCode !== "TRY"
+      ? {
+          otherCurrencyPrices: [
+            {
+              amount: raw.productPriceOriginal,
+              currency: raw.currencyISOCode,
+              vat: "excluded" as const,
+              listAmount: raw.productSellPrice > raw.productPriceOriginal ? raw.productSellPrice : null,
+            },
+          ],
+        }
+      : {}),
     // Both views come from the shop itself: no rate arithmetic.
     priceBreaks: priced
       ? [{ quantity: 1, unitPrice: raw.kdvIncluded ? incVat : exVat, unitPriceExVat: exVat, unitPriceIncVat: incVat, currency: "TRY" }]
@@ -67,8 +80,6 @@ export const toTicimaxOffer = (shop: TicimaxShop, raw: RawTicimaxProduct, fetche
     priceBasis: { vat: raw.kdvIncluded ? "included" : "excluded", duties: shop.meta.priceBasis.duties },
     extra: {
       productId: raw.productId,
-      // The shop prices the product in this currency and converts it to TL at its own rate.
-      ...(priced && raw.currencyISOCode !== "TRY" ? { priceInProductCurrency: inProductCurrency } : {}),
       ...(priced && raw.productSellPrice > raw.productPriceOriginal
         ? { listPrice: { ...inProductCurrency, amount: raw.productSellPrice }, discountPercent: raw.discountRate }
         : {}),

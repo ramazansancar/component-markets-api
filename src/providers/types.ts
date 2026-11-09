@@ -61,6 +61,19 @@ export const VatSchema = z.object({
 });
 export type Vat = z.infer<typeof VatSchema>;
 
+/**
+ * The same price in another currency, as the shop itself states it: many shops
+ * price a product in dollars or euros and sell it in TL at their own rate.
+ */
+export const OtherCurrencyPriceSchema = z.object({
+  amount: z.number().nonnegative(),
+  currency: currencyCode,
+  vat: z.enum(["included", "excluded"]),
+  /** Before a discount, in the same currency and on the same VAT basis. */
+  listAmount: z.number().nonnegative().nullable(),
+});
+export type OtherCurrencyPrice = z.infer<typeof OtherCurrencyPriceSchema>;
+
 export const LIFECYCLES = ["active", "nrnd", "eol", "obsolete"] as const;
 
 export const OfferSchema = z.object({
@@ -80,6 +93,8 @@ export const OfferSchema = z.object({
   packaging: z.string().nullable(),
   /** Ascending by quantity. Empty when the provider shows no price. */
   priceBreaks: z.array(PriceBreakSchema),
+  /** The product's price in other currencies, when the shop states one. Absent otherwise. */
+  otherCurrencyPrices: z.array(OtherCurrencyPriceSchema).optional(),
   /** The VAT rate behind unitPriceExVat / unitPriceIncVat. */
   vat: VatSchema,
   leadTimeDays: z.number().int().nonnegative().nullable(),
@@ -108,6 +123,8 @@ export const ProductDetailsSchema = z.object({
   mpn: z.string().min(1).nullable(),
   manufacturer: z.string().min(1).nullable(),
   datasheetUrl: z.url().nullable(),
+  /** The product's price in other currencies, when the shop states one. Absent otherwise. */
+  otherCurrencyPrices: z.array(OtherCurrencyPriceSchema).optional(),
   /** Quantity prices shown only on this page. Empty when there are none or the page shows none. */
   priceBreaks: z.array(PriceBreakSchema),
   extra: z.record(z.string(), z.unknown()),

@@ -32,7 +32,7 @@ describe("PlatinMarket platform", () => {
     assert.deepEqual(moto!.priceBreaks, [
       { quantity: 1, unitPrice: 790.16, unitPriceExVat: 658.466667, unitPriceIncVat: 790.16, currency: "TRY" },
     ]);
-    assert.deepEqual(moto!.extra.priceInProductCurrency, { amount: 13.09, currency: "USD", vat: "excluded" });
+    assert.deepEqual(moto!.otherCurrencyPrices, [{ amount: 13.09, currency: "USD", vat: "excluded", listAmount: null }]);
     assert.equal(moto!.stock, null);
     assert.equal(moto!.extra.inStock, true);
     assert.equal(moto!.extra.sameDayShipping, undefined);
@@ -43,7 +43,7 @@ describe("PlatinMarket platform", () => {
     const { provider } = shopWith(domirobotProvider, page("domirobot-search-arduino.html"));
     const [redboard] = (await provider.search("arduino", { limit: 10 })).offers;
     assert.equal(redboard!.priceBreaks[0]!.unitPriceIncVat, 909);
-    assert.deepEqual(redboard!.extra.listPriceInProductCurrency, { amount: 18.48, currency: "USD", vat: "excluded" });
+    assert.equal(redboard!.otherCurrencyPrices![0]!.listAmount, 18.48);
     assert.equal(redboard!.extra.lowStock, true);
   });
 
@@ -59,7 +59,7 @@ describe("PlatinMarket platform", () => {
     assert.equal(battery!.url, "https://www.enerjipaneli.com/128-v-volt-100-ah-amper-1280-wh-lityum-batarya-lifepo4-lityum-aku-pmu280");
     assert.equal(battery!.priceBreaks[0]!.unitPriceIncVat, 17350.2);
     assert.deepEqual(battery!.extra.listPriceWithVat, { amount: 20655, currency: "TRY" });
-    assert.equal(battery!.extra.priceInProductCurrency, undefined);
+    assert.equal(battery!.otherCurrencyPrices, undefined);
     assert.equal(battery!.extra.inStock, true);
     assert.equal(battery!.extra.productId, "280");
 
@@ -94,7 +94,7 @@ describe("PlatinMarket platform", () => {
     const { provider } = shopWith(domirobotProvider, html);
     const answer = await provider.search("arduino", { limit: 10 });
     assert.deepEqual(answer.warnings, []);
-    assert.deepEqual(answer.offers[0]!.extra.listPriceInProductCurrency, { amount: 20, currency: "USD", vat: "excluded" });
+    assert.equal(answer.offers[0]!.otherCurrencyPrices![0]!.listAmount, 20);
   });
 
   it("skips a card whose price is no longer where it was and warns", async () => {
