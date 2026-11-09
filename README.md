@@ -74,7 +74,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `ozdisan` | [Özdisan](https://www.ozdisan.com) | Distributor | TR | Own software | Site endpoints | None | Count | [ozdisan.md](docs/providers/ozdisan.md) |
 | `pilyurdu` | [Pil Yurdu](https://pilyurdu.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [pilyurdu.md](docs/providers/pilyurdu.md) |
 | `powerenerji` | [Power Enerji](https://satis.powerenerji.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [powerenerji.md](docs/providers/powerenerji.md) |
-| `radikalsolar` | [Radikal Solar](https://market.radikalsolar.com) | Distributor | TR | Own software | Sitemap + product pages | None | In stock only | [radikalsolar.md](docs/providers/radikalsolar.md) |
+| `radikalsolar` | [Radikal Solar](https://market.radikalsolar.com) | Distributor | TR | Own software | Search page | None | In stock only | [radikalsolar.md](docs/providers/radikalsolar.md) |
 | `robiduck` | [Robiduck](https://www.robiduck.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robiduck.md](docs/providers/robiduck.md) |
 | `robitshop` | [Robitshop](https://www.robitshop.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robitshop.md](docs/providers/robitshop.md) |
 | `robiz` | [Robiz](https://robiz.net) | Maker shop | TR | OpenCart | Shop's product file | None | In stock only | [robiz.md](docs/providers/robiz.md) |
