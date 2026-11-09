@@ -8,14 +8,14 @@ import { OfferSchema, ProductDetailsSchema, type ProviderModule } from "../provi
 import { fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-09T10:00:00.000Z");
-const page = (name: string) => readFileSync(new URL(`./fixtures/superket/${name}`, import.meta.url), "utf8");
+const page = (name: string) => readFileSync(new URL(`./fixtures/qukasoft/${name}`, import.meta.url), "utf8");
 
 const shopWith = (module: ProviderModule, html: string) => {
   const { impl, calls } = fakeFetch(() => new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } }));
   return { provider: module.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW }), calls };
 };
 
-describe("superKET platform", () => {
+describe("Qukasoft platform", () => {
   it("reads Akımla's cards: a discount, a disabled cart button, prices with VAT", async () => {
     const { provider, calls } = shopWith(akimlaProvider, page("akimla-search-arduino.html"));
     const answer = await provider.search("arduino", { limit: 10 });
@@ -95,7 +95,7 @@ describe("superKET platform", () => {
   });
 
   it("names the platform and spaces requests", () => {
-    assert.equal(akimlaProvider.meta.platform, "superKET");
+    assert.equal(akimlaProvider.meta.platform, "Qukasoft");
     assert.equal(akimlaProvider.meta.capabilities.details, "yes");
     assert.deepEqual(alpgenroboticsProvider.hostIntervals, { "www.alpgenrobotics.com": 1500 });
   });

@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 /**
- * What superKET storefronts send.
+ * What Qukasoft storefronts send.
  *
- * superKET (https://www.superket.com.tr) shops render search results on the
+ * Qukasoft (https://www.qukasoft.com) shops render search results on the
  * server at \`/arama?k=<query>\` (Akımla, ALPGEN Robotics; 2026-11-09). Themes
  * differ but keep these:
  *
@@ -36,7 +36,7 @@ const money = z
   );
 
 /** One card, as read by the adapter's extractor; fields the card lacks are null. */
-export const RawSuperketCard = z.object({
+export const RawQukasoftCard = z.object({
   id: z.string().nullable(),
   name: z.string().min(1),
   url: z.url(),
@@ -45,4 +45,4 @@ export const RawSuperketCard = z.object({
   /** null: the card has no cart button, and says nothing about stock. */
   inStock: z.boolean().nullable(),
 });
-export type RawSuperketCard = z.infer<typeof RawSuperketCard>;
+export type RawQukasoftCard = z.infer<typeof RawQukasoftCard>;

@@ -1,6 +1,6 @@
 # ALPGEN Robotics
 
-Turkish shop for Arduino starter kits, children's coding sets and robotics parts, <https://www.alpgenrobotics.com>. Id: `alpgenrobotics`. Runs on superKET, read through the [superKET platform adapter](../../src/platforms/superket/api.ts).
+Turkish shop for Arduino starter kits, children's coding sets and robotics parts, <https://www.alpgenrobotics.com>. Id: `alpgenrobotics`. Runs on Qukasoft, read through the [Qukasoft platform adapter](../../src/platforms/qukasoft/api.ts).
 
 ## Access
 

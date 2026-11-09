@@ -5,9 +5,9 @@ import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "../../core/vat.js";
 import { type ProductPageShape, readProductPage } from "../../providers/details.js";
 import { parseItems } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "../../providers/types.js";
-import { CARD_START, PLATFORM_MARK, RawSuperketCard } from "./api.js";
+import { CARD_START, PLATFORM_MARK, RawQukasoftCard } from "./api.js";
 
-export interface SuperketShop {
+export interface QukasoftShop {
   meta: ProviderMeta;
   /** Origin of the storefront, e.g. https://www.akimla.com */
   baseUrl: string;
@@ -48,7 +48,7 @@ export const extractCards = (provider: string, html: string): unknown[] => {
   });
 };
 
-export const toSuperketOffer = (shop: SuperketShop, card: RawSuperketCard, fetchedAt: string): Offer => {
+export const toQukasoftOffer = (shop: QukasoftShop, card: RawQukasoftCard, fetchedAt: string): Offer => {
   const vat = shop.meta.priceBasis.vat === "unknown" ? UNKNOWN_VAT : ({ rate: TR_STANDARD_VAT, source: "standard-rate" } as const);
   return {
     provider: shop.meta.id,
@@ -78,13 +78,13 @@ export const toSuperketOffer = (shop: SuperketShop, card: RawSuperketCard, fetch
 };
 
 /**
- * A provider for one superKET storefront. The shop's provider folder only
+ * A provider for one Qukasoft storefront. The shop's provider folder only
  * passes its meta and address:
  *
- *   export const akimlaProvider = createSuperketProvider({ meta, baseUrl: "https://www.akimla.com" });
+ *   export const akimlaProvider = createQukasoftProvider({ meta, baseUrl: "https://www.akimla.com" });
  */
-export const createSuperketProvider = (shop: SuperketShop): ProviderModule => {
-  const meta: ProviderMeta = { ...shop.meta, platform: "superKET", capabilities: { ...shop.meta.capabilities, details: "yes" } };
+export const createQukasoftProvider = (shop: QukasoftShop): ProviderModule => {
+  const meta: ProviderMeta = { ...shop.meta, platform: "Qukasoft", capabilities: { ...shop.meta.capabilities, details: "yes" } };
   return {
     meta,
     hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
@@ -95,10 +95,10 @@ export const createSuperketProvider = (shop: SuperketShop): ProviderModule => {
         const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${new URLSearchParams({ k: query })}`, {
           headers: { accept: "text/html", "accept-language": "tr" },
         });
-        const { items, warnings } = parseItems(shop.meta.id, "search result card", RawSuperketCard, extractCards(shop.meta.id, body));
+        const { items, warnings } = parseItems(shop.meta.id, "search result card", RawQukasoftCard, extractCards(shop.meta.id, body));
         const ranked = rankByQuery(query, items, (card) => ({ text: card.name, available: card.inStock !== false }));
         const fetchedAt = now().toISOString();
-        return { offers: ranked.slice(0, limit).map((card) => toSuperketOffer(shop, card, fetchedAt)), warnings };
+        return { offers: ranked.slice(0, limit).map((card) => toQukasoftOffer(shop, card, fetchedAt)), warnings };
       },
     }),
   };

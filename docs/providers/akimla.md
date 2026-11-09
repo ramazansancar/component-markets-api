@@ -1,6 +1,6 @@
 # Akımla
 
-Turkish shop for professional and hobby electronics, <https://www.akimla.com>. Id: `akimla`. Runs on superKET, read through the [superKET platform adapter](../../src/platforms/superket/api.ts).
+Turkish shop for professional and hobby electronics, <https://www.akimla.com>. Id: `akimla`. Runs on Qukasoft, read through the [Qukasoft platform adapter](../../src/platforms/qukasoft/api.ts).
 
 ## Access
 

@@ -1,4 +1,4 @@
-import { createSuperketProvider } from "../../platforms/superket/index.js";
+import { createQukasoftProvider } from "../../platforms/qukasoft/index.js";
 import type { ProviderMeta } from "../types.js";
 
 export const meta: ProviderMeta = {
@@ -17,4 +17,4 @@ export const meta: ProviderMeta = {
   contract: { query: "arduino" },
 };
 
-export const alpgenroboticsProvider = createSuperketProvider({ meta, baseUrl: "https://www.alpgenrobotics.com" });
+export const alpgenroboticsProvider = createQukasoftProvider({ meta, baseUrl: "https://www.alpgenrobotics.com" });
