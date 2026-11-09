@@ -46,6 +46,7 @@ import { motorobitProvider } from "./motorobit/index.js";
 import { ozdisanProvider } from "./ozdisan/index.js";
 import { pilyurduProvider } from "./pilyurdu/index.js";
 import { powerenerjiProvider } from "./powerenerji/index.js";
+import { radikalsolarProvider } from "./radikalsolar/index.js";
 import { robiduckProvider } from "./robiduck/index.js";
 import { robitshopProvider } from "./robitshop/index.js";
 import { robizProvider } from "./robiz/index.js";
@@ -136,6 +137,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   ozdisanProvider,
   pilyurduProvider,
   powerenerjiProvider,
+  radikalsolarProvider,
   robiduckProvider,
   robitshopProvider,
   robizProvider,
