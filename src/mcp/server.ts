@@ -32,7 +32,6 @@ const BASE_INSTRUCTIONS =
   "extra.priceRounded means the price is rounded to whole units and can be some percent off, which matters on cheap parts in quantity. " +
   "extra.priceNotShown means the product is out of stock and the shop hides the figure given. " +
   "To find the same product across shops, compare both sku and mpn: shops selling from one supplier's XML feed share stock codes, so the same code is a strong hint even when it is not a manufacturer's part number. " +
-  "When quoting a price, give the offer's url and when it was read (fetchedAt): prices change, and some shops ask for exactly that. " +
   "get_product reads one product's description and technical data. It costs the shop a page, so use it on the few " +
   "offers you are deciding between, not on every result. Shops sell the same imported module under different names " +
   "and brands: compare what is in the specs and description (size, voltage, pack quantity, contents), and say when a " +

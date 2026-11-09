@@ -4,9 +4,7 @@ Turkish solar energy shop: panels, inverters, batteries, charge controllers and 
 
 ## Access
 
-No API. The adapter reads the search result page, `/arama?k=<query>`, and takes each product card's name, link and prices. `robots.txt` allows it, and points AI assistants to the shop's [llms.txt](https://www.solardepo.com/llms.txt). One page per user search, spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-09.
-
-The shop's note to assistants, in its llms.txt: give the product page's link, and give a price only as seen on the page, with its date. Every offer carries both: `url` and `fetchedAt`.
+No API. The adapter reads the search result page, `/arama?k=<query>`, and takes each product card's name, link and prices. `robots.txt` allows it. One page per user search, spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-09.
 
 Only the first result page is read (24 products).
 
@@ -19,4 +17,4 @@ Only the first result page is read (24 products).
 
 ## Shipping
 
-The shop says shipping is free on packages (its llms.txt, checked 2026-11-09). Ships from Turkey within Turkey. Deliveries abroad: not known.
+The shop says shipping is free on packages (checked 2026-11-09). Ships from Turkey within Turkey. Deliveries abroad: not known.
