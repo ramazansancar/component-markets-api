@@ -3,7 +3,7 @@ import { decodeEntities } from "../../core/html.js";
 import { priceBreak, TR_STANDARD_VAT } from "../../core/vat.js";
 import { parseItems } from "../../providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "../../providers/types.js";
-import { CARD_START, RawPlatinCard, RESULT_LIST_MARKER } from "./api.js";
+import { CARD_STARTS, RawPlatinCard, RESULT_LIST_MARKER } from "./api.js";
 
 export interface PlatinShop {
   meta: ProviderMeta;
@@ -42,12 +42,14 @@ export const extractCards = (provider: string, html: string): unknown[] => {
       `${RESULT_LIST_MARKER}: not found; the shop no longer renders search results the way PlatinMarket's theme did`,
     ]);
   }
-  const starts = [...html.matchAll(CARD_START)].map((match) => match.index);
+  const matches = CARD_STARTS.map((pattern) => [...html.matchAll(pattern)].map((match) => match.index));
+  const starts = matches.find((found) => found.length > 0) ?? [];
   return starts.map((start, index) => {
     const card = html.slice(start, starts[index + 1] ?? start + 8000);
-    const title = /<a class="[^"]*\burun_ismi urun_ismi_(\d+)" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(card);
+    const title = /<a class="(?:[^"]*\s)?urun_ismi_(\d+)" href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(card);
     const price = moneyIn(card, "urun_fiyati");
     const withVat = moneyIn(card, "urun_kdvdahil_fiyati");
+    const listWithVat = moneyIn(card, "indirimsiz_urun_kdvdahil_fiyati");
     return {
       id: title?.[1] ?? null,
       name: title ? textOf(title[3]!) : null,
@@ -55,16 +57,23 @@ export const extractCards = (provider: string, html: string): unknown[] => {
       price,
       listPrice: moneyIn(card, "indirimsiz_urun_fiyati"),
       priceWithVat: withVat && { amount: withVat.amount, currency: withVat.currency },
-      hasAddToCart: /class="addToCart\b/.test(card),
+      listPriceWithVat: listWithVat && { amount: listWithVat.amount, currency: listWithVat.currency },
+      hasAddToCart: /class="(?:addToCart|urun_sepete_ekle)\b/.test(card),
       lowStock: card.includes("kitik_stok_urun_ikon") || card.includes("kritik_stok_urun_ikon"),
       sameDayShipping: card.includes("ayni_gun_kargo_urun_ikon"),
+      freeShipping: card.includes("kargo_bedavali_urun_ikon"),
+      outOfStock: card.includes('class="urun_stok_yok"'),
     };
   });
 };
 
 export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: string): Offer => {
-  const withVat = card.priceWithVat.amount;
-  const own = { amount: card.price.amount, currency: currencyCode(card.price.currency), vat: card.price.plusVat ? "excluded" : "included" };
+  const withVat = card.priceWithVat?.amount ?? 0;
+  const own = card.price && {
+    amount: card.price.amount,
+    currency: currencyCode(card.price.currency),
+    vat: card.price.plusVat ? "excluded" : "included",
+  };
   return {
     provider: shop.meta.id,
     sku: null,
@@ -76,7 +85,8 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
     moq: null,
     orderMultiple: null,
     packaging: null,
-    priceBreaks: withVat > 0 ? [priceBreak(1, withVat, currencyCode(card.priceWithVat.currency), shop.meta.priceBasis, VAT)] : [],
+    priceBreaks:
+      card.priceWithVat && withVat > 0 ? [priceBreak(1, withVat, currencyCode(card.priceWithVat.currency), shop.meta.priceBasis, VAT)] : [],
     vat: VAT,
     leadTimeDays: null,
     lifecycle: null,
@@ -86,13 +96,17 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
     priceBasis: shop.meta.priceBasis,
     extra: {
       // The shop prices the product in this currency and converts it to TL at its own rate.
-      priceInProductCurrency: own,
-      ...(card.listPrice && card.listPrice.amount > card.price.amount
+      ...(own ? { priceInProductCurrency: own } : {}),
+      ...(own && card.listPrice && card.listPrice.amount > own.amount
         ? { listPriceInProductCurrency: { amount: card.listPrice.amount, currency: currencyCode(card.listPrice.currency), vat: own.vat } }
+        : {}),
+      ...(card.listPriceWithVat && card.listPriceWithVat.amount > withVat
+        ? { listPriceWithVat: { amount: card.listPriceWithVat.amount, currency: currencyCode(card.listPriceWithVat.currency) } }
         : {}),
       inStock: card.hasAddToCart,
       ...(card.lowStock ? { lowStock: true } : {}),
       ...(card.sameDayShipping ? { sameDayShipping: true } : {}),
+      ...(card.freeShipping ? { freeShipping: true } : {}),
       productId: card.id,
     },
     fetchedAt,

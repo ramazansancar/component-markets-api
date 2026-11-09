@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { HttpClient } from "../core/http.js";
 import { domirobotProvider } from "../providers/domirobot/index.js";
+import { enerjipaneliProvider } from "../providers/enerjipaneli/index.js";
 import { komponentciProvider } from "../providers/komponentci/index.js";
 import { OfferSchema, type ProviderModule } from "../providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
@@ -46,6 +47,31 @@ describe("PlatinMarket platform", () => {
     assert.equal(redboard!.extra.lowStock, true);
   });
 
+  it("reads Enerji Paneli's other theme: TL prices with VAT only", async () => {
+    const { provider } = shopWith(enerjipaneliProvider, page("enerjipaneli-search-aku.html"));
+    const answer = await provider.search("akü", { limit: 10 });
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 5);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const [battery] = answer.offers;
+    assert.equal(battery!.description, "12.8 V Volt 100 Ah Amper 1280 Wh Lityum Batarya Lifepo4 Lityum Akü");
+    assert.equal(battery!.url, "https://www.enerjipaneli.com/128-v-volt-100-ah-amper-1280-wh-lityum-batarya-lifepo4-lityum-aku-pmu280");
+    assert.equal(battery!.priceBreaks[0]!.unitPriceIncVat, 17350.2);
+    assert.deepEqual(battery!.extra.listPriceWithVat, { amount: 20655, currency: "TRY" });
+    assert.equal(battery!.extra.priceInProductCurrency, undefined);
+    assert.equal(battery!.extra.inStock, true);
+    assert.equal(battery!.extra.productId, "280");
+
+    assert.equal(answer.offers[3]!.extra.freeShipping, true);
+
+    const soldOut = answer.offers[4]!;
+    assert.equal(soldOut.description, "Tommatech 430 Wp Topcon Hulf Cut Multi Busbar Güneş Paneli 430 W Watt Solar Panel");
+    assert.equal(soldOut.stock, 0);
+    assert.equal(soldOut.extra.inStock, false);
+    assert.deepEqual(soldOut.priceBreaks, []);
+  });
+
   it("finds nothing on a page with no results", async () => {
     const { provider } = shopWith(komponentciProvider, page("komponentci-search-empty.html"));
     assert.deepEqual(await provider.search("zzqqxx", { limit: 5 }), { offers: [], warnings: [] });
@@ -64,7 +90,7 @@ describe("PlatinMarket platform", () => {
     const answer = await provider.search("arduino", { limit: 10 });
     assert.equal(answer.offers.length, 3);
     assert.equal(answer.warnings[0]!.subject, "search result card");
-    assert.deepEqual(answer.warnings[0]!.issues, ["[].priceWithVat: Invalid input: expected object, received null"]);
+    assert.deepEqual(answer.warnings[0]!.issues, ["[].priceWithVat: expected a price on a card not marked out of stock"]);
   });
 
   it("calls a page without the result list a format change", async () => {

@@ -16,6 +16,12 @@ import { z } from "zod";
  *     <div class="urun_kdvdahil_fiyati">790,16&nbsp;<span>TL</span></div>   with VAT, in TL
  *     <a class="addToCart ...">Sepete Ekle</a>
  *
+ * Another theme (Enerji Paneli, 2026-11-09) wraps each product in a plain
+ * <div class="urun">, links it as `urun_ismi_280`, and shows only TL prices with
+ * VAT: `urun_kdvdahil_fiyati`, and `indirimsiz_urun_kdvdahil_fiyati` before a
+ * discount. Its cart button is `urun_sepete_ekle`, and a
+ * product out of stock has `urun_stok_yok` and no price.
+ *
  * robots.txt disallows `/arama` for every crawler; the user's decision for
  * this project is that search pages are read anyway, politely (see the
  * provider guides).
@@ -24,8 +30,8 @@ import { z } from "zod";
 /** Where the result list sits; on every search page, with results or without. */
 export const RESULT_LIST_MARKER = 'class="urunler_main"';
 
-/** Where each product card starts. */
-export const CARD_START = /<div class="position-relative urun_ic card[^"]*">/g;
+/** Where each product card starts: the default theme first, since it nests its cards in the other theme's wrapper. */
+export const CARD_STARTS = [/<div class="position-relative urun_ic card[^"]*">/g, /<div class="urun">/g];
 
 /** "1.234,56" as written on the page. */
 const turkishAmount = z
@@ -36,19 +42,29 @@ const turkishAmount = z
 const money = z.object({ amount: turkishAmount, currency: z.string().min(1) });
 
 /** One card, as read by the adapter's extractor; fields the card lacks are null. */
-export const RawPlatinCard = z.object({
-  id: z.string().regex(/^\d+$/, "expected the product's number"),
-  name: z.string().min(1),
-  /** Path of the product page, ending in -pmu<id>. */
-  path: z.string().startsWith("/"),
-  /** The price in the product's own currency, as the card shows it. */
-  price: money.extend({ plusVat: z.boolean() }),
-  /** The price before a discount, same currency and basis as price. */
-  listPrice: money.extend({ plusVat: z.boolean() }).nullable(),
-  /** The price with VAT, in TL. */
-  priceWithVat: money,
-  hasAddToCart: z.boolean(),
-  lowStock: z.boolean(),
-  sameDayShipping: z.boolean(),
-});
+export const RawPlatinCard = z
+  .object({
+    id: z.string().regex(/^\d+$/, "expected the product's number"),
+    name: z.string().min(1),
+    /** Path of the product page, ending in -pmu<id>. */
+    path: z.string().startsWith("/"),
+    /** The price in the product's own currency, as the card shows it; absent from some themes. */
+    price: money.extend({ plusVat: z.boolean() }).nullable(),
+    /** The price before a discount, same currency and basis as price. */
+    listPrice: money.extend({ plusVat: z.boolean() }).nullable(),
+    /** The price with VAT, in TL. A card marked out of stock shows none (Enerji Paneli). */
+    priceWithVat: money.nullable(),
+    /** The price with VAT before a discount, on themes that show it instead of listPrice. */
+    listPriceWithVat: money.nullable(),
+    hasAddToCart: z.boolean(),
+    lowStock: z.boolean(),
+    sameDayShipping: z.boolean(),
+    freeShipping: z.boolean(),
+    outOfStock: z.boolean(),
+  })
+  .superRefine((card, context) => {
+    if (!card.priceWithVat && !card.outOfStock) {
+      context.addIssue({ code: "custom", path: ["priceWithVat"], message: "expected a price on a card not marked out of stock" });
+    }
+  });
 export type RawPlatinCard = z.infer<typeof RawPlatinCard>;
