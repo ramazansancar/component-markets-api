@@ -25,6 +25,7 @@ import { elektronikportProvider } from "./elektronikport/index.js";
 import { elektrovadiProvider } from "./elektrovadi/index.js";
 import { emosmarketingProvider } from "./emosmarketing/index.js";
 import { enerjiburadaProvider } from "./enerjiburada/index.js";
+import { enerjimarProvider } from "./enerjimar/index.js";
 import { enerjipaneliProvider } from "./enerjipaneli/index.js";
 import { entegreciProvider } from "./entegreci/index.js";
 import { entegredunyasiProvider } from "./entegredunyasi/index.js";
@@ -121,6 +122,7 @@ export const PROVIDERS: readonly ProviderModule[] = [
   elektrovadiProvider,
   emosmarketingProvider,
   enerjiburadaProvider,
+  enerjimarProvider,
   enerjipaneliProvider,
   entegreciProvider,
   entegredunyasiProvider,

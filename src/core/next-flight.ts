@@ -37,18 +37,42 @@ const balanced = (text: string, start: number): string | null => {
   return null;
 };
 
-/** The first value of a key in the payload, parsed, e.g. flightValue(payload, "products"). null when not there or unreadable. */
+/**
+ * The text a `"$<id>"` reference points to. Long strings are sent as their own
+ * rows, `<id>:T<length>,<text>`, with the id and the UTF-8 byte length in hex.
+ * A value that is not a reference comes back as it is; null when the row is not there.
+ */
+export const flightText = (payload: string, value: string): string | null => {
+  const id = /^\$([0-9a-f]+)$/i.exec(value)?.[1];
+  if (!id) return value;
+  const head = new RegExp(`(?:^|\\n)${id}:T([0-9a-f]+),`, "i").exec(payload);
+  if (!head) return null;
+  const start = head.index + head[0].length;
+  const bytes = Number.parseInt(head[1]!, 16);
+  // A character is at least one byte, so the text is within the next `bytes` characters.
+  return Buffer.from(payload.slice(start, start + bytes), "utf8")
+    .subarray(0, bytes)
+    .toString("utf8");
+};
+
+/**
+ * The first array or object value of a key in the payload, parsed, e.g.
+ * flightValue(payload, "products"). Other values of the key (references such as
+ * "$5f:props:...") are skipped. null when there is none or it is unreadable.
+ */
 export const flightValue = (payload: string, key: string): unknown => {
-  const at = payload.indexOf(`"${key}":`);
-  if (at < 0) return null;
-  const start = at + key.length + 3;
-  const opening = payload[start];
-  if (opening !== "[" && opening !== "{") return null;
-  const literal = balanced(payload, start);
-  if (!literal) return null;
-  try {
-    return JSON.parse(literal);
-  } catch {
-    return null;
+  const marker = `"${key}":`;
+  for (let at = payload.indexOf(marker); at >= 0; at = payload.indexOf(marker, at + 1)) {
+    const start = at + marker.length;
+    const opening = payload[start];
+    if (opening !== "[" && opening !== "{") continue;
+    const literal = balanced(payload, start);
+    if (!literal) return null;
+    try {
+      return JSON.parse(literal);
+    } catch {
+      return null;
+    }
   }
+  return null;
 };

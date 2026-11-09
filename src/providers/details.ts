@@ -74,17 +74,19 @@ const imagesIn = (html: string, baseUrl: string): string[] =>
  * What a shop's product page says about a product, from the platform's element
  * and the page's schema.org data. A page with neither is no longer the page
  * the adapter was written for; a product with no description is normal, and so
- * is an empty element.
+ * is an empty element. `descriptionHtml` is for a page that carries its
+ * description in its data rather than in an element; the adapter reads it.
  */
 export const detailsFromPage = (
   meta: ProviderMeta,
   url: string,
   html: string,
   shape: ProductPageShape,
-  fetchedAt: string
+  fetchedAt: string,
+  descriptionHtml?: string
 ): ProductDetails => {
   const structured = structuredProduct(html);
-  const block = firstBlock(html, shape);
+  const block = descriptionHtml === undefined ? firstBlock(html, shape) : { html: descriptionHtml, text: htmlToText(descriptionHtml) };
   if (!structured && !block) {
     throw new ProviderSchemaError(meta.id, "product page", [
       "description: no schema.org Product and none of the expected elements on the page; the shop's theme has probably changed",
@@ -95,7 +97,10 @@ export const detailsFromPage = (
   const statedMpn = structured?.mpn ?? null;
   const mpn = statedMpn && !/^\d+$/.test(statedMpn) ? statedMpn : null;
   const barcodes = [structured?.gtin, statedMpn && /^\d{12,14}$/.test(statedMpn) ? statedMpn : null].filter((code) => code != null);
-  const descriptionImages = !block?.text && block ? imagesIn(block.html, url) : [];
+  // A description that is only the product's name, or nothing, says the rest in its pictures.
+  const saysNothing = (text: string) =>
+    !text || text.replace(/\s+/g, " ").toLowerCase() === (structured?.name ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  const descriptionImages = block && saysNothing(block.text) ? imagesIn(block.html, url) : [];
   const specBlocks = (shape.specs ?? []).map((match) => elementMatching(html, match)).filter((inner) => inner !== null);
   const specText = [...specBlocks.map(htmlToText), description ?? ""].join("\n");
   const fromText = specsFromText(specText);

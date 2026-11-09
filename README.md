@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-87-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-58-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-29-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-10-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-88-2ea44f)](#supported) [![Distributors](https://img.shields.io/badge/distributors-59-1f6feb)](#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-29-1f6feb)](#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-11-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -49,6 +49,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `elektrovadi` | [Elektrovadi](https://www.elektrovadi.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [elektrovadi.md](docs/providers/elektrovadi.md) |
 | `emosmarketing` | [Emos Marketing](https://www.emosmarketing.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [emosmarketing.md](docs/providers/emosmarketing.md) |
 | `enerjiburada` | [Enerji Burada](https://www.enerjiburada.com) | Distributor | TR | OpenCart | Search page | None | Not shown | [enerjiburada.md](docs/providers/enerjiburada.md) |
+| `enerjimar` | [Enerjimar](https://enerjimar.com) | Distributor | TR | akıllıticaret | Search page | None | Count | [enerjimar.md](docs/providers/enerjimar.md) |
 | `enerjipaneli` | [Enerji Paneli](https://www.enerjipaneli.com) | Distributor | TR | PlatinMarket | Search page | None | In stock only | [enerjipaneli.md](docs/providers/enerjipaneli.md) |
 | `entegreci` | [Entegreci](https://www.entegreci.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [entegreci.md](docs/providers/entegreci.md) |
 | `entegredunyasi` | [Entegre Dünyası](https://www.entegredunyasi.com.tr) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [entegredunyasi.md](docs/providers/entegredunyasi.md) |
