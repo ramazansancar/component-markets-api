@@ -48,13 +48,11 @@ const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(r
 /** Decodes a body with the charset of its content type, UTF-8 when none is given or the label is unknown. */
 export const decodeBody = (body: ArrayBuffer, contentType: string | null): string => {
   const charset = /charset\s*=\s*"?([\w.:-]+)/i.exec(contentType ?? "")?.[1];
-  let decoder: TextDecoder;
   try {
-    decoder = new TextDecoder(charset ?? "utf-8");
+    return new TextDecoder(charset ?? "utf-8").decode(body);
   } catch {
-    decoder = new TextDecoder("utf-8");
+    return new TextDecoder("utf-8").decode(body);
   }
-  return decoder.decode(body);
 };
 
 /** Reads Retry-After as seconds or as an HTTP date. */

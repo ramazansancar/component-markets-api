@@ -9,13 +9,13 @@
 #   runtime  the image that runs (default target)
 
 # --- deps -------------------------------------------------------------------
-FROM node:26-alpine AS deps
+FROM node:24-alpine AS deps
 
 WORKDIR /app
 
 # Copy manifests first so the dependency layer is cached independently of src.
 COPY package.json pnpm-lock.yaml ./
-# Node 25+ no longer ships corepack, so pnpm is installed with npm, at the
+# pnpm is installed with npm, since Node 25+ no longer ships corepack, at the
 # version package.json's packageManager field names: one place to bump it.
 RUN npm install -g "$(node -p "require('./package.json').packageManager")" \
   && pnpm install --frozen-lockfile
@@ -49,7 +49,7 @@ RUN pnpm prune --prod
 
 
 # --- runtime ----------------------------------------------------------------
-FROM node:26-alpine AS runtime
+FROM node:24-alpine AS runtime
 
 ENV NODE_ENV=production
 ENV RUNNING_IN_CONTAINER=true
