@@ -10,8 +10,8 @@ export const meta: ProviderMeta = {
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.robotdepom.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
-  // No page says whether prices include VAT; see the guide.
-  priceBasis: { vat: "unknown", duties: "n/a" },
+  // No page says so, but the cart does; see the guide.
+  priceBasis: { vat: "included", duties: "n/a" },
   capabilities: { search: "yes" },
   terms: {
     freeShippingFrom: { amount: 1000, currency: "TRY" },

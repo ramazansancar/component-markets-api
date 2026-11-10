@@ -96,11 +96,11 @@ describe("Qukasoft platform", () => {
     const set = answer.offers.find((offer) => offer.extra.productId === "50")!;
     assert.equal(set.description, "Arduino Süper Başlangıç Uno Seti");
     assert.equal(set.url, "https://www.robotdepom.com/arduino-super-baslangic-uno-seti");
-    assert.deepEqual(set.priceBreaks, [{ quantity: 1, unitPrice: 2640, unitPriceExVat: null, unitPriceIncVat: null, currency: "TRY" }]);
+    assert.deepEqual(set.priceBreaks, [{ quantity: 1, unitPrice: 2640, unitPriceExVat: 2200, unitPriceIncVat: 2640, currency: "TRY" }]);
     assert.equal(set.stock, null);
     assert.equal(set.extra.inStock, true);
     assert.equal(set.extra.listPrice, undefined);
-    assert.deepEqual(set.vat, { rate: null, source: null });
+    assert.deepEqual(set.vat, { rate: 20, source: "standard-rate" });
 
     const deneyap = answer.offers.find((offer) => offer.extra.productId === "51")!;
     assert.match(deneyap.description!, /WiFi & Bluetooth/);
