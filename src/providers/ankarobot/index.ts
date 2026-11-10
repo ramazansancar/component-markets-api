@@ -10,8 +10,8 @@ export const meta: ProviderMeta = {
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.ankarobot.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
-  // No page says whether prices include VAT; see the guide.
-  priceBasis: { vat: "unknown", duties: "n/a" },
+  // No page says so; the user checked that the prices include VAT; see the guide.
+  priceBasis: { vat: "included", duties: "n/a" },
   capabilities: { search: "yes" },
   terms: {
     freeShippingFrom: { amount: 2500, currency: "TRY" },
