@@ -71,6 +71,43 @@ describe("service.search", () => {
     );
   });
 
+  it("inStockOnly leaves out offers known to be sold out, keeps unknown stock, and asks for the most offers", async () => {
+    const seen: unknown[] = [];
+    const module = fakeModule(metaFor("shop"), (_query, options) => {
+      seen.push(options);
+      return {
+        offers: [
+          offerFor("shop", { url: "https://shop.test/zero", stock: 0 }),
+          offerFor("shop", { url: "https://shop.test/marked", stock: null, extra: { inStock: false } }),
+          offerFor("shop", { url: "https://shop.test/unknown", stock: null }),
+          offerFor("shop", { url: "https://shop.test/card", stock: null, extra: { soldOutOnCard: true } }),
+          offerFor("shop", { url: "https://shop.test/many", stock: 12 }),
+        ],
+        warnings: [],
+      };
+    });
+    const service = createService(configFor({ cacheTtlMs: 60_000 }), { providers: [module] });
+
+    const filtered = await service.search({ query: "x", limit: 2, inStockOnly: true });
+    assert.equal(filtered.inStockOnly, true);
+    const [result] = filtered.results;
+    assert.ok(result?.ok);
+    assert.deepEqual(
+      result.offers.map((offer) => offer.url),
+      ["https://shop.test/unknown", "https://shop.test/card"]
+    );
+    assert.equal(result.soldOutHidden, 2);
+    assert.deepEqual(seen[0], { limit: 50, inStockOnly: true });
+
+    // A plain search is a different question: not answered from the filtered one's cache.
+    const plain = await service.search({ query: "x", limit: 2 });
+    assert.equal(plain.inStockOnly, false);
+    assert.ok(plain.results[0]?.ok);
+    assert.equal(plain.results[0].offers.length, 2);
+    assert.equal(plain.results[0].soldOutHidden, undefined);
+    assert.deepEqual(seen[1], { limit: 2 });
+  });
+
   it("applies DISABLED_PROVIDERS after PROVIDERS", async () => {
     const a = fakeModule(metaFor("a"), () => ({ offers: [], warnings: [] }));
     const b = fakeModule(metaFor("b"), () => ({ offers: [], warnings: [] }));

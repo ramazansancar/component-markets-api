@@ -148,12 +148,15 @@ export const createApp = (service: Service): Hono => {
   app.get("/search", async (c) => {
     const limit = c.req.query("limit");
     const providers = c.req.query("providers");
+    const inStock = c.req.query("inStock");
     if (limit !== undefined && !/^\d+$/.test(limit)) throw new ValidationError("limit must be a whole number");
+    if (inStock !== undefined && !/^(1|0|true|false)$/.test(inStock)) throw new ValidationError("inStock must be 1, 0, true or false");
     return c.json(
       await service.search({
         query: c.req.query("q") ?? "",
         providers: providers ? providers.split(",") : undefined,
         limit: limit === undefined ? undefined : Number(limit),
+        inStockOnly: inStock === "1" || inStock === "true",
       })
     );
   });

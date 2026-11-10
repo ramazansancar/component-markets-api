@@ -195,9 +195,15 @@ export type ProviderMeta = z.infer<typeof ProviderMetaSchema>;
 export interface SearchOptions {
   /** Most offers to return. The service passes its own limit; adapters may stop fetching early. */
   limit: number;
+  /**
+   * Only products in stock are wanted. An adapter whose shop can filter on
+   * its side (Qukasoft's list=stoktakiler) asks it to, reading fewer pages;
+   * the service drops offers known to be sold out either way.
+   */
+  inStockOnly?: boolean;
 }
 
-export type LookupOptions = SearchOptions;
+export type LookupOptions = Pick<SearchOptions, "limit">;
 
 /**
  * A provider's answer had parts its adapter could not read. Shown to the

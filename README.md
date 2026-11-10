@@ -239,7 +239,9 @@ PROVIDERS=pilpaketi,filamentmarketim,voltpilbatarya,yapibahce,pilevreni
 | --- | --- |
 | `GET /health` | Liveness probe, never authenticated |
 | `GET /providers` | Installed providers, whether each is configured, region, customs model, price basis |
-| `GET /search?q=&providers=&limit=` | Search across providers in parallel |
+| `GET /search?q=&providers=&limit=&inStock=` | Search across providers in parallel; `inStock=1` leaves out offers the shop says are sold out |
+| `GET /product?provider=&url=` | One product's description and technical data, from a search result's address |
+| `GET /cache`, `DELETE /cache` | Response cache statistics, and emptying it |
 | `GET /openapi.json` | OpenAPI 3.1 description |
 | `POST /mcp` | MCP over Streamable HTTP |
 
@@ -250,8 +252,11 @@ A provider that fails is listed with its error; the others still answer. Provide
 | Tool | |
 | --- | --- |
 | `providers_list` | Providers, configuration, region and price basis |
-| `part_search` | Search across providers |
+| `part_search` | Search across providers; `inStockOnly: true` leaves out offers the shop says are sold out |
+| `get_product` | One product's description and technical data, for the few offers being compared |
 | `issue_report` | Only with `GITHUB_TOKEN`: files a format-change report, as a dry run first |
+
+With `inStockOnly`, offers whose stock the shop does not state are kept, and each provider's `soldOutHidden` says how many it left out. Qukasoft shops are asked for their in-stock list directly, which reads fewer pages.
 
 ## When a provider changes its format
 

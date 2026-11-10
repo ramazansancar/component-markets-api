@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { Config } from "@/core/config.js";
-import type { Offer, Provider, ProviderAnswer, ProviderMeta, ProviderModule } from "@/providers/types.js";
+import type { Offer, Provider, ProviderAnswer, ProviderMeta, ProviderModule, SearchOptions } from "@/providers/types.js";
 
 export const configFor = (overrides: Partial<Config> = {}): Config => ({
   host: "127.0.0.1",
@@ -77,7 +77,7 @@ export const offerFor = (provider: string, overrides: Partial<Offer> = {}): Offe
 /** A provider module answering from a function, counting calls. */
 export const fakeModule = (
   meta: ProviderMeta,
-  search: (query: string) => ProviderAnswer | Promise<ProviderAnswer>
+  search: (query: string, options: SearchOptions) => ProviderAnswer | Promise<ProviderAnswer>
 ): ProviderModule & { calls: () => number } => {
   let calls = 0;
   return {
@@ -85,9 +85,9 @@ export const fakeModule = (
     calls: () => calls,
     create: (): Provider => ({
       meta,
-      search: async (query) => {
+      search: async (query, options) => {
         calls++;
-        return search(query);
+        return search(query, options);
       },
     }),
   };

@@ -118,13 +118,20 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
         query: z.string().min(1).max(MAX_QUERY_LENGTH).describe("Part number (e.g. NE555P) or words (e.g. DHT22 sensor module)."),
         providers: z.array(z.string().min(1)).optional().describe("Provider ids from providers_list. Default: every configured one."),
         limit: z.number().int().min(1).max(MAX_SEARCH_LIMIT).optional().describe("Most offers per provider, default 10."),
+        inStockOnly: z
+          .boolean()
+          .optional()
+          .describe(
+            "Leave out offers the shop says are sold out. Offers whose stock the shop does not state are kept. " +
+              "Each provider's soldOutHidden says how many were left out."
+          ),
       },
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     logger.wrap(
       "part_search",
-      safely(({ query, providers, limit }: { query: string; providers?: string[]; limit?: number }) =>
-        service.search({ query, providers, limit })
+      safely(({ query, providers, limit, inStockOnly }: { query: string; providers?: string[]; limit?: number; inStockOnly?: boolean }) =>
+        service.search({ query, providers, limit, inStockOnly })
       )
     )
   );

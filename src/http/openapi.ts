@@ -116,6 +116,14 @@ export const buildOpenApiDocument = (serverUrl: string, version: string) => ({
             required: false,
             schema: { type: "integer", minimum: 1, maximum: MAX_SEARCH_LIMIT, default: DEFAULT_SEARCH_LIMIT },
           },
+          {
+            name: "inStock",
+            in: "query",
+            required: false,
+            description:
+              "1 or true: leave out offers the shop says are sold out (offers whose stock it does not state are kept); each provider's soldOutHidden counts them.",
+            schema: { type: "string", enum: ["1", "0", "true", "false"] },
+          },
         ],
         responses: {
           "200": {
@@ -137,11 +145,13 @@ export const buildOpenApiDocument = (serverUrl: string, version: string) => ({
                           ok: { type: "boolean" },
                           cached: { type: "boolean" },
                           offers: { type: "array", items: { $ref: "#/components/schemas/Offer" } },
+                          soldOutHidden: { type: "integer", description: "With inStock: offers left out as sold out." },
                           error: error.properties.error,
                         },
                       },
                     },
                     skipped: { type: "array", items: { type: "object" } },
+                    inStockOnly: { type: "boolean" },
                     warnings: { type: "array", items: { $ref: "#/components/schemas/Warning" } },
                   },
                 },

@@ -50,6 +50,15 @@ describe("HTTP API", () => {
     assert.equal(response.status, 400);
     assert.equal(((await response.json()) as ErrorResponse).error.code, "validation_error");
     assert.equal((await appWith().request("http://localhost/search?q=x&limit=two")).status, 400);
+    assert.equal((await appWith().request("http://localhost/search?q=x&inStock=yes")).status, 400);
+  });
+
+  it("passes inStock=1 on as inStockOnly", async () => {
+    const search = (await (await appWith().request("http://localhost/search?q=NE555&inStock=1")).json()) as SearchResult;
+    assert.equal(search.inStockOnly, true);
+    const [first] = search.results;
+    assert.ok(first?.ok);
+    assert.equal(first.soldOutHidden, 0);
   });
 
   it("refuses foreign host names without a token, and anything without the token once one is set", async () => {

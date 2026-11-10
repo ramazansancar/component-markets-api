@@ -22,6 +22,13 @@ export const DEFAULT_SEARCH_LIMIT = 10;
 export const MAX_SEARCH_LIMIT = 50;
 export const MAX_QUERY_LENGTH = 200;
 
+/**
+ * The shop says it is sold out: a count of zero, or a sold-out mark. An offer
+ * whose stock the shop does not state, or whose card and page disagree
+ * (extra.soldOutOnCard), is not known to be sold out.
+ */
+export const isSoldOut = (offer: Offer): boolean => offer.stock === 0 || offer.extra.inStock === false;
+
 /** Descriptions change rarely, and each read is a whole page from the shop. */
 const PRODUCT_TTL_MS = 24 * 60 * 60_000;
 
@@ -35,7 +42,15 @@ export interface ProviderInfo extends Omit<ProviderMeta, "env" | "contract"> {
 }
 
 export type ProviderResult =
-  | { provider: string; ok: true; cached: boolean; offers: Offer[]; terms?: ShopTerms }
+  | {
+      provider: string;
+      ok: true;
+      cached: boolean;
+      offers: Offer[];
+      terms?: ShopTerms;
+      /** With inStockOnly: offers left out because the shop says they are sold out. */
+      soldOutHidden?: number;
+    }
   | { provider: string; ok: false; error: ErrorBody };
 
 export interface SkippedProvider {
@@ -51,6 +66,8 @@ export interface SearchRequest {
   providers?: string[];
   /** Most offers per provider. */
   limit?: number;
+  /** Leave out offers known to be sold out. Offers whose stock the shop does not say are kept. */
+  inStockOnly?: boolean;
 }
 
 export interface SearchResult {
@@ -58,6 +75,8 @@ export interface SearchResult {
   limit: number;
   results: ProviderResult[];
   skipped: SkippedProvider[];
+  /** Whether offers known to be sold out were left out. */
+  inStockOnly: boolean;
   /**
    * Responses that did not match what an adapter expects (a provider changed
    * its format) and adapter output that broke the offer contract. Each one
@@ -215,10 +234,16 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
     const limit = normaliseLimit(request.limit);
     const { chosen, skipped } = select(request.providers);
     const warnings: ProviderWarning[] = [];
+    const inStockOnly = request.inStockOnly === true;
+    // Adapters cut their answer to the limit; ask for the most, so sold-out offers
+    // left out below do not leave fewer offers than there are in stock.
+    const askLimit = inStockOnly ? MAX_SEARCH_LIMIT : limit;
 
     const settled = await Promise.allSettled(
       chosen.map((module) =>
-        ask(module, { op: "search", provider: module.meta.id, query, limit }, (provider) => provider.search(query, { limit }))
+        ask(module, { op: "search", provider: module.meta.id, query, limit: askLimit, inStockOnly }, (provider) =>
+          provider.search(query, { limit: askLimit, ...(inStockOnly ? { inStockOnly } : {}) })
+        )
       )
     );
 
@@ -227,12 +252,14 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
       if (outcome.status === "fulfilled") {
         warnings.push(...outcome.value.warnings);
         const { terms } = chosen[index]!.meta;
+        const offers = inStockOnly ? outcome.value.offers.filter((offer) => !isSoldOut(offer)) : outcome.value.offers;
         return {
           provider,
           ok: true,
           cached: outcome.value.cached,
-          offers: outcome.value.offers.slice(0, limit),
+          offers: offers.slice(0, limit),
           ...(terms ? { terms } : {}),
+          ...(inStockOnly ? { soldOutHidden: outcome.value.offers.length - offers.length } : {}),
         };
       }
       const error = outcome.reason;
@@ -246,7 +273,7 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
       return { provider, ok: false, error: body };
     });
 
-    return { query, limit, results, skipped, warnings };
+    return { query, limit, results, skipped, inStockOnly, warnings };
   };
 
   /** The address has to be on the shop's own site, so a tool call cannot make this server fetch anything else. */

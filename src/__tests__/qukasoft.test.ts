@@ -249,6 +249,12 @@ describe("Qukasoft platform", () => {
     );
   });
 
+  it("asks the shop for products in stock only when told to", async () => {
+    const { provider, calls } = shopWith(akimlaProvider, page("akimla-search-arduino.html"));
+    await provider.search("arduino", { limit: 10, inStockOnly: true });
+    assert.equal(calls[0]!.url, "https://www.akimla.com/arama?k=arduino&list=stoktakiler");
+  });
+
   it("names the platform and spaces requests", () => {
     assert.equal(akimlaProvider.meta.platform, "Qukasoft");
     assert.equal(akimlaProvider.meta.capabilities.details, "yes");

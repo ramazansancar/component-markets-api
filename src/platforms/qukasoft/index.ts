@@ -153,11 +153,13 @@ export const createQukasoftProvider = (shop: QukasoftShop): ProviderModule => {
     create: ({ http, now = () => new Date() }: ProviderContext) => ({
       meta,
       getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
-      async search(query, { limit }) {
+      async search(query, { limit, inStockOnly }) {
         // Every result page: the shop lists its newest matches first, 24 a page, and has no relevance order.
         const cards: unknown[] = [];
         const seen = new Set<string>();
-        let url: string | null = `${shop.baseUrl}/arama?${new URLSearchParams({ k: query })}`;
+        // The shop's own "Sadece stoktakileri göster": fewer pages, and its page links keep it (2026-11-10).
+        const params = new URLSearchParams({ k: query, ...(inStockOnly ? { list: "stoktakiler" } : {}) });
+        let url: string | null = `${shop.baseUrl}/arama?${params}`;
         for (let page = 1; url; page++) {
           const { body } = await http.text(shop.meta.id, url, { headers: { accept: "text/html", "accept-language": "tr" } });
           let added = 0;
