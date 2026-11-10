@@ -174,6 +174,65 @@ Node 22.9 or later. Any package manager works; the repository tracks pnpm's lock
 pnpm install && pnpm build && pnpm start     # or: npm install && npm run build && npm start
 ```
 
+## Configuration
+
+Everything is optional; set what you need in `.env` (start from [.env.example](.env.example)) or in your MCP client's configuration.
+
+| Variable | Default | |
+| --- | --- | --- |
+| `PROVIDERS` | every provider | Provider ids to search, comma-separated. Unset: all of them |
+| `DISABLED_PROVIDERS` | none | Provider ids to leave out, applied after `PROVIDERS` |
+| `HOST` / `PORT` | `127.0.0.1` / `8792` | Where the HTTP server listens |
+| `API_TOKEN` | none | Bearer token required on every request but `/health`; set it before exposing the server |
+| `ALLOWED_HOSTS` | none | Extra host names answered without `API_TOKEN` |
+| `LOG_LEVEL` | `info` | `silent`, `error`, `info` or `debug` |
+| `CACHE_TTL_SECONDS` / `CACHE_MAX_ENTRIES` | `300` / `500` | Response cache; `0` turns it off |
+| `GITHUB_TOKEN` | none | Lets the MCP `issue_report` tool file format-change reports |
+
+### Choosing providers
+
+A search asks every provider at once. To keep answers short and fast, or to search only the shops you buy from, list them in `PROVIDERS`. An unknown id stops the server at start, naming the known ones, so a typo cannot quietly drop a shop.
+
+In `.env`, for both the HTTP server and MCP:
+
+```sh
+PROVIDERS=robotistan,direnc,samm,robocombo,ozdisan
+```
+
+For one MCP client only, pass it on the command line (Docker) or in `env` (Node):
+
+```json
+{
+  "mcpServers": {
+    "component-markets": {
+      "command": "docker",
+      "args": ["compose", "--progress", "quiet", "run", "--rm", "-T", "-e", "PROVIDERS=robotistan,direnc,samm,robocombo,ozdisan", "mcp"]
+    }
+  }
+}
+```
+
+```json
+{
+  "mcpServers": {
+    "component-markets": {
+      "command": "node",
+      "args": ["/path/to/component-markets-api/dist/mcp/stdio.js"],
+      "env": { "PROVIDERS": "robotistan,direnc,samm,robocombo,ozdisan" }
+    }
+  }
+}
+```
+
+A starting point, the providers whose sites rank in the [Tranco list](https://tranco-list.eu/list/947N2/1000000) of the most visited million domains (list 947N2, read 2026-11-10), most visited first. The other 86 are not in that list; that says nothing about their prices or stock.
+
+```sh
+# Components, development boards, maker parts
+PROVIDERS=robotistan,robo90,ozdisan,direnc,karakoyelektronik,samm,merterelektronik,robolinkmarket,komponentci,motorobit,e-komponent,robocombo,robotzade,robiz,ulutaselektronik,voltaj,robotronik,hatfonelektronik
+# Batteries, filament, solar
+PROVIDERS=pilpaketi,filamentmarketim,voltpilbatarya,yapibahce,pilevreni
+```
+
 ## HTTP API
 
 | Endpoint | |

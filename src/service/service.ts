@@ -28,7 +28,7 @@ const PRODUCT_TTL_MS = 24 * 60 * 60_000;
 export interface ProviderInfo extends Omit<ProviderMeta, "env" | "contract"> {
   /** Ready to query: needs no variables, or has all of them. */
   configured: boolean;
-  /** Left out through DISABLED_PROVIDERS. */
+  /** Left out: not among PROVIDERS when that is set, or in DISABLED_PROVIDERS. */
   disabled: boolean;
   /** Variable names to set to enable it; values are never shown. */
   env: { name: string; secret: boolean; description: string; set: boolean }[];
@@ -110,7 +110,10 @@ const normaliseLimit = (value: number | undefined): number => {
  * behaves identically whichever way it was asked for.
  */
 export const createService = (config: Config, deps: ServiceDeps = {}) => {
-  const modules = (deps.providers ?? PROVIDERS).filter((module) => !config.disabledProviders.includes(module.meta.id));
+  /** Left out: not among PROVIDERS when that is set, or in DISABLED_PROVIDERS. */
+  const isOff = (id: string): boolean =>
+    (config.enabledProviders.length > 0 && !config.enabledProviders.includes(id)) || config.disabledProviders.includes(id);
+  const modules = (deps.providers ?? PROVIDERS).filter((module) => !isOff(module.meta.id));
   const allModules = deps.providers ?? PROVIDERS;
   const redactor = new Redactor(config.secrets);
   const http = deps.http ?? new HttpClient({ redactor, hostIntervals: hostIntervalsOf(modules) });
@@ -145,7 +148,7 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
   const providers = (): ProviderInfo[] =>
     allModules.map(({ meta }) => {
       const { env, contract: _contract, ...rest } = meta;
-      const disabled = config.disabledProviders.includes(meta.id);
+      const disabled = isOff(meta.id);
       const values = config.credentials[meta.id];
       return {
         ...rest,
@@ -185,7 +188,7 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
     for (const module of allModules) {
       const { id } = module.meta;
       if (wanted?.length && !wanted.includes(id)) continue;
-      if (config.disabledProviders.includes(id)) {
+      if (isOff(id)) {
         if (wanted?.length) skipped.push({ provider: id, reason: "disabled" });
         continue;
       }

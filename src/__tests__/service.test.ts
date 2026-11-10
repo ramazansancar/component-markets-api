@@ -45,6 +45,42 @@ describe("service.search", () => {
     assert.equal(module.calls(), 0);
   });
 
+  it("searches only the providers PROVIDERS names, and every one when it is empty", async () => {
+    const picked = fakeModule(metaFor("picked"), () => ({ offers: [], warnings: [] }));
+    const other = fakeModule(metaFor("other"), () => ({ offers: [], warnings: [] }));
+    const service = createService(configFor({ enabledProviders: ["picked"] }), { providers: [picked, other] });
+    const result = await service.search({ query: "x" });
+    assert.deepEqual(
+      result.results.map((r) => r.provider),
+      ["picked"]
+    );
+    assert.equal(other.calls(), 0);
+    assert.deepEqual((await service.search({ query: "x", providers: ["other"] })).skipped, [{ provider: "other", reason: "disabled" }]);
+    assert.deepEqual(
+      service.providers().map(({ id, disabled, configured }) => ({ id, disabled, configured })),
+      [
+        { id: "picked", disabled: false, configured: true },
+        { id: "other", disabled: true, configured: false },
+      ]
+    );
+
+    const all = createService(configFor(), { providers: [picked, other] });
+    assert.deepEqual(
+      (await all.search({ query: "y" })).results.map((r) => r.provider),
+      ["picked", "other"]
+    );
+  });
+
+  it("applies DISABLED_PROVIDERS after PROVIDERS", async () => {
+    const a = fakeModule(metaFor("a"), () => ({ offers: [], warnings: [] }));
+    const b = fakeModule(metaFor("b"), () => ({ offers: [], warnings: [] }));
+    const service = createService(configFor({ enabledProviders: ["a", "b"], disabledProviders: ["b"] }), { providers: [a, b] });
+    assert.deepEqual(
+      (await service.search({ query: "x" })).results.map((r) => r.provider),
+      ["a"]
+    );
+  });
+
   it("refuses an unknown provider, an empty query and a bad limit", async () => {
     const service = createService(configFor(), { providers: [fakeModule(metaFor("a"), () => ({ offers: [], warnings: [] }))] });
     await assert.rejects(service.search({ query: "x", providers: ["nope"] }), (error: ValidationError) =>

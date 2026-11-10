@@ -182,6 +182,15 @@ describe("loadConfig", () => {
     assert.deepEqual(config.allowedHosts, ["parts.local"]);
   });
 
+  it("reads PROVIDERS, empty meaning every provider, and stops on an unknown id", () => {
+    assert.deepEqual(loadConfig({}, providers).enabledProviders, []);
+    assert.deepEqual(loadConfig({ PROVIDERS: " Mouser , digikey" }, providers).enabledProviders, ["mouser", "digikey"]);
+    assert.throws(
+      () => loadConfig({ PROVIDERS: "mouser,mousr" }, providers),
+      (error: ConfigError) => error.message.includes("mousr") && error.message.includes("Known: mouser, digikey")
+    );
+  });
+
   it("rejects a bad number", () => {
     assert.throws(() => loadConfig({ PORT: "abc" }, providers), ConfigError);
   });

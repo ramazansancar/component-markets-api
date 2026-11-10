@@ -9,6 +9,7 @@ export const configFor = (overrides: Partial<Config> = {}): Config => ({
   logLevel: "silent",
   cacheTtlMs: 0,
   cacheMaxEntries: 10,
+  enabledProviders: [],
   disabledProviders: [],
   credentials: {},
   secrets: [],

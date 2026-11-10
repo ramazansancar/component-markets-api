@@ -38,7 +38,9 @@ export interface Config {
   /** Zero disables the in-memory response cache. */
   cacheTtlMs: number;
   cacheMaxEntries: number;
-  /** Provider ids to leave out entirely (DISABLED_PROVIDERS, comma-separated). */
+  /** Provider ids to use, all others left out (PROVIDERS, comma-separated). Empty: every provider. */
+  enabledProviders: string[];
+  /** Provider ids to leave out entirely (DISABLED_PROVIDERS, comma-separated), applied after PROVIDERS. */
   disabledProviders: string[];
   /**
    * Values of each provider's variables, keyed by provider id then variable
@@ -111,6 +113,21 @@ export const readGroup = (env: Env, label: string, names: readonly string[]): Re
   return Object.fromEntries(values) as Record<string, string>;
 };
 
+/**
+ * PROVIDERS: the providers to use. A misspelt id would otherwise leave a
+ * search with fewer providers than meant and no sign why, so unknown ids stop
+ * the start, naming the known ones.
+ */
+const readEnabledProviders = (env: Env, providers: readonly ProviderEnv[]): string[] => {
+  const wanted = readList(env, "PROVIDERS");
+  const known = providers.map((provider) => provider.id);
+  const unknown = wanted.filter((id) => !known.includes(id));
+  if (unknown.length > 0) {
+    throw new ConfigError(`PROVIDERS names unknown provider(s): ${unknown.join(", ")}. Known: ${known.join(", ")}`);
+  }
+  return wanted;
+};
+
 export const loadConfig = (env: Env, providers: readonly ProviderEnv[]): Config => {
   const apiToken = read(env, "API_TOKEN");
   const githubToken = read(env, "GITHUB_TOKEN");
@@ -141,6 +158,7 @@ export const loadConfig = (env: Env, providers: readonly ProviderEnv[]): Config 
     logLevel: readLogLevel(env),
     cacheTtlMs: readNumber(env, "CACHE_TTL_SECONDS", DEFAULT_CACHE_TTL_SECONDS, true) * 1000,
     cacheMaxEntries: readNumber(env, "CACHE_MAX_ENTRIES", 500),
+    enabledProviders: readEnabledProviders(env, providers),
     disabledProviders: readList(env, "DISABLED_PROVIDERS"),
     credentials,
     githubToken,
