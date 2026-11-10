@@ -1,0 +1,68 @@
+name: Provider problem
+description: A provider gives a wrong price, VAT, stock or link, fails, or finds nothing it should. For a provider_schema_changed warning, use "Provider format change" instead.
+title: "<provider>: "
+labels: ["provider-problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste API keys, cookies or personal data. If a result carried a `provider_schema_changed` warning, its link opens the "Provider format change" form already filled in: use that one.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider id
+      description: As in providers_list or the README table, e.g. robotistan, voltaj.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      multiple: true
+      options:
+        - Price differs from the shop's page
+        - VAT basis is wrong (with VAT / without VAT / not known)
+        - Stock or sold-out state is wrong
+        - Shipping terms (free shipping threshold, flat fee) are wrong
+        - Product name, code, brand or link is wrong
+        - get_product details are missing or wrong
+        - A product the shop sells is not found
+        - The provider returns an error (403, timeout, other)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: query
+    attributes:
+      label: Query or product address
+      description: What you searched for, or the product's address on the shop.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the shop shows
+      description: The price, stock, VAT wording or terms on the shop's own page, and when you looked. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What this project returned
+      description: The offer or error as returned (trim it to the relevant fields).
+      render: json
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it runs
+      options:
+        - Docker
+        - Node (npm / pnpm)
+        - Not sure
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From GET /health or the MCP server info.

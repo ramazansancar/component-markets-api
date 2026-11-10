@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest something new for comparing parts across shops (for example currency conversion, BOM checks, matching white-label modules).
+title: "Feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: The comparison or lookup you need, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      multiple: true
+      options:
+        - MCP tools
+        - HTTP API
+        - Provider data (fields on offers)
+        - Docs

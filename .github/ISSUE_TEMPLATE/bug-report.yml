@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in the HTTP API, the MCP server or the Docker image does not work, not tied to one provider.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a problem with one shop's results, use "Provider problem". Please do not paste API keys, tokens or the contents of your .env.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: The request (HTTP or MCP tool call) or command, and its input.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or logs
+      render: text
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it runs
+      options:
+        - Docker
+        - Node (npm / pnpm)
+        - MCP client (Claude, other)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From GET /health or the MCP server info.

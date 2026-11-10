@@ -1,0 +1,73 @@
+name: Provider request
+description: Suggest a shop or distributor of electronic components, maker parts or off-grid solar equipment to add.
+title: "Add provider: <shop name>"
+labels: ["provider-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. A provider is added when its prices can be read without logging in, and without going around anything the shop uses to keep automated clients out. Check the README's Supported and Coming tables first.
+  - type: input
+    id: name
+    attributes:
+      label: Shop name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Address
+      description: The storefront's home page, e.g. https://www.example.com.tr
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of shop
+      options:
+        - Distributor (manufacturers' parts, part numbers)
+        - Maker shop (modules, development boards, sensors)
+        - Off-grid / solar (panels, inverters, batteries)
+        - 3D printing (printers, filament)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country it sells from
+      placeholder: TR
+    validations:
+      required: true
+  - type: dropdown
+    id: prices
+    attributes:
+      label: Does it show prices without logging in?
+      options:
+        - "Yes"
+        - No, prices only after login
+        - No, by quote only
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: E-commerce platform, if known
+      description: For example T-Soft, IdeaSoft, ikas, Ticimax, OpenCart, WooCommerce, Qukasoft, PlatinMarket, softtr, Shopify. Often named in the page footer. Shops on a platform this project already reads are quick to add.
+  - type: input
+    id: api
+    attributes:
+      label: Official API or product feed, if any
+      description: Link to its documentation or file (for example a dealer XML/JSON feed).
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: VAT wording on its prices ("KDV Dahil", "+ KDV"), free shipping threshold, what it is good for.
+  - type: checkboxes
+    id: owner
+    attributes:
+      label: Shop owner
+      options:
+        - label: I run this shop and agree to it being listed.

@@ -227,6 +227,8 @@ docker compose -f docker-compose.dev.yml run --rm contract   # live format check
 
 To add a provider, copy [src/providers/_template](src/providers/_template/index.ts) and follow the steps at its top.
 
+To report a wrong price or a failing shop, or to suggest a shop, open an issue with one of the [issue forms](.github/ISSUE_TEMPLATE).
+
 ## License
 
 [MIT](LICENSE)
