@@ -256,6 +256,8 @@ A provider that fails is listed with its error; the others still answer. Provide
 | `get_product` | One product's description and technical data, for the few offers being compared |
 | `issue_report` | Only with `GITHUB_TOKEN`: files a format-change report, as a dry run first |
 
+MCP answers are compact by default, sized for a model's context: each offer gives the seller, the name (which usually carries the key spec, such as "8GB"), the price with VAT, stock and address, plus flags that change what price or stock means; what holds for a whole shop (VAT basis, shipping terms) is stated once, and shops with no match are listed by id. `detail: "full"` returns every field (codes, brand, price breaks with and without VAT, other currencies). On 2026-11-10 a "raspberry pi 5" search over 108 providers was 47 KB compact against 321 KB full. The HTTP API answers in full by default and compact with `detail=compact`.
+
 With `inStockOnly`, offers whose stock the shop does not state are kept, and each provider's `soldOutHidden` says how many it left out. Qukasoft shops are asked for their in-stock list directly, which reads fewer pages.
 
 ## When a provider changes its format

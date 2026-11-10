@@ -75,6 +75,15 @@ export const buildOpenApiDocument = (serverUrl: string, version: string) => ({
     "/providers": {
       get: {
         summary: "Installed providers, whether each is configured, region, customs model and price basis",
+        parameters: [
+          {
+            name: "detail",
+            in: "query",
+            required: false,
+            description: "full (default) or compact: id, name, kind, platform, country, VAT basis, configured.",
+            schema: { type: "string", enum: ["full", "compact"], default: "full" },
+          },
+        ],
         responses: { "200": { description: "Providers." } },
       },
     },
@@ -123,6 +132,14 @@ export const buildOpenApiDocument = (serverUrl: string, version: string) => ({
             description:
               "1 or true: leave out offers the shop says are sold out (offers whose stock it does not state are kept); each provider's soldOutHidden counts them.",
             schema: { type: "string", enum: ["1", "0", "true", "false"] },
+          },
+          {
+            name: "detail",
+            in: "query",
+            required: false,
+            description:
+              "full (default): every field of every offer, as described below. compact: what the MCP tool returns by default - a flat offers list (provider, name, price with VAT, stock or inStock, url, extra flags), per-shop facts once in shops, and noOffers.",
+            schema: { type: "string", enum: ["full", "compact"], default: "full" },
           },
         ],
         responses: {

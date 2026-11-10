@@ -4,6 +4,7 @@ import { errorBody } from "@/core/errors.js";
 import { REPO_URL, SERVICE_NAME } from "@/core/project.js";
 import { Redactor } from "@/core/redact.js";
 import { VERSION } from "@/core/version.js";
+import { compactProviders, compactSearch, DETAILS, type Detail } from "@/service/compact.js";
 import { MAX_QUERY_LENGTH, MAX_SEARCH_LIMIT, type Service } from "@/service/service.js";
 import { createMcpLogger } from "./logger.js";
 
@@ -18,6 +19,14 @@ const BASE_INSTRUCTIONS =
   "Electronic component markets: distributors and maker shops in Turkey and worldwide. Start with " +
   "providers_list to see which providers are installed and configured, then part_search to search them in " +
   "parallel. A provider that fails is listed with its error; the others still answer. " +
+  'Answers are compact by default: each offer gives provider, name (it usually carries the key spec, such as "8GB"), ' +
+  "price (one piece, with VAT), stock or inStock, url, and extra flags only where they change what the price or stock " +
+  "means; what holds for a whole shop (vat, vatRate, duties, shipsFrom, customs, terms) is in shops[provider] once, and " +
+  "noOffers lists providers that found nothing. Where shops[provider].vat is unknown, price is the shop's own figure " +
+  "and not comparable as with or without VAT. A company that reclaims VAT compares prices without VAT: price divided by " +
+  "(1 + vatRate/100). Ask for detail full only when you need what compact leaves out (codes, brand, quantity breaks, " +
+  "prices in other currencies, every adapter field); it is many times larger. The notes below name full-format fields; " +
+  "compact keeps the flags under the same extra names. " +
   "VAT: every price break has unitPriceExVat (without VAT) and unitPriceIncVat (with VAT); offer.vat says " +
   "the rate and whether the provider stated it (provider) or the country's standard rate was assumed " +
   "(standard-rate). A company that reclaims VAT compares unitPriceExVat; an individual buyer compares " +
@@ -68,8 +77,9 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
     { instructions: BASE_INSTRUCTIONS + (canReport ? REPORT_WITH_TOOL : REPORT_BY_LINK) }
   );
 
-  const ok = (value: unknown): ToolResult => ({
-    content: [{ type: "text", text: JSON.stringify(value, null, 2) }],
+  /** Compact answers are sent without indentation: it is a third of their size. */
+  const ok = (value: unknown, indent = true): ToolResult => ({
+    content: [{ type: "text", text: indent ? JSON.stringify(value, null, 2) : JSON.stringify(value) }],
   });
 
   const fail = (error: unknown): ToolResult => {
@@ -83,7 +93,7 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
     <A extends Record<string, unknown>>(handler: (args: A) => Promise<unknown> | unknown) =>
     async (args: A): Promise<ToolResult> => {
       try {
-        return ok(await handler(args));
+        return ok(await handler(args), args.detail === "full");
       } catch (error) {
         return fail(error);
       }
@@ -94,14 +104,16 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
     {
       title: "List providers",
       description:
-        "Installed providers: whether each is configured, which environment variables it needs, where it ships " +
-        "from and to, its customs model and what its prices include.",
-      inputSchema: {},
+        "Installed providers: id, name, kind, platform, country, what its prices include and whether it is configured. " +
+        "detail full adds shipping, customs, storefronts, terms and each environment variable.",
+      inputSchema: {
+        detail: z.enum(DETAILS).optional().describe("compact (default) or full."),
+      },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     logger.wrap(
       "providers_list",
-      safely(() => service.providers())
+      safely(({ detail }: { detail?: Detail }) => (detail === "full" ? service.providers() : compactProviders(service.providers())))
     )
   );
 
@@ -110,10 +122,10 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
     {
       title: "Search parts",
       description:
-        "Free-text or part-number search across providers in parallel. Returns each provider's offers (stock, " +
-        "price breaks with and without VAT, MOQ, links), providers skipped because they are not configured, and " +
-        "warnings when a provider's response format has changed. Companies compare unitPriceExVat, individuals " +
-        "unitPriceIncVat.",
+        "Free-text or part-number search across providers in parallel. Compact by default: offers with provider, " +
+        "name, price with VAT, stock and url, per-shop VAT basis and shipping terms once, providers that found nothing, " +
+        "and warnings when a provider's response format has changed. detail full returns every field of every offer " +
+        "(codes, brand, price breaks with and without VAT, MOQ, other currencies), many times larger.",
       inputSchema: {
         query: z.string().min(1).max(MAX_QUERY_LENGTH).describe("Part number (e.g. NE555P) or words (e.g. DHT22 sensor module)."),
         providers: z.array(z.string().min(1)).optional().describe("Provider ids from providers_list. Default: every configured one."),
@@ -125,13 +137,29 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
             "Leave out offers the shop says are sold out. Offers whose stock the shop does not state are kept. " +
               "Each provider's soldOutHidden says how many were left out."
           ),
+        detail: z.enum(DETAILS).optional().describe("compact (default) or full."),
       },
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     logger.wrap(
       "part_search",
-      safely(({ query, providers, limit, inStockOnly }: { query: string; providers?: string[]; limit?: number; inStockOnly?: boolean }) =>
-        service.search({ query, providers, limit, inStockOnly })
+      safely(
+        async ({
+          query,
+          providers,
+          limit,
+          inStockOnly,
+          detail,
+        }: {
+          query: string;
+          providers?: string[];
+          limit?: number;
+          inStockOnly?: boolean;
+          detail?: Detail;
+        }) => {
+          const result = await service.search({ query, providers, limit, inStockOnly });
+          return detail === "full" ? result : compactSearch(result);
+        }
       )
     )
   );

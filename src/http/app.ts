@@ -7,8 +7,16 @@ import { SERVICE_NAME } from "@/core/project.js";
 import { Redactor } from "@/core/redact.js";
 import { VERSION } from "@/core/version.js";
 import { createMcpServer } from "@/mcp/server.js";
+import { compactProviders, compactSearch, DETAILS, type Detail } from "@/service/compact.js";
 import type { Service } from "@/service/service.js";
 import { accessLog } from "./logger.js";
+
+/** HTTP answers are full by default (programs read them); detail=compact gives the MCP default. */
+const detailOf = (value: string | undefined): Detail => {
+  if (value === undefined) return "full";
+  if (!(DETAILS as readonly string[]).includes(value)) throw new ValidationError(`detail must be one of ${DETAILS.join(", ")}`);
+  return value as Detail;
+};
 import { buildOpenApiDocument } from "./openapi.js";
 
 /**
@@ -143,7 +151,9 @@ export const createApp = (service: Service): Hono => {
     })
   );
 
-  app.get("/providers", (c) => c.json(service.providers()));
+  app.get("/providers", (c) =>
+    c.json(detailOf(c.req.query("detail")) === "compact" ? compactProviders(service.providers()) : service.providers())
+  );
 
   app.get("/search", async (c) => {
     const limit = c.req.query("limit");
@@ -151,14 +161,13 @@ export const createApp = (service: Service): Hono => {
     const inStock = c.req.query("inStock");
     if (limit !== undefined && !/^\d+$/.test(limit)) throw new ValidationError("limit must be a whole number");
     if (inStock !== undefined && !/^(1|0|true|false)$/.test(inStock)) throw new ValidationError("inStock must be 1, 0, true or false");
-    return c.json(
-      await service.search({
-        query: c.req.query("q") ?? "",
-        providers: providers ? providers.split(",") : undefined,
-        limit: limit === undefined ? undefined : Number(limit),
-        inStockOnly: inStock === "1" || inStock === "true",
-      })
-    );
+    const result = await service.search({
+      query: c.req.query("q") ?? "",
+      providers: providers ? providers.split(",") : undefined,
+      limit: limit === undefined ? undefined : Number(limit),
+      inStockOnly: inStock === "1" || inStock === "true",
+    });
+    return c.json(detailOf(c.req.query("detail")) === "compact" ? compactSearch(result) : result);
   });
 
   app.get("/product", async (c) =>

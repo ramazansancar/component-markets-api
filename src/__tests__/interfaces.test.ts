@@ -90,8 +90,38 @@ describe("MCP over Streamable HTTP", () => {
       /company that reclaims VAT compares unitPriceExVat; an individual buyer compares unitPriceIncVat/
     );
 
+    // Compact by default, full on request.
     const search = text(await client.callTool({ name: "part_search", arguments: { query: "NE555" } }));
-    assert.equal(search.results[0].provider, "demo");
+    assert.equal(search.detail, "compact");
+    assert.equal(search.offers[0].provider, "demo");
+    assert.equal(search.offers[0].price, 15);
+    assert.equal(search.shops.demo.vat, "included");
+    const full = text(await client.callTool({ name: "part_search", arguments: { query: "NE555", detail: "full" } }));
+    assert.equal(full.results[0].offers[0].priceBreaks[0].unitPriceExVat, 12.5);
+
+    const providers = text(await client.callTool({ name: "providers_list", arguments: {} }));
+    assert.deepEqual(providers[0], {
+      id: "demo",
+      name: "Provider demo",
+      kind: "distributor",
+      country: "TR",
+      vat: "included",
+      configured: true,
+    });
+  });
+
+  it("answers HTTP full by default and compact on request", async () => {
+    const app = appWith();
+    const full = (await (await app.request("http://localhost/search?q=NE555")).json()) as SearchResult;
+    assert.ok(full.results[0]?.ok);
+    const compact = (await (await app.request("http://localhost/search?q=NE555&detail=compact")).json()) as {
+      offers: { provider: string }[];
+    };
+    assert.equal(compact.offers[0]!.provider, "demo");
+    assert.equal((await app.request("http://localhost/search?q=x&detail=tiny")).status, 400);
+    const providers = (await (await app.request("http://localhost/providers?detail=compact")).json()) as { id: string; env?: unknown }[];
+    assert.equal(providers[0]!.id, "demo");
+    assert.equal(providers[0]!.env, undefined);
   });
 
   it("returns errors as isError results the model can read", async () => {
