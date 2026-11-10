@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { HttpClient } from "@/core/http.js";
 import { jetsolarProvider } from "@/providers/jetsolar/index.js";
+import { robomilProvider } from "@/providers/robomil/index.js";
 import { robotronikProvider } from "@/providers/robotronik/index.js";
 import { OfferSchema, ProductDetailsSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
@@ -99,6 +100,48 @@ describe("softtr platform", () => {
     assert.equal(product.manufacturer, null);
     assert.equal(product.extra.stock, 4);
     assert.match(product.description!, /CP2102 USB-seri/);
+  });
+
+  it("reads Robomil's column3 cards: a free-shipping badge, a discount, a sold-out badge, VAT unknown", async () => {
+    const { provider, calls } = shopWith(page("robomil-search-yazici.html"), robomilProvider);
+    const answer = await provider.search("yazıcı", { limit: 10 });
+
+    assert.equal(calls[0]!.url, "https://www.robomil.com.tr/index.php?pagename=search&q=yaz%C4%B1c%C4%B1");
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 4);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const combo = answer.offers.find((offer) => offer.extra.productId === "1176")!;
+    assert.equal(combo.url, "https://www.robomil.com.tr/bambu-lab-a2l-combo-3d-yazici--on-siparis--rm00903");
+    assert.equal(combo.extra.freeShipping, true);
+    assert.equal(combo.extra.badge, undefined);
+    assert.deepEqual(combo.priceBreaks, [
+      { quantity: 1, unitPrice: 34121.04, unitPriceExVat: null, unitPriceIncVat: null, currency: "TRY" },
+    ]);
+    assert.deepEqual(combo.vat, { rate: null, source: null });
+
+    const sparkx = answer.offers.find((offer) => offer.extra.productId === "1173")!;
+    assert.equal(sparkx.priceBreaks[0]!.unitPrice, 27096.12);
+    assert.equal(sparkx.extra.listPrice, 31110.36);
+
+    const nozzle = answer.offers.find((offer) => offer.extra.productId === "609")!;
+    assert.equal(nozzle.extra.freeShipping, undefined);
+    assert.equal(nozzle.extra.inStock, true);
+
+    const soldOut = answer.offers.find((offer) => offer.extra.productId === "1175")!;
+    assert.equal(soldOut.stock, 0);
+    assert.equal(soldOut.extra.inStock, false);
+    assert.deepEqual(robomilProvider.meta.terms?.freeShippingFrom, { amount: 2500, currency: "TRY" });
+  });
+
+  it("get_product on Robomil: the shop's code is the sku, not a part number; the brand is the maker", async () => {
+    const { provider } = shopWith(page("robomil-product.html"), robomilProvider);
+    const { product } = await provider.getProduct!("https://www.robomil.com.tr/esun-pla-hs-soft-pembe-filament-1172-esnph0003");
+    ProductDetailsSchema.parse(product);
+    assert.equal(product.sku, "ESNPH0003");
+    assert.equal(product.mpn, null);
+    assert.equal(product.manufacturer, "Esun");
+    assert.equal(product.extra.stock, undefined);
   });
 
   it("names the platform", () => {

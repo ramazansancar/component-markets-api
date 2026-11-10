@@ -15,6 +15,9 @@ import { z } from "zod";
  *     <div class="... urun-fiyat1 ..."> 210,747.60&nbsp;TL </div>       before the discount
  *     <div class="... urun-fiyat ..."> 18,500.00&nbsp;TL </div>          English number format
  *
+ * Robomil's cards start `<div class="column3 column-left urun-list">` (100 a
+ * page; 2026-11-10), otherwise the same.
+ *
  * Robotronik writes the sign first ("₺&nbsp;236.34"). A sold-out card keeps
  * its cart button, so only the badge says it is sold out. A card without the
  * cart button and price is sold by quote ("Özel Teklif"). The product page
@@ -22,7 +25,7 @@ import { z } from "zod";
  * "Kalan Stok Miktarı: <span class="kalan-stok-sayi">9 </span>".
  */
 
-export const CARD_START = /<div class="column4 column-left urun-list">/g;
+export const CARD_START = /<div class="column[34] column-left urun-list">/g;
 
 /** On every page of the platform's storefront. */
 export const PLATFORM_MARK = "pagename=";

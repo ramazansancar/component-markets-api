@@ -45,6 +45,8 @@ export const extractCards = (provider: string, html: string): unknown[] => {
     // Robotronik adds a style attribute: <div class="col-12 urun-fiyat urun-fiyat-mobile" style="left: auto;">
     const price = /<div class="[^"]*\burun-fiyat\b[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(card)?.[1];
     const listPrice = /<div class="[^"]*\burun-fiyat1\b[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(card)?.[1];
+    // Robomil: <div class="ucretsiz-kargo ucretsiz-kargo-mobile hstack" style="..."><i class="bi ..."></i>Ücretsiz Kargo</div>
+    const badge = /<div class="[^"]*\bucretsiz-kargo\b[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(card)?.[1];
     return {
       id: /\bHemenAL\((\d+)/.exec(card)?.[1] ?? null,
       name: alt ? decodeEntities(alt).trim() : title ? textOf(title[2]!) : null,
@@ -53,7 +55,7 @@ export const extractCards = (provider: string, html: string): unknown[] => {
       listPrice: listPrice && textOf(listPrice) ? textOf(listPrice) : null,
       hasCartButton: /\bHemenAL\(/.test(card),
       soldOut: /<div class="urun-tukendi\b/.test(card),
-      badge: /<div class="[^"]*\bucretsiz-kargo\b[^"]*">([^<]*)</.exec(card)?.[1]?.trim() || null,
+      badge: badge === undefined ? null : textOf(badge) || null,
     };
   });
 };
@@ -84,7 +86,9 @@ export const toSofttrOffer = (shop: SofttrShop, card: RawSofttrCard, fetchedAt: 
       // A sold-out card keeps its cart button (Robotronik): the badge decides.
       ...(card.price === null ? { priceOnRequest: true } : { inStock: card.hasCartButton && !card.soldOut }),
       ...(card.listPrice !== null && card.price !== null && card.listPrice > card.price ? { listPrice: card.listPrice } : {}),
-      ...(card.badge ? { badge: card.badge } : {}),
+      // The badge's place holds the shop's own words: "Aynı Gün Kargo" (Jet Solar), or "Ücretsiz Kargo" on
+      // chosen products (Robomil: 25 of 179 cards, all from 12,945 TL, while 47 dearer ones had none).
+      ...(card.badge === "Ücretsiz Kargo" ? { freeShipping: true } : card.badge ? { badge: card.badge } : {}),
     },
     fetchedAt,
   };
