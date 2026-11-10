@@ -4,9 +4,9 @@ Turkish solar energy shop: panels, inverters, lithium batteries, solar packages,
 
 ## Access
 
-No API. The adapter reads the search result page, `/arama?k=<query>`, and takes each product card's name, link and prices. One page per user search, spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-09.
+No API. The adapter reads the search result page, `/arama?k=<query>`, and takes each product card's name, link and prices. It reads every result page of a search (24 products each), spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-09.
 
-Only the first result page is read (24 products).
+Every result page is read, newest first, by following the pager's link to the next page (`&sayfa=2` and on; Akımla writes `&pageing=2`), so a broad word costs one request per page: on 2026-11-10 "sensör" was 41 pages on Voltaj and "pil" 72 on Pil Paketi, about a minute or more at 1.5 s a page. The shop has no relevance order, and its best-seller order is no closer to the query.
 
 ## Prices and stock
 

@@ -59,6 +59,23 @@ const ownTemplateCard = (card: string) => {
   };
 };
 
+/**
+ * The pager's link to the page after `page`, or null on the last page. The
+ * page a link leads to is the last sayfa= or pageing= in its address: Akımla
+ * writes pageing twice ("pageing=1&...&pageing=2") and lists only the next
+ * page; other shops list the first, nearby and last pages. A single page of
+ * results has an empty pager.
+ */
+export const nextPageUrl = (html: string, page: number): string | null => {
+  const pager = /<ul class="pagination">([\s\S]*?)<\/ul>/.exec(html)?.[1] ?? "";
+  for (const [, href] of pager.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+    const url = decodeEntities(href!);
+    const pages = [...url.matchAll(/[?&](?:sayfa|pageing)=(\d+)/g)];
+    if (pages.length > 0 && Number(pages.at(-1)![1]) === page + 1) return url;
+  }
+  return null;
+};
+
 /** Each card's fields as found; a card missing something is still returned, so the schema can say what changed. */
 export const extractCards = (provider: string, html: string): unknown[] => {
   const starts = [...html.matchAll(CARD_START)].map((match) => match.index);
@@ -129,17 +146,38 @@ export const toQukasoftOffer = (shop: QukasoftShop, card: RawQukasoftCard, fetch
 export const createQukasoftProvider = (shop: QukasoftShop): ProviderModule => {
   const meta: ProviderMeta = { ...shop.meta, platform: "Qukasoft", capabilities: { ...shop.meta.capabilities, details: "yes" } };
   const card = qukasoftCard(shop.numberFormat ?? "tr");
+  const { host } = new URL(shop.baseUrl);
   return {
     meta,
-    hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
+    hostIntervals: { [host]: shop.intervalMs ?? 1500 },
     create: ({ http, now = () => new Date() }: ProviderContext) => ({
       meta,
       getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
       async search(query, { limit }) {
-        const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${new URLSearchParams({ k: query })}`, {
-          headers: { accept: "text/html", "accept-language": "tr" },
-        });
-        const { items, warnings } = parseItems(shop.meta.id, "search result card", card, extractCards(shop.meta.id, body));
+        // Every result page: the shop lists its newest matches first, 24 a page, and has no relevance order.
+        const cards: unknown[] = [];
+        const seen = new Set<string>();
+        let url: string | null = `${shop.baseUrl}/arama?${new URLSearchParams({ k: query })}`;
+        for (let page = 1; url; page++) {
+          const { body } = await http.text(shop.meta.id, url, { headers: { accept: "text/html", "accept-language": "tr" } });
+          let added = 0;
+          for (const found of extractCards(shop.meta.id, body)) {
+            const key = (found as { url?: unknown }).url;
+            if (typeof key === "string") {
+              if (seen.has(key)) continue;
+              seen.add(key);
+            }
+            cards.push(found);
+            added++;
+          }
+          // A page with nothing new would only lead round again.
+          if (added === 0) break;
+          url = nextPageUrl(body, page);
+          if (url && new URL(url).host !== host) {
+            throw new ProviderSchemaError(shop.meta.id, "search page", ["pagination: the next page's link leads off the shop"]);
+          }
+        }
+        const { items, warnings } = parseItems(shop.meta.id, "search result card", card, cards);
         const ranked = rankByQuery(query, items, (card) => ({ text: card.name, available: card.inStock !== false }));
         const fetchedAt = now().toISOString();
         return { offers: ranked.slice(0, limit).map((card) => toQukasoftOffer(shop, card, fetchedAt)), warnings };

@@ -4,9 +4,9 @@ Turkish shop for Arduino, robotics parts, sensors, 3D printers and drone parts, 
 
 ## Access
 
-No API. The adapter reads the search result page, `/arama?k=<query>`, and takes each product card's name, link and price. One page per user search, spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-09.
+No API. The adapter reads the search result page, `/arama?k=<query>`, and takes each product card's name, link and price. It reads every result page of a search (24 products each), spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-09.
 
-Only the first result page is read (24 products; more are on `&sayfa=2` and on). The catalogue had 63 products then.
+Every result page is read, newest first, by following the pager's link to the next page (`&sayfa=2` and on; Akımla writes `&pageing=2`), so a broad word costs one request per page: on 2026-11-10 "sensör" was 41 pages on Voltaj and "pil" 72 on Pil Paketi, about a minute or more at 1.5 s a page. The shop has no relevance order, and its best-seller order is no closer to the query. The catalogue had 63 products then.
 
 The shop draws its cards with its own template (`product-card`, not the platform's `card-product`), each followed by its own style sheet; the adapter reads both kinds.
 

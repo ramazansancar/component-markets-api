@@ -180,6 +180,75 @@ describe("Qukasoft platform", () => {
     assert.deepEqual(product.extra.barcodes, ["971547114102"]);
   });
 
+  it("reads every result page, following the pager's next link", async () => {
+    const pager = (current: number) =>
+      `<ul class="pagination">${[1, 2, 3]
+        .map((n) =>
+          n === current
+            ? `<li class="page-item active "><a class="page-link" href="javascript:;">${n}</a></li>`
+            : `<li class="page-item "><a class="page-link" href="https://www.voltaj.net/tumu-c-0?k=arduino&amp;sayfa=${n}">${n}</a></li>`
+        )
+        .join("")}</ul>`;
+    const first = page("voltaj-search-arduino.html");
+    // Other products on pages 2 and 3, each also repeating one of page 1's.
+    const second = first.replace(/https:\/\/www\.voltaj\.net\/([a-z0-9-]+)/g, "https://www.voltaj.net/p2-$1");
+    const third = first.replace(/https:\/\/www\.voltaj\.net\/(?!arduino-usb)([a-z0-9-]+)/g, "https://www.voltaj.net/p3-$1");
+    const reply = (html: string) => () => new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
+    const { impl, calls } = fakeFetch(
+      reply(first + pager(1)),
+      reply(second.replace("https://www.voltaj.net/p2-arduino-usb", "https://www.voltaj.net/arduino-usb") + pager(2)),
+      reply(third + pager(3))
+    );
+    const provider = voltajProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+    const answer = await provider.search("arduino", { limit: 50 });
+
+    assert.deepEqual(
+      calls.map((call) => call.url),
+      [
+        "https://www.voltaj.net/arama?k=arduino",
+        "https://www.voltaj.net/tumu-c-0?k=arduino&sayfa=2",
+        "https://www.voltaj.net/tumu-c-0?k=arduino&sayfa=3",
+      ]
+    );
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(new Set(answer.offers.map((offer) => offer.url)).size, answer.offers.length);
+    assert.equal(answer.offers.length, 3 + 2 + 2);
+  });
+
+  it("Akımla's pager: only the next page, its number the last of two pageing", async () => {
+    const next = (n: number) =>
+      `<ul class="pagination"><li class="page-item active "><a class="page-link" href="javascript:;">${n}</a></li>` +
+      `<li class="page-item "><a class="page-link" href="https://www.akimla.com/tumu-c-0?fiyat=hepsi&amp;siralama=en-yeniler&amp;pageing=1&amp;list=0&amp;k=arduino&amp;pageing=${n + 1}">${n + 1}</a></li></ul>`;
+    const last =
+      '<ul class="pagination"><li class="page-item "><a class="page-link" href="https://www.akimla.com/tumu-c-0?fiyat=hepsi&amp;pageing=1&amp;k=arduino&amp;pageing=1">1</a></li><li class="page-item active "><a class="page-link" href="javascript:;">2</a></li></ul>';
+    const first = page("akimla-search-arduino.html");
+    const second = first.replace(/https:\/\/www\.akimla\.com\/([a-z0-9.-]+)/g, "https://www.akimla.com/p2-$1");
+    const reply = (html: string) => () => new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
+    const { impl, calls } = fakeFetch(reply(first + next(1)), reply(second + last));
+    const provider = akimlaProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+    const answer = await provider.search("arduino", { limit: 50 });
+
+    assert.equal(calls[1]!.url, "https://www.akimla.com/tumu-c-0?fiyat=hepsi&siralama=en-yeniler&pageing=1&list=0&k=arduino&pageing=2");
+    assert.equal(calls.length, 2);
+    assert.equal(answer.offers.length, 6);
+  });
+
+  it("stops on a page with nothing new, and calls a next link off the shop a format change", async () => {
+    const html = page("voltaj-search-arduino.html");
+    const loop = `<ul class="pagination"><li class="page-item "><a class="page-link" href="https://www.voltaj.net/tumu-c-0?k=arduino&amp;sayfa=2">2</a></li></ul>`;
+    const reply = (body: string) => () => new Response(body, { headers: { "content-type": "text/html; charset=utf-8" } });
+    const looping = fakeFetch(reply(html + loop), reply(html + loop.replace("sayfa=2", "sayfa=3")));
+    const provider = voltajProvider.create({ http: new HttpClient({ fetch: looping.impl, sleep: noSleep }), credentials: {}, now: NOW });
+    assert.equal((await provider.search("arduino", { limit: 50 })).offers.length, 3);
+    assert.equal(looping.calls.length, 2);
+
+    const away = fakeFetch(reply(html + loop.replace("www.voltaj.net", "elsewhere.example")));
+    const lost = voltajProvider.create({ http: new HttpClient({ fetch: away.impl, sleep: noSleep }), credentials: {}, now: NOW });
+    await assert.rejects(lost.search("arduino", { limit: 50 }), (error: { issues?: string[] }) =>
+      Boolean(error.issues?.[0]?.startsWith("pagination"))
+    );
+  });
+
   it("names the platform and spaces requests", () => {
     assert.equal(akimlaProvider.meta.platform, "Qukasoft");
     assert.equal(akimlaProvider.meta.capabilities.details, "yes");

@@ -22,6 +22,17 @@ import { z } from "zod";
  *     <div class="product-price"> 110,00 TL </div>
  *     <button class="add-btn" onclick="addCart(53, 'card')"> Sepete Ekle </button>
  *
+ * Results come newest first; the other orders (best sellers, name, price) are
+ * no closer to the query. The pager links the next pages (2026-11-10):
+ *
+ *   <ul class="pagination">
+ *     <li class="page-item active "><a class="page-link" href="javascript:;">1</a></li>
+ *     <li class="page-item "><a class="page-link" href="https://shop/tumu-c-0?k=sensör&amp;sayfa=2">2</a></li>
+ *     ... the last page (Voltaj "sensör": 41)
+ *
+ * Akımla, scrolling for more, lists only the next page and writes its number
+ * as pageing, twice: "?fiyat=hepsi&amp;siralama=en-yeniler&amp;pageing=1&amp;list=0&amp;k=arduino&amp;pageing=2".
+ *
  * Product pages have a schema.org Product.
  */
 
