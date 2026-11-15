@@ -48,10 +48,53 @@ describe("Robiz", () => {
     assert.equal(shield!.stock, null);
     assert.equal(shield!.extra.inStock, true);
     assert.deepEqual(shield!.priceBreaks, [
-      { quantity: 1, unitPrice: 213.84, unitPriceExVat: 178.2, unitPriceIncVat: 213.84, currency: "TRY" },
+      { quantity: 1, unitPrice: 216, unitPriceExVat: 180, unitPriceIncVat: 216, currency: "TRY" },
+      { quantity: 10, unitPrice: 183.6, unitPriceExVat: 153, unitPriceIncVat: 183.6, currency: "TRY" },
     ]);
     assert.deepEqual(shield!.vat, { rate: 20, source: "provider" });
     assert.equal(shield!.extra.barcodes, undefined, "codes repeating the shop's own say nothing");
+    assert.equal(shield!.extra.model, "Lcd Keypad Shield", "the shop's own name in its accounts");
+  });
+
+  it("gives the price for one piece only where the shop has no quantity price", async () => {
+    const { provider } = shopWith(file);
+    const [chip] = (await provider.search("DSPIC33FJ16GP101", { limit: 1 })).offers;
+    assert.deepEqual(
+      chip!.priceBreaks.map((tier) => tier.quantity),
+      [1]
+    );
+  });
+
+  it("leaves out a model that only repeats the name, and finds a product by its model", async () => {
+    const { provider } = shopWith(file);
+    const [board] = (await provider.search("EXM1", { limit: 1 })).offers;
+    assert.equal(board!.extra.model, undefined);
+
+    const [uno] = (await provider.search("uno r3 smd", { limit: 1 })).offers;
+    assert.equal(uno!.description, "Arduino UNO R3 Klon Atmega328p SMD CH340");
+    assert.equal(uno!.mpn, null, "the model is no maker's part number");
+  });
+
+  it("reads a file of the earlier format, without model or quantity prices", async () => {
+    const list = JSON.parse(FILE) as { urunler: Record<string, unknown>[] };
+    for (const product of list.urunler) {
+      delete product.model;
+      delete product.adet_indirimi;
+    }
+    const { provider } = shopWith(() => fileWith(JSON.stringify(list)));
+    const { offers, warnings } = await provider.search("keypad", { limit: 1 });
+    assert.deepEqual(warnings, []);
+    assert.equal(offers[0]!.priceBreaks.length, 1);
+    assert.equal(offers[0]!.extra.model, undefined);
+  });
+
+  it("skips a product whose quantity price changed format and warns", async () => {
+    const list = JSON.parse(FILE) as { urunler: { rbz_kodu: string; adet_indirimi: unknown }[] };
+    list.urunler.find((product) => product.rbz_kodu === "RBZ.100.838")!.adet_indirimi = [{ adet: 10, fiyat: 183.6 }];
+    const { provider } = shopWith(() => fileWith(JSON.stringify(list)));
+    const { offers, warnings } = await provider.search("keypad", { limit: 1 });
+    assert.equal(offers.length, 0);
+    assert.equal(warnings[0]!.code, "provider_schema_changed");
   });
 
   it("identifies itself the way the shop's rules ask", async () => {

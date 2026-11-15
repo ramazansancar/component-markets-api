@@ -1,17 +1,19 @@
 {
  "kaynak": "robiz.net",
- "bicim_surumu": 2,
- "olusturma": "2026-11-09T10:42:01+03:00",
+ "bicim_surumu": 3,
+ "olusturma": "2026-11-14T12:42:01+03:00",
  "yenileme_dakika": 30,
  "kullanim": "HTML sayfalarini taramak yerine bu dosyayi kullanin. En sik 15 dakikada bir, kosullu istekle (If-None-Match / If-Modified-Since) cekin. Kurallar: https://robiz.net/veri/",
  "iletisim": "info@robiz.net",
  "para_birimi": "TRY",
- "fiyat_notu": "fiyat: urun sayfasinda misafir ziyaretcinin 1 adet icin gordugu satis fiyati (KDV dahil ve haric).",
- "icerik_ozeti": "4d715215c8bae26a1002454fcaf5dae9ba979ddf",
+ "fiyat_notu": "fiyat: urun sayfasinda misafir ziyaretcinin 1 adet icin gordugu satis fiyati (KDV dahil ve haric). adet_indirimi: misafirin urun sayfasinda gordugu adet kademeleri; min_adet ve uzeri alimda birim fiyat (KDV dahil ve haric), kademe yoksa bos liste; bayi fiyatlari dosyada yok. model: Robiz ic urun kodu, uretici parca numarasi degil.",
+ "urun_sayisi": 8,
+ "icerik_ozeti": "c2c0b907ee367803ce9b7da65b9c4665e8aed864",
  "urunler": [
   {
    "id": 101,
    "rbz_kodu": "RBZ.200.031",
+   "model": "EXM1",
    "barkodlar": [
     {
      "tur": "EAN",
@@ -33,15 +35,23 @@
    "durum": "satista",
    "stok_metni": "Stok Var",
    "fiyat": {
-    "kdv_dahil": 5940,
-    "kdv_haric": 4950,
+    "kdv_dahil": 6000,
+    "kdv_haric": 5000,
     "para_birimi": "TRY"
    },
+   "adet_indirimi": [
+    {
+     "min_adet": 10,
+     "kdv_dahil": 5100,
+     "kdv_haric": 4250
+    }
+   ],
    "urun_kaydi_guncelleme": "2026-06-02T00:58:54+03:00"
   },
   {
    "id": 105,
    "rbz_kodu": "RBZ.200.035",
+   "model": "EX8L2 18F4520 LCD",
    "barkodlar": [
     {
      "tur": "EAN",
@@ -63,15 +73,23 @@
    "durum": "stok_yok",
    "stok_metni": "Stok Yok",
    "fiyat": {
-    "kdv_dahil": 3861,
-    "kdv_haric": 3217.5,
+    "kdv_dahil": 3900,
+    "kdv_haric": 3250,
     "para_birimi": "TRY"
    },
+   "adet_indirimi": [
+    {
+     "min_adet": 10,
+     "kdv_dahil": 3315,
+     "kdv_haric": 2762.5
+    }
+   ],
    "urun_kaydi_guncelleme": "2026-10-31T22:24:31+03:00"
   },
   {
    "id": 106,
    "rbz_kodu": null,
+   "model": "EX33DS",
    "barkodlar": [],
    "ad": "EX33DS",
    "marka": "Expkits",
@@ -84,12 +102,14 @@
    "durum": "kapali",
    "stok_metni": null,
    "fiyat": null,
+   "adet_indirimi": [],
    "urun_kaydi_guncelleme": "2025-04-22T14:59:10+03:00",
    "kapanis_tarihi": "2025-04-22"
   },
   {
    "id": 206,
    "rbz_kodu": null,
+   "model": "DSPIC33FJ16GP101-I/P",
    "barkodlar": [],
    "ad": "DSPIC33FJ16GP101-I/P",
    "marka": "Microchip",
@@ -102,15 +122,17 @@
    "durum": "satista",
    "stok_metni": "Stok Var",
    "fiyat": {
-    "kdv_dahil": 148.5,
-    "kdv_haric": 123.75,
+    "kdv_dahil": 150,
+    "kdv_haric": 125,
     "para_birimi": "TRY"
    },
+   "adet_indirimi": [],
    "urun_kaydi_guncelleme": "2023-06-27T17:29:20+03:00"
   },
   {
    "id": 379,
    "rbz_kodu": "RBZ.100.838",
+   "model": "Lcd Keypad Shield",
    "barkodlar": [
     {
      "tur": "EAN",
@@ -132,15 +154,23 @@
    "durum": "satista",
    "stok_metni": "Stok Var",
    "fiyat": {
-    "kdv_dahil": 213.84,
-    "kdv_haric": 178.2,
+    "kdv_dahil": 216,
+    "kdv_haric": 180,
     "para_birimi": "TRY"
    },
+   "adet_indirimi": [
+    {
+     "min_adet": 10,
+     "kdv_dahil": 183.6,
+     "kdv_haric": 153
+    }
+   ],
    "urun_kaydi_guncelleme": "2026-05-31T21:11:10+03:00"
   },
   {
    "id": 548,
    "rbz_kodu": "RBZ.100.928",
+   "model": "Lojik Analizör",
    "barkodlar": [
     {
      "tur": "EAN",
@@ -162,15 +192,23 @@
    "durum": "stok_yok",
    "stok_metni": "10-15 Gün",
    "fiyat": {
-    "kdv_dahil": 534.6,
-    "kdv_haric": 445.5,
+    "kdv_dahil": 540,
+    "kdv_haric": 450,
     "para_birimi": "TRY"
    },
+   "adet_indirimi": [
+    {
+     "min_adet": 10,
+     "kdv_dahil": 459,
+     "kdv_haric": 382.5
+    }
+   ],
    "urun_kaydi_guncelleme": "2026-10-21T16:49:52+03:00"
   },
   {
    "id": 554,
    "rbz_kodu": "RBZ.100.905",
+   "model": "Uno R3 Smd",
    "barkodlar": [
     {
      "tur": "SKU",
@@ -188,15 +226,23 @@
    "durum": "satista",
    "stok_metni": "Stok Var",
    "fiyat": {
-    "kdv_dahil": 594,
-    "kdv_haric": 495,
+    "kdv_dahil": 600,
+    "kdv_haric": 500,
     "para_birimi": "TRY"
    },
+   "adet_indirimi": [
+    {
+     "min_adet": 10,
+     "kdv_dahil": 510,
+     "kdv_haric": 425
+    }
+   ],
    "urun_kaydi_guncelleme": "2026-06-02T01:15:50+03:00"
   },
   {
    "id": 1919,
    "rbz_kodu": "RBZ.100.190",
+   "model": "DC002 3.5mm x 1.3mm",
    "barkodlar": [
     {
      "tur": "EAN",
@@ -218,12 +264,18 @@
    "durum": "stok_yok",
    "stok_metni": "Ön Sipariş 15 Gün",
    "fiyat": {
-    "kdv_dahil": 4.75,
-    "kdv_haric": 3.96,
+    "kdv_dahil": 4.8,
+    "kdv_haric": 4,
     "para_birimi": "TRY"
    },
+   "adet_indirimi": [
+    {
+     "min_adet": 10,
+     "kdv_dahil": 4.08,
+     "kdv_haric": 3.4
+    }
+   ],
    "urun_kaydi_guncelleme": "2026-05-31T21:09:10+03:00"
   }
- ],
- "urun_sayisi": 8
+ ]
 }

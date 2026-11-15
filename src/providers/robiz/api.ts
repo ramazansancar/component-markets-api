@@ -3,8 +3,8 @@ import { z } from "zod";
 /**
  * Robiz's product file, published by the shop for dealers and bots:
  * https://robiz.net/veri/ (rules), https://robiz.net/veri/urunler.json (file,
- * format version 2, about 2000 products, renewed every 30 minutes; checked
- * 2026-11-09). The shop asks clients to use it instead of reading HTML pages:
+ * format version 3, about 2000 products, renewed every 30 minutes; checked
+ * 2026-11-15). The shop asks clients to use it instead of reading HTML pages:
  *
  *   - at most once every 15 minutes, as a conditional request
  *   - a User-Agent of the form <Name>Bot/1.0 (+https://<site>)
@@ -19,12 +19,21 @@ export const RawRobizFeed = z.looseObject({
 
 const barcode = z.looseObject({ tur: z.string(), deger: z.string() });
 
+/** "min_adet ve uzeri alimda birim fiyat": the unit price from that quantity up, as a guest sees it on the product page. */
+const quantityPrice = z.looseObject({
+  min_adet: z.number().int().min(2),
+  kdv_dahil: z.number().positive(),
+  kdv_haric: z.number().positive(),
+});
+
 export const RawRobizProduct = z
   .looseObject({
     id: z.number(),
     /** The shop's own code; barcodes of every type often just repeat it. */
     rbz_kodu: z.string().nullable(),
     barkodlar: z.array(barcode).nullish(),
+    /** The shop's own name for the product in its accounts, not a maker's part number (format version 3). */
+    model: z.string().nullish(),
     ad: z.string().min(1),
     marka: z.string().nullish(),
     kategoriler: z.array(z.string()).nullish(),
@@ -42,8 +51,23 @@ export const RawRobizProduct = z
         para_birimi: z.string().regex(/^[A-Z]{3}$/),
       })
       .nullable(),
+    /**
+     * Quantity prices, an empty list when there are none (format version 3).
+     * The shop: products from China get a discount for quantity, those from
+     * the West do not.
+     */
+    adet_indirimi: z.array(quantityPrice).nullish(),
   })
   .superRefine((product, context) => {
+    for (const [index, tier] of (product.adet_indirimi ?? []).entries()) {
+      if (tier.kdv_dahil < tier.kdv_haric) {
+        context.addIssue({
+          code: "custom",
+          path: ["adet_indirimi", index, "kdv_dahil"],
+          message: "expected the price with VAT not to be below the one without",
+        });
+      }
+    }
     if (product.durum === "kapali") return;
     if (!product.adres) context.addIssue({ code: "custom", path: ["adres"], message: "expected an address on a product on sale" });
     if (!product.fiyat) context.addIssue({ code: "custom", path: ["fiyat"], message: "expected a price on a product on sale" });

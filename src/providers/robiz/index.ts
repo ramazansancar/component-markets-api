@@ -55,7 +55,14 @@ const wordsOf = (text: string): string[] =>
 
 /** Everything a search may find a product by. */
 const searchableText = (product: RawRobizProduct): string =>
-  [product.ad, product.marka, product.rbz_kodu, ...(product.barkodlar ?? []).map((code) => code.deger), ...(product.kategoriler ?? [])]
+  [
+    product.ad,
+    product.model,
+    product.marka,
+    product.rbz_kodu,
+    ...(product.barkodlar ?? []).map((code) => code.deger),
+    ...(product.kategoriler ?? []),
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -74,12 +81,17 @@ export const toRobizOffer = (product: RawRobizProduct, fetchedAt: string): Offer
   // Most entries repeat the shop's code, whatever type they are labelled with.
   const ownCodes = codes.filter((code) => code.deger !== product.rbz_kodu);
   const days = inStock ? null : leadDays(stockText);
+  const name = clean(product.ad);
+  const model = clean(product.model);
+  // Half the products' model only repeats the name.
+  const ownModel = model && foldBrand(model) !== foldBrand(name ?? "") ? model : null;
+  const tiers = [...(product.adet_indirimi ?? [])].sort((a, b) => a.min_adet - b.min_adet);
   return {
     provider: meta.id,
     sku: clean(product.rbz_kodu),
     mpn: ownCodes.find((code) => code.tur === "MPN")?.deger ?? null,
     manufacturer: brand && !isNoBrand(brand) ? brand : null,
-    description: clean(product.ad),
+    description: name,
     // On sale says nothing about how many.
     stock: inStock ? null : 0,
     moq: null,
@@ -93,6 +105,13 @@ export const toRobizOffer = (product: RawRobizProduct, fetchedAt: string): Offer
         unitPriceIncVat: price.kdv_dahil,
         currency: price.para_birimi,
       },
+      ...tiers.map((tier) => ({
+        quantity: tier.min_adet,
+        unitPrice: tier.kdv_dahil,
+        unitPriceExVat: tier.kdv_haric,
+        unitPriceIncVat: tier.kdv_dahil,
+        currency: price.para_birimi,
+      })),
     ],
     vat: { rate: Math.round((price.kdv_dahil / price.kdv_haric - 1) * 100), source: "provider" },
     leadTimeDays: days,
@@ -104,6 +123,8 @@ export const toRobizOffer = (product: RawRobizProduct, fetchedAt: string): Offer
     extra: {
       productId: product.id,
       inStock,
+      // The shop's own name in its accounts; other shops may use a similar one, there is no standard.
+      ...(ownModel ? { model: ownModel } : {}),
       ...(stockText ? { stockText } : {}),
       ...(/ön sipariş/i.test(stockText ?? "") ? { preorder: true } : {}),
       ...(ownCodes.some((code) => code.tur !== "MPN")
