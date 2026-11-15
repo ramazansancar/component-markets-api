@@ -26,6 +26,25 @@ describe("HttpClient", () => {
     assert.equal(decodeBody(new TextEncoder().encode("ğ").buffer as ArrayBuffer, "text/html; charset=no-such-thing"), "ğ");
   });
 
+  it("calls a body that times out after the headers the shop's failure, not an internal error", async () => {
+    const stalled = () =>
+      new Response(
+        new ReadableStream({
+          start(controller) {
+            controller.error(new DOMException("The operation was aborted due to timeout", "TimeoutError"));
+          },
+        }),
+        { headers: { "content-type": "text/html" } }
+      );
+    const http = new HttpClient({ fetch: fakeFetch(stalled, stalled).impl, sleep: noSleep });
+    await assert.rejects(http.text("slow", "https://a.test/arama?q=x", { timeoutMs: 20_000 }), (error: ProviderApiError) => {
+      assert.ok(error instanceof ProviderApiError);
+      assert.match(error.message, /^GET https:\/\/a\.test\/arama failed: timed out after 20000ms while reading the response$/);
+      return true;
+    });
+    await assert.rejects(http.json("slow", "https://a.test/api"), ProviderApiError);
+  });
+
   it("sends the project User-Agent with the repository link", async () => {
     const { impl, calls } = fakeFetch(() => Response.json({ ok: true }));
     await new HttpClient({ fetch: impl, sleep: noSleep }).json("ozdisan", "https://a.test/x");

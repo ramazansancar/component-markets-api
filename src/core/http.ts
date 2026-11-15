@@ -162,7 +162,7 @@ export class HttpClient {
       ...options,
       headers: { accept: "application/json", ...options.headers },
     });
-    const text = await response.text();
+    const text = await this.readBody(provider, options, url, () => response.text());
     try {
       return JSON.parse(text) as T;
     } catch {
@@ -181,7 +181,25 @@ export class HttpClient {
    */
   async text(provider: string, url: string, options: RequestOptions = {}): Promise<{ body: string; url: string }> {
     const response = await this.request(provider, url, options);
-    return { body: decodeBody(await response.arrayBuffer(), response.headers.get("content-type")), url: response.url || url };
+    const bytes = await this.readBody(provider, options, url, () => response.arrayBuffer());
+    return { body: decodeBody(bytes, response.headers.get("content-type")), url: response.url || url };
+  }
+
+  /**
+   * The timeout covers the body as well, and a slow shop can run out of it
+   * after the headers arrived: that is the shop's failure, not this server's.
+   */
+  private async readBody<T>(provider: string, options: RequestOptions, url: string, read: () => Promise<T>): Promise<T> {
+    try {
+      return await read();
+    } catch (error) {
+      const method = (options.method ?? "GET").toUpperCase();
+      const reason =
+        error instanceof Error && error.name === "TimeoutError"
+          ? `timed out after ${options.timeoutMs ?? this.defaultTimeoutMs}ms while reading the response`
+          : `the response broke off: ${error instanceof Error ? error.message : String(error)}`;
+      throw new ProviderApiError(provider, `${method} ${this.safeUrl(url)} failed: ${reason}`, 0);
+    }
   }
 
   private async toError(provider: string, method: string, url: string, response: Response): Promise<ProviderApiError> {
