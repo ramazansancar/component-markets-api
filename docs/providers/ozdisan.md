@@ -11,7 +11,7 @@ No documented public API. The adapter calls the same JSON endpoints the site's o
 | `POST /api/categories/categories` with `{ "filters": { "search": "<query>" } }` | Categories holding matches, with product counts |
 | `POST /api/ps` with `{ "type": "GetListData", "catSequenceId": "<id>", "search": "<query>", "pagination": {...}, "currencyCode": "TRY" }` | Products in one category with price breaks and stock. `catSequenceId` is required |
 
-A search costs one category request plus one list request for each of the busiest categories until enough offers are found, at most three. Requests to `www.ozdisan.com` are spaced at least 500 ms apart and sent with this project's User-Agent.
+A search costs one category request plus one list request for each of the busiest categories until enough offers are found, at most three. When a query names one product exactly ("raspberry pi 5 8gb", checked 2026-11-15), the category request answers with no counts and no categories, only `redirectVariantUrl` (`<category slug>-<catSequenceId>/<product slug>-<code>`, the page the site's own search jumps to); the list request then runs on that category. Requests to `www.ozdisan.com` are spaced at least 500 ms apart and sent with this project's User-Agent.
 
 `robots.txt` disallows `/api/` and `/*search=` for crawlers, which keeps these endpoints out of search engine indexes; there is no other way to search the site, whose own search page calls them. This adapter only calls them when a user searches, a few requests per search, spaced and cached, and never touches account, cart or order paths.
 

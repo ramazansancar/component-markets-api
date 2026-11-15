@@ -85,6 +85,33 @@ describe("ozdisan", () => {
     assert.equal(sent().length, 1);
   });
 
+  it("follows the category of the one product a search names exactly", async () => {
+    const { provider, sent } = providerWith(fixture("ozdisan/categories-redirect-pi5-8gb.json"), fixture("ozdisan/list-866-pi5-8gb.json"));
+    const answer = await provider.search("raspberry pi 5 8gb", { limit: 5 });
+
+    assert.deepEqual(answer.warnings, []);
+    const [, products] = sent();
+    assert.equal(products!.body.catSequenceId, "866");
+    assert.equal(products!.body.search, "raspberry pi 5 8gb");
+    assert.equal(answer.offers.length, 1);
+    const [board] = answer.offers;
+    OfferSchema.parse(board);
+    assert.equal(board!.sku, "1199995");
+    assert.equal(board!.mpn, "RASPBERRY PI 5-8GB");
+    assert.equal(board!.priceBreaks[0]!.unitPriceExVat, 11006.84);
+    assert.equal(board!.extra.category, "Tek Kart Bilgisayarlar");
+    assert.equal(board!.url, "https://www.ozdisan.com/p/tek-kart-bilgisayarlar-866/raspberry-raspberry-pi-5-8gb-1199995");
+  });
+
+  it("calls a category answer with neither a count nor a product address a format change", async () => {
+    const { provider } = providerWith({ categories: [] });
+    await assert.rejects(provider.search("raspberry pi 5 8gb", { limit: 5 }), (error: ProviderSchemaError) => {
+      assert.equal(error.subject, "category search response");
+      assert.deepEqual(error.issues, ["totalCount: expected a number, or a redirectVariantUrl"]);
+      return true;
+    });
+  });
+
   it("hides price and stock when the shop does", async () => {
     const hidden = structuredClone(list.variantList.data[0]!) as { availability: Record<string, unknown> };
     hidden.availability.isShowPrice = false;

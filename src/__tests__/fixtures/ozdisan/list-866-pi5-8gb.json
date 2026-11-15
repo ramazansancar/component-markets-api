@@ -1,0 +1,91 @@
+{
+  "variantList": {
+    "pageNumber": 1,
+    "pageSize": 5,
+    "totalCount": 1,
+    "totalPages": 1,
+    "data": [
+      {
+        "id": "01000000-0a81-0a58-cd94-08dda854d729",
+        "productId": "01000000-0a81-0a58-cd4e-08dda854d729",
+        "mainCategoryId": "00000000-0000-0000-0000-000000002a85",
+        "variantPackageType": "BOX",
+        "variantPricingType": "PRC_FLAT",
+        "packagingOptions": [
+          "BOX"
+        ],
+        "erpRefId": "1199995",
+        "sku": "RASPBERRY PI 5-8GB",
+        "fullPath": "tek-kart-bilgisayarlar-866/raspberry-raspberry-pi-5-8gb-1199995",
+        "sequenceId": 866,
+        "referenceCode": "Variant-2494445",
+        "description": "MINI PC RASPBERRY Pİ MODEL 5 B 8GB ORİJİNAL",
+        "isSpecial": false,
+        "isFeatured": false,
+        "upcomingStock": 0,
+        "isDiscounted": false,
+        "customerDiscountApplied": false,
+        "isFixedPrice": true,
+        "isRohs": true,
+        "requiresInstallation": false,
+        "discountRate": 0,
+        "isProject": false,
+        "quantity": 1,
+        "totalPrice": 11006.84,
+        "availability": {
+          "mpq": 1,
+          "minimumOrderQuantity": 1,
+          "orderQuantityMultiplier": 1,
+          "totalStock": 10,
+          "isDiscountAllowed": false,
+          "isShowPrice": true,
+          "isShowStock": true,
+          "requiresDocument": false
+        },
+        "manufacturer": {
+          "id": "01000000-0a81-0a58-d635-08dd47745004",
+          "name": "RASPBERRY",
+          "slug": "raspberry"
+        },
+        "medias": {
+          "pdfPath": "RASPBERRY PI 5.pdf",
+          "imagePath": "https://cdn.ozdisan.com/public/product/assets/RASPBERRY%20PI%205-4GB.jpg"
+        },
+        "prices": [
+          {
+            "breakQuantity": 1,
+            "price": 11006.84,
+            "listingPrice": 11006.84,
+            "currencyCode": "TRY"
+          }
+        ],
+        "categories": [],
+        "isSimilar": false,
+        "isSubstitute": false,
+        "isConcomitant": false,
+        "isParametric": false
+      }
+    ]
+  },
+  "categoryTree": {
+    "hasSpecialVariants": false,
+    "canDisplayProductListing": true,
+    "id": "00000000-0000-0000-0000-000000002a85",
+    "name": "Tek Kart Bilgisayarlar",
+    "description": "Tek Kart Bilgisayarlar",
+    "sequenceId": 866,
+    "slug": "tek-kart-bilgisayarlar-866",
+    "level": 3,
+    "order": 10,
+    "isFeatured": true,
+    "productCount": 1,
+    "medias": [
+      {
+        "path": "https://cdn.ozdisan.com/public/product/assets/K3-Tek-Kart-Bilgisayarlar.jpg",
+        "field": "Thumbnail",
+        "contentType": "image/jpeg"
+      }
+    ]
+  },
+  "redirectVariantUrl": "tek-kart-bilgisayarlar-866/raspberry-raspberry-pi-5-8gb-1199995?catSequenceId=866"
+}

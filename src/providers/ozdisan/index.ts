@@ -2,7 +2,7 @@ import { priceBreak, TR_STANDARD_VAT } from "@/core/vat.js";
 import { readProductPage } from "@/providers/details.js";
 import { parseEnvelope, parseItems } from "@/providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "@/providers/types.js";
-import { type RawCategoryNode, RawCategorySearch, RawListResponse, RawVariant } from "./api.js";
+import { type RawCategoryNode, RawCategorySearch, RawListResponse, RawVariant, REDIRECT_VARIANT_URL } from "./api.js";
 
 export const meta: ProviderMeta = {
   id: "ozdisan",
@@ -129,8 +129,14 @@ export const ozdisanProvider: ProviderModule = {
           await post("/api/categories/categories", { filters: { search: query } })
         );
 
+        // A search naming one product exactly is answered with that product's address instead of a tree.
+        const redirect = tree.redirectVariantUrl ? REDIRECT_VARIANT_URL.exec(tree.redirectVariantUrl) : null;
+        const leaves: Leaf[] = redirect
+          ? [{ sequenceId: Number(redirect[1]), count: 1, path: [] }]
+          : leafCategories(tree.categories).slice(0, MAX_CATEGORIES);
+
         const raw: { item: unknown; category: string[] }[] = [];
-        for (const leaf of leafCategories(tree.categories).slice(0, MAX_CATEGORIES)) {
+        for (const leaf of leaves) {
           if (raw.length >= limit) break;
           const list = parseEnvelope(
             meta.id,
@@ -145,7 +151,8 @@ export const ozdisanProvider: ProviderModule = {
               search: query,
             })
           );
-          for (const item of list.variantList.data) raw.push({ item, category: leaf.path });
+          const path = leaf.path.length > 0 ? leaf.path : list.categoryTree ? [list.categoryTree.name] : [];
+          for (const item of list.variantList.data) raw.push({ item, category: path });
         }
 
         const { items, warnings } = parseItems(

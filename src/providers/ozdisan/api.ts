@@ -31,10 +31,28 @@ export const RawCategoryNode: z.ZodType<RawCategoryNode> = z.lazy(() =>
   })
 );
 
-export const RawCategorySearch = z.looseObject({
-  totalCount: z.number().int().nonnegative(),
-  categories: z.array(RawCategoryNode),
-});
+/**
+ * "<category slug>-<catSequenceId>/<product slug>-<erpRefId>", as in
+ * "tek-kart-bilgisayarlar-866/raspberry-raspberry-pi-5-8gb-1199995".
+ */
+export const REDIRECT_VARIANT_URL = /^[^/?]+-(\d+)\/[^/?]+-([^/?-]+)(?:\?.*)?$/;
+
+/**
+ * When a search names one product exactly ("raspberry pi 5 8gb", checked
+ * 2026-11-15), the answer has no totalCount and no categories, only
+ * redirectVariantUrl, the product the site's own search jumps to.
+ */
+export const RawCategorySearch = z
+  .looseObject({
+    totalCount: z.number().int().nonnegative().optional(),
+    categories: z.array(RawCategoryNode),
+    redirectVariantUrl: z.string().regex(REDIRECT_VARIANT_URL).nullish(),
+  })
+  .superRefine((tree, context) => {
+    if (tree.totalCount === undefined && !tree.redirectVariantUrl) {
+      context.addIssue({ code: "custom", path: ["totalCount"], message: "expected a number, or a redirectVariantUrl" });
+    }
+  });
 
 export const RawListResponse = z.looseObject({
   variantList: z.looseObject({
@@ -42,6 +60,8 @@ export const RawListResponse = z.looseObject({
     // Each variant is parsed on its own with RawVariant.
     data: z.array(z.unknown()),
   }),
+  /** The category listed; its name stands in for the path the category search would give. */
+  categoryTree: z.looseObject({ name: z.string() }).nullish(),
 });
 
 export const RawPrice = z.looseObject({
