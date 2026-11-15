@@ -41,11 +41,9 @@
     "electronic-components",
     "parts-search",
     "price-comparison",
-    "bom",
     "distributor",
-    "mouser",
-    "digikey",
-    "lcsc",
+    "maker-shop",
+    "turkey",
     "mcp",
     "openapi"
   ],

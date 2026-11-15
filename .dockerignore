@@ -17,3 +17,4 @@ docs
 !docs/providers
 LICENSE
 x
+.pnpm-store
