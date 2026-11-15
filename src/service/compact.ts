@@ -82,6 +82,8 @@ export interface CompactSearchResult {
   shops: Record<string, CompactShop>;
   /** Providers that answered with nothing. */
   noOffers: string[];
+  /** Providers whose answer was left out because not one offer mentions the query; keepUnmatched shows them. */
+  unmatched?: string[];
   errors: { provider: string; code: string; message: string }[];
   skipped: SearchResult["skipped"];
   warnings: SearchResult["warnings"];
@@ -91,6 +93,7 @@ export const compactSearch = (result: SearchResult): CompactSearchResult => {
   const offers: CompactOffer[] = [];
   const shops: Record<string, CompactShop> = {};
   const noOffers: string[] = [];
+  const unmatched: string[] = [];
   const errors: CompactSearchResult["errors"] = [];
   for (const entry of result.results) {
     if (!entry.ok) {
@@ -98,7 +101,7 @@ export const compactSearch = (result: SearchResult): CompactSearchResult => {
       continue;
     }
     if (entry.offers.length === 0) {
-      noOffers.push(entry.provider);
+      (entry.unmatchedHidden ? unmatched : noOffers).push(entry.provider);
       continue;
     }
     const [sample] = entry.offers;
@@ -121,6 +124,7 @@ export const compactSearch = (result: SearchResult): CompactSearchResult => {
     offers,
     shops,
     noOffers,
+    ...(unmatched.length > 0 ? { unmatched } : {}),
     errors,
     skipped: result.skipped,
     warnings: result.warnings,

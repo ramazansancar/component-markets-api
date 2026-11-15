@@ -22,7 +22,8 @@ const BASE_INSTRUCTIONS =
   'Answers are compact by default: each offer gives provider, name (it usually carries the key spec, such as "8GB"), ' +
   "price (one piece, with VAT), stock or inStock, url, and extra flags only where they change what the price or stock " +
   "means; what holds for a whole shop (vat, vatRate, duties, shipsFrom, customs, terms) is in shops[provider] once, and " +
-  "noOffers lists providers that found nothing. Where shops[provider].vat is unknown, price is the shop's own figure " +
+  "noOffers lists providers that found nothing, and unmatched those whose answer was left out because not one offer " +
+  "mentions the query (shops that find nothing often list unrelated products; keepUnmatched shows them). Where shops[provider].vat is unknown, price is the shop's own figure " +
   "and not comparable as with or without VAT. A company that reclaims VAT compares prices without VAT: price divided by " +
   "(1 + vatRate/100). Ask for detail full only when you need what compact leaves out (codes, brand, quantity breaks, " +
   "prices in other currencies, every adapter field); it is many times larger. The notes below name full-format fields; " +
@@ -137,6 +138,13 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
             "Leave out offers the shop says are sold out. Offers whose stock the shop does not state are kept. " +
               "Each provider's soldOutHidden says how many were left out."
           ),
+        keepUnmatched: z
+          .boolean()
+          .optional()
+          .describe(
+            "Keep a shop's answer even when not one of its offers mentions the query. By default such answers are left " +
+              "out (shops that find nothing often list unrelated products) and named in unmatched."
+          ),
         detail: z.enum(DETAILS).optional().describe("compact (default) or full."),
       },
       annotations: { readOnlyHint: true, openWorldHint: true },
@@ -149,15 +157,17 @@ export const createMcpServer = (service: Service, options: McpServerOptions = {}
           providers,
           limit,
           inStockOnly,
+          keepUnmatched,
           detail,
         }: {
           query: string;
           providers?: string[];
           limit?: number;
           inStockOnly?: boolean;
+          keepUnmatched?: boolean;
           detail?: Detail;
         }) => {
-          const result = await service.search({ query, providers, limit, inStockOnly });
+          const result = await service.search({ query, providers, limit, inStockOnly, keepUnmatched });
           return detail === "full" ? result : compactSearch(result);
         }
       )

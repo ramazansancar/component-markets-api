@@ -260,6 +260,8 @@ MCP answers are compact by default, sized for a model's context: each offer give
 
 With `inStockOnly`, offers whose stock the shop does not state are kept, and each provider's `soldOutHidden` says how many it left out. Qukasoft shops are asked for their in-stock list directly, which reads fewer pages.
 
+Some shops answer a search that finds nothing with unrelated products (their newest, or the same few on every query). When not one of a shop's offers mentions the query in its name, codes, brand or address, that shop's answer is left out, counted in `unmatchedHidden` and listed under `unmatched` in compact answers; a shop where even one offer mentions it is kept whole. `keepUnmatched: true` (HTTP `unmatched=1`) keeps every answer. Words that count are those with a letter that are not a number with a unit (`8gb`, `100w`), and numbers of three digits or more (`18650`); long words match without their last two letters, so Turkish endings still match.
+
 ## When a provider changes its format
 
 Every adapter describes the raw response it reads with a schema. A product that no longer fits is left out and counted, the rest are returned, and the result carries a warning:

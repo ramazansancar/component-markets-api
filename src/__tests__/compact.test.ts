@@ -48,6 +48,7 @@ describe("compact answers", () => {
       query: "x",
       limit: 10,
       inStockOnly: true,
+      keepUnmatched: false,
       skipped: [],
       warnings: [],
       results: [
@@ -94,6 +95,7 @@ describe("compact answers", () => {
       query: "x",
       limit: 20,
       inStockOnly: false,
+      keepUnmatched: false,
       skipped: [],
       warnings: [],
       results: [{ provider: "shop", ok: true, cached: false, offers }],

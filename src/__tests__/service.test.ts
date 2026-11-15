@@ -40,8 +40,8 @@ describe("service.search", () => {
   it("leaves out disabled providers, and says so when one was asked for", async () => {
     const module = fakeModule(metaFor("off"), () => ({ offers: [], warnings: [] }));
     const service = createService(configFor({ disabledProviders: ["off"] }), { providers: [module] });
-    assert.deepEqual((await service.search({ query: "x" })).skipped, []);
-    assert.deepEqual((await service.search({ query: "x", providers: ["off"] })).skipped, [{ provider: "off", reason: "disabled" }]);
+    assert.deepEqual((await service.search({ query: "timer" })).skipped, []);
+    assert.deepEqual((await service.search({ query: "timer", providers: ["off"] })).skipped, [{ provider: "off", reason: "disabled" }]);
     assert.equal(module.calls(), 0);
   });
 
@@ -49,13 +49,13 @@ describe("service.search", () => {
     const picked = fakeModule(metaFor("picked"), () => ({ offers: [], warnings: [] }));
     const other = fakeModule(metaFor("other"), () => ({ offers: [], warnings: [] }));
     const service = createService(configFor({ enabledProviders: ["picked"] }), { providers: [picked, other] });
-    const result = await service.search({ query: "x" });
+    const result = await service.search({ query: "timer" });
     assert.deepEqual(
       result.results.map((r) => r.provider),
       ["picked"]
     );
     assert.equal(other.calls(), 0);
-    assert.deepEqual((await service.search({ query: "x", providers: ["other"] })).skipped, [{ provider: "other", reason: "disabled" }]);
+    assert.deepEqual((await service.search({ query: "timer", providers: ["other"] })).skipped, [{ provider: "other", reason: "disabled" }]);
     assert.deepEqual(
       service.providers().map(({ id, disabled, configured }) => ({ id, disabled, configured })),
       [
@@ -88,7 +88,7 @@ describe("service.search", () => {
     });
     const service = createService(configFor({ cacheTtlMs: 60_000 }), { providers: [module] });
 
-    const filtered = await service.search({ query: "x", limit: 2, inStockOnly: true });
+    const filtered = await service.search({ query: "timer", limit: 2, inStockOnly: true });
     assert.equal(filtered.inStockOnly, true);
     const [result] = filtered.results;
     assert.ok(result?.ok);
@@ -100,7 +100,7 @@ describe("service.search", () => {
     assert.deepEqual(seen[0], { limit: 50, inStockOnly: true });
 
     // A plain search is a different question: not answered from the filtered one's cache.
-    const plain = await service.search({ query: "x", limit: 2 });
+    const plain = await service.search({ query: "timer", limit: 2 });
     assert.equal(plain.inStockOnly, false);
     assert.ok(plain.results[0]?.ok);
     assert.equal(plain.results[0].offers.length, 2);
@@ -113,25 +113,25 @@ describe("service.search", () => {
     const b = fakeModule(metaFor("b"), () => ({ offers: [], warnings: [] }));
     const service = createService(configFor({ enabledProviders: ["a", "b"], disabledProviders: ["b"] }), { providers: [a, b] });
     assert.deepEqual(
-      (await service.search({ query: "x" })).results.map((r) => r.provider),
+      (await service.search({ query: "timer" })).results.map((r) => r.provider),
       ["a"]
     );
   });
 
   it("refuses an unknown provider, an empty query and a bad limit", async () => {
     const service = createService(configFor(), { providers: [fakeModule(metaFor("a"), () => ({ offers: [], warnings: [] }))] });
-    await assert.rejects(service.search({ query: "x", providers: ["nope"] }), (error: ValidationError) =>
+    await assert.rejects(service.search({ query: "timer", providers: ["nope"] }), (error: ValidationError) =>
       error.message.includes("Known: a")
     );
     await assert.rejects(service.search({ query: "   " }), ValidationError);
-    await assert.rejects(service.search({ query: "x", limit: 0 }), ValidationError);
-    await assert.rejects(service.search({ query: "x", limit: 51 }), ValidationError);
+    await assert.rejects(service.search({ query: "timer", limit: 0 }), ValidationError);
+    await assert.rejects(service.search({ query: "timer", limit: 51 }), ValidationError);
   });
 
   it("caps offers at the limit", async () => {
     const offers = Array.from({ length: 8 }, (_, i) => offerFor("many", { sku: `S${i}` }));
     const service = createService(configFor(), { providers: [fakeModule(metaFor("many"), () => ({ offers, warnings: [] }))] });
-    const [result] = (await service.search({ query: "x", limit: 3 })).results;
+    const [result] = (await service.search({ query: "timer", limit: 3 })).results;
     assert.ok(result?.ok && result.offers.length === 3);
   });
 
@@ -162,7 +162,7 @@ describe("format-change warnings", () => {
       providers: [fakeModule(metaFor("w"), () => ({ offers: [offerFor("w")], warnings: [warning] }))],
       onWarning: (w) => logged.push(w),
     });
-    const result = await service.search({ query: "x" });
+    const result = await service.search({ query: "timer" });
     assert.ok(result.results[0]!.ok);
     assert.deepEqual(result.warnings, [warning]);
     assert.equal(logged.length, 1);
@@ -178,7 +178,7 @@ describe("format-change warnings", () => {
       ],
       onWarning: () => {},
     });
-    const result = await service.search({ query: "x" });
+    const result = await service.search({ query: "timer" });
     const [changed, fine] = result.results;
     assert.ok(changed && !changed.ok && changed.error.code === "provider_schema_changed");
     assert.ok(fine!.ok);
@@ -198,7 +198,7 @@ describe("format-change warnings", () => {
       ],
       onWarning: () => {},
     });
-    const result = await service.search({ query: "x" });
+    const result = await service.search({ query: "timer" });
     const [entry] = result.results;
     assert.ok(entry?.ok && entry.offers.length === 1);
     assert.equal(result.warnings[0]!.code, "adapter_output_invalid");

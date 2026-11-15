@@ -134,6 +134,14 @@ export const buildOpenApiDocument = (serverUrl: string, version: string) => ({
             schema: { type: "string", enum: ["1", "0", "true", "false"] },
           },
           {
+            name: "unmatched",
+            in: "query",
+            required: false,
+            description:
+              "1 or true: keep a shop's answer even when not one of its offers mentions the query. By default such answers are left out (shops that find nothing often list unrelated products); unmatchedHidden counts them.",
+            schema: { type: "string", enum: ["1", "0", "true", "false"] },
+          },
+          {
             name: "detail",
             in: "query",
             required: false,
@@ -163,12 +171,17 @@ export const buildOpenApiDocument = (serverUrl: string, version: string) => ({
                           cached: { type: "boolean" },
                           offers: { type: "array", items: { $ref: "#/components/schemas/Offer" } },
                           soldOutHidden: { type: "integer", description: "With inStock: offers left out as sold out." },
+                          unmatchedHidden: {
+                            type: "integer",
+                            description: "Offers left out because not one of the shop's offers mentions the query.",
+                          },
                           error: error.properties.error,
                         },
                       },
                     },
                     skipped: { type: "array", items: { type: "object" } },
                     inStockOnly: { type: "boolean" },
+                    keepUnmatched: { type: "boolean" },
                     warnings: { type: "array", items: { $ref: "#/components/schemas/Warning" } },
                   },
                 },

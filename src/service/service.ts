@@ -3,6 +3,7 @@ import type { Config } from "@/core/config.js";
 import { type ErrorBody, errorBody, NotSupportedError, ProviderSchemaError, ValidationError } from "@/core/errors.js";
 import { HttpClient } from "@/core/http.js";
 import { Redactor } from "@/core/redact.js";
+import { isUnmatchedAnswer, queryKeywords } from "@/core/relevance.js";
 import { hostIntervalsOf, PROVIDERS } from "@/providers/registry.js";
 import { checkOffers, schemaWarning } from "@/providers/schema.js";
 import {
@@ -50,6 +51,8 @@ export type ProviderResult =
       terms?: ShopTerms;
       /** With inStockOnly: offers left out because the shop says they are sold out. */
       soldOutHidden?: number;
+      /** Offers left out because not one of the shop's offers mentions the query (see keepUnmatched). */
+      unmatchedHidden?: number;
     }
   | { provider: string; ok: false; error: ErrorBody };
 
@@ -68,6 +71,12 @@ export interface SearchRequest {
   limit?: number;
   /** Leave out offers known to be sold out. Offers whose stock the shop does not say are kept. */
   inStockOnly?: boolean;
+  /**
+   * Keep a shop's answer even when not one of its offers mentions the query.
+   * By default such an answer is left out: shops that find nothing often list
+   * unrelated products instead.
+   */
+  keepUnmatched?: boolean;
 }
 
 export interface SearchResult {
@@ -77,6 +86,8 @@ export interface SearchResult {
   skipped: SkippedProvider[];
   /** Whether offers known to be sold out were left out. */
   inStockOnly: boolean;
+  /** Whether answers that do not mention the query were kept. */
+  keepUnmatched: boolean;
   /**
    * Responses that did not match what an adapter expects (a provider changed
    * its format) and adapter output that broke the offer contract. Each one
@@ -235,6 +246,8 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
     const { chosen, skipped } = select(request.providers);
     const warnings: ProviderWarning[] = [];
     const inStockOnly = request.inStockOnly === true;
+    const keepUnmatched = request.keepUnmatched === true;
+    const keywords = queryKeywords(query);
     // Adapters cut their answer to the limit; ask for the most, so sold-out offers
     // left out below do not leave fewer offers than there are in stock.
     const askLimit = inStockOnly ? MAX_SEARCH_LIMIT : limit;
@@ -252,14 +265,18 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
       if (outcome.status === "fulfilled") {
         warnings.push(...outcome.value.warnings);
         const { terms } = chosen[index]!.meta;
-        const offers = inStockOnly ? outcome.value.offers.filter((offer) => !isSoldOut(offer)) : outcome.value.offers;
+        // Judged on everything the shop answered, before sold-out offers are left out.
+        const unmatched = !keepUnmatched && isUnmatchedAnswer(keywords, outcome.value.offers);
+        const inStock = inStockOnly ? outcome.value.offers.filter((offer) => !isSoldOut(offer)) : outcome.value.offers;
+        const offers = unmatched ? [] : inStock;
         return {
           provider,
           ok: true,
           cached: outcome.value.cached,
           offers: offers.slice(0, limit),
           ...(terms ? { terms } : {}),
-          ...(inStockOnly ? { soldOutHidden: outcome.value.offers.length - offers.length } : {}),
+          ...(inStockOnly ? { soldOutHidden: outcome.value.offers.length - inStock.length } : {}),
+          ...(unmatched ? { unmatchedHidden: Math.min(inStock.length, limit) } : {}),
         };
       }
       const error = outcome.reason;
@@ -273,7 +290,7 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
       return { provider, ok: false, error: body };
     });
 
-    return { query, limit, results, skipped, inStockOnly, warnings };
+    return { query, limit, results, skipped, inStockOnly, keepUnmatched, warnings };
   };
 
   /** The address has to be on the shop's own site, so a tool call cannot make this server fetch anything else. */

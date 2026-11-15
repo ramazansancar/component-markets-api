@@ -159,13 +159,17 @@ export const createApp = (service: Service): Hono => {
     const limit = c.req.query("limit");
     const providers = c.req.query("providers");
     const inStock = c.req.query("inStock");
+    const unmatched = c.req.query("unmatched");
     if (limit !== undefined && !/^\d+$/.test(limit)) throw new ValidationError("limit must be a whole number");
     if (inStock !== undefined && !/^(1|0|true|false)$/.test(inStock)) throw new ValidationError("inStock must be 1, 0, true or false");
+    if (unmatched !== undefined && !/^(1|0|true|false)$/.test(unmatched))
+      throw new ValidationError("unmatched must be 1, 0, true or false");
     const result = await service.search({
       query: c.req.query("q") ?? "",
       providers: providers ? providers.split(",") : undefined,
       limit: limit === undefined ? undefined : Number(limit),
       inStockOnly: inStock === "1" || inStock === "true",
+      keepUnmatched: unmatched === "1" || unmatched === "true",
     });
     return c.json(detailOf(c.req.query("detail")) === "compact" ? compactSearch(result) : result);
   });
