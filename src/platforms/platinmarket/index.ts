@@ -29,7 +29,8 @@ const textOf = (html: string): string =>
 
 /** "13,09 USD + KDV" or "790,16 TL" into its parts; null when the element is not on the card. */
 const moneyIn = (card: string, className: string) => {
-  const element = new RegExp(`<div class="${className}[^"]*">([\\s\\S]*?)</div>`).exec(card);
+  // The class itself, maybe with others after it: "urun_fiyati" is not "urun_fiyati_yok".
+  const element = new RegExp(`<div class="${className}(?:\\s[^"]*)?">([\\s\\S]*?)</div>`).exec(card);
   if (!element) return null;
   // A discount badge can sit in the same element ("20,00 USD + KDV -%25"), and a label before the price ("KDV Dahil 678.113,55 TL", SolarFırsat).
   const text = textOf(element[1]!)
@@ -55,6 +56,8 @@ export const extractCards = (provider: string, html: string): unknown[] => {
     const withVat = moneyIn(card, "urun_kdvdahil_fiyati");
     const listWithVat = moneyIn(card, "indirimsiz_urun_kdvdahil_fiyati");
     const outOfStock = card.includes('class="urun_stok_yok"');
+    // "Fiyat Sorunuz" in place of a price, and no cart button (Deneystore, Domirobot, 2026-11-15).
+    const priceOnRequest = /class="urun_fiyati_yok[\s"]/.test(card);
     // A card marked out of stock shows no price; its tracking data keeps the same figure, with VAT, in TL.
     const tracked = /<span class="data-layer"[^>]*\bdata-price="([\d.,]+)"/.exec(card)?.[1];
     const hidden = !withVat && outOfStock && tracked ? tracked : null;
@@ -72,6 +75,7 @@ export const extractCards = (provider: string, html: string): unknown[] => {
       sameDayShipping: card.includes("ayni_gun_kargo_urun_ikon"),
       freeShipping: card.includes("kargo_bedavali_urun_ikon"),
       outOfStock,
+      priceOnRequest,
     };
   });
 };
@@ -89,8 +93,8 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
     mpn: null,
     manufacturer: null,
     description: card.name,
-    // Search results list only products that can be ordered; the count is not on the card.
-    stock: card.hasAddToCart ? null : 0,
+    // The count is not on the card; one without a cart button is sold out, unless it is sold by quote.
+    stock: card.hasAddToCart || card.priceOnRequest ? null : 0,
     moq: null,
     orderMultiple: null,
     packaging: null,
@@ -115,7 +119,7 @@ export const toPlatinOffer = (shop: PlatinShop, card: RawPlatinCard, fetchedAt: 
       ...(card.listPriceWithVat && card.listPriceWithVat.amount > withVat
         ? { listPriceWithVat: { amount: card.listPriceWithVat.amount, currency: currencyCode(card.listPriceWithVat.currency) } }
         : {}),
-      inStock: card.hasAddToCart,
+      ...(card.priceOnRequest ? { priceOnRequest: true } : { inStock: card.hasAddToCart }),
       ...(card.priceHidden ? { priceNotShown: true } : {}),
       ...(card.lowStock ? { lowStock: true } : {}),
       ...(card.sameDayShipping ? { sameDayShipping: true } : {}),

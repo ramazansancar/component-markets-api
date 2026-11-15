@@ -63,9 +63,11 @@ export const RawPlatinCard = z
     outOfStock: z.boolean(),
     /** The card shows no price, and this one comes from its tracking data. */
     priceHidden: z.boolean(),
+    /** "Fiyat Sorunuz" (urun_fiyati_yok) where the price would be: sold by quote. */
+    priceOnRequest: z.boolean(),
   })
   .superRefine((card, context) => {
-    if (!card.priceWithVat && !card.outOfStock) {
+    if (!card.priceWithVat && !card.outOfStock && !card.priceOnRequest) {
       context.addIssue({ code: "custom", path: ["priceWithVat"], message: "expected a price on a card not marked out of stock" });
     }
   });

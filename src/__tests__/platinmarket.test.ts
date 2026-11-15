@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { HttpClient } from "@/core/http.js";
+import { deneystoreProvider } from "@/providers/deneystore/index.js";
 import { domirobotProvider } from "@/providers/domirobot/index.js";
 import { enerjipaneliProvider } from "@/providers/enerjipaneli/index.js";
 import { komponentciProvider } from "@/providers/komponentci/index.js";
@@ -95,6 +96,37 @@ describe("PlatinMarket platform", () => {
     const answer = await provider.search("arduino", { limit: 10 });
     assert.deepEqual(answer.warnings, []);
     assert.equal(answer.offers[0]!.otherCurrencyPrices![0]!.listAmount, 20);
+  });
+
+  it("reads a card sold by quote, without a price, as price on request and not sold out (Deneystore)", async () => {
+    const { provider } = shopWith(deneystoreProvider, page("deneystore-search-raspberry-pi-4.html"));
+    const answer = await provider.search("raspberry pi 4", { limit: 10 });
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 4);
+    for (const offer of answer.offers) OfferSchema.parse(offer);
+
+    const quote = answer.offers.find((offer) => offer.url.endsWith("-pmu4465"))!;
+    assert.match(quote.description!, /^GY-302 BH1750/);
+    assert.deepEqual(quote.priceBreaks, []);
+    assert.equal(quote.extra.priceOnRequest, true);
+    assert.equal(quote.stock, null);
+    assert.equal(quote.extra.inStock, undefined, "a quote says nothing about stock");
+
+    const soldOut = answer.offers.find((offer) => offer.url.endsWith("-pmu2843"))!;
+    assert.equal(soldOut.stock, 0);
+    assert.equal(soldOut.extra.inStock, false);
+    assert.equal(soldOut.extra.priceOnRequest, undefined);
+  });
+
+  it("reads price on request in the default theme too (Domirobot)", async () => {
+    const { provider } = shopWith(domirobotProvider, page("domirobot-search-sicaklik-sensoru.html"));
+    const answer = await provider.search("sıcaklık sensörü", { limit: 10 });
+    assert.deepEqual(answer.warnings, []);
+    const quote = answer.offers.find((offer) => offer.url.endsWith("-pmu6957"))!;
+    assert.match(quote.description!, /NTC Sıcaklık Sensörü/);
+    assert.equal(quote.extra.priceOnRequest, true);
+    assert.deepEqual(quote.priceBreaks, []);
+    assert.deepEqual(quote.otherCurrencyPrices ?? [], []);
   });
 
   it("reads a price with a label before it (SolarFırsat)", async () => {

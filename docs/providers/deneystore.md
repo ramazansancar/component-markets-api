@@ -13,7 +13,7 @@ Only the first result page is read.
 ## Prices and stock
 
 - Products are priced in USD and shown without VAT ("18,00 USD + KDV"), in `otherCurrencyPrices`. The offer's price is the card's TL price with VAT ("1.081,56 TL"), converted by the shop at its own rate. The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`).
-- No stock count on the cards: `stock` is `null`, and `extra.inStock` is `true` where the cart button is there. A card marked out of stock gives `stock: 0`, with `extra.priceNotShown` where its price is hidden.
+- No stock count on the cards: `stock` is `null`, and `extra.inStock` is `true` where the cart button is there. A card marked out of stock gives `stock: 0`, with `extra.priceNotShown` where its price is hidden. A card with "Fiyat Sorunuz" in place of a price and no cart button (`urun_fiyati_yok`, seen 2026-11-15 on a GY-302 BH1750 sensor) is sold by quote: no price, `stock: null`, `extra.priceOnRequest: true` and no `extra.inStock`.
 
 ## Product details
 
