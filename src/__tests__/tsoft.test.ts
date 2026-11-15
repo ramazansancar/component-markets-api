@@ -109,12 +109,21 @@ describe("T-Soft platform", () => {
     assert.equal(box!.extra.inStock, false);
   });
 
-  it("still calls a product in stock without a price a format change", async () => {
+  it("leaves out a product in stock the shop has not priced, without a warning", async () => {
     const html = page("robotistan-search-arduino-uno.html").replace('\\"sale_price\\":3029.588835,', "");
     const { provider } = shopWith(robotistanProvider, html);
     const answer = await provider.search("arduino uno", { limit: 10 });
     assert.equal(answer.offers.length, 3);
-    assert.deepEqual(answer.warnings[0]!.issues, ["[].sale_price: expected a price for a product in stock"]);
+    assert.deepEqual(answer.warnings, []);
+    assert.ok(answer.offers.every((offer) => offer.priceBreaks.length > 0 || offer.stock === 0));
+  });
+
+  it("still calls a page where no product in stock has a price a format change", async () => {
+    const html = page("robotistan-search-arduino-uno.html").replace(/\\"(?:total_)?sale_price\\":[\d.]+,/g, "");
+    const { provider } = shopWith(robotistanProvider, html);
+    const answer = await provider.search("arduino uno", { limit: 10 });
+    assert.equal(answer.warnings[0]!.code, "provider_schema_changed");
+    assert.ok(answer.warnings[0]!.issues.includes("[].sale_price: expected a price on some product in stock"));
   });
 
   it("decodes JavaScript string escapes the way the browser does", () => {

@@ -55,44 +55,46 @@ const price = z
   .transform(Number)
   .pipe(z.number().nonnegative());
 
-export const RawTsoftProduct = z
-  .looseObject({
-    id,
-    name: z.string(),
-    /** The shop's stock code. */
-    code: z.string().min(1),
-    /** Unit price without VAT, in currency_target. Left out for products out of stock (see below). */
-    sale_price: price.nullish(),
-    /** Unit price with VAT, in currency_target: what the page shows. Left out like sale_price. */
-    total_sale_price: price.nullish(),
-    /** Price with VAT before any discount. */
-    total_base_price: price.nullish(),
-    /** VAT rate in percent. */
-    vat: z.number().nonnegative(),
-    /** Units in stock. Shops enter 99999 for "plenty" (see TSOFT_UNCOUNTED_STOCK). */
-    quantity: z.number(),
-    /** Only some shops send it (Direnç.net does, Robotistan does not). */
-    available: z.boolean().nullish(),
-    /** Path of the product page, with or without a leading slash. */
-    url: z.string().min(1),
-    /** The product's own base currency; prices are already converted to currency_target. */
-    currency: z.string().nullish(),
-    /** The currency prices are in: "TL", "USD", "EUR". */
-    currency_target: z.string().min(1),
-    brand: z.string().nullish(),
-    model: z.string().nullish(),
-    category: z.string().nullish(),
-    category_path: z.string().nullish(),
-  })
-  .superRefine((product, context) => {
-    // Out-of-stock products come without any price (Robotistan, 2026-11-08);
-    // a product in stock without one means the format changed.
-    if (product.quantity <= 0) return;
-    for (const field of ["sale_price", "total_sale_price"] as const) {
-      if (product[field] == null) context.addIssue({ code: "custom", path: [field], message: "expected a price for a product in stock" });
-    }
-  });
+/**
+ * One product. A price may be missing: products out of stock come without
+ * any (Robotistan, 2026-11-08), and so does a product in stock the shop has
+ * not priced (Robotistan, 2026-11-15: its page says "0 TL", its card shows
+ * no price and no cart button). Whether a missing price is a format change
+ * is judged on the whole page (see unpricedInStock).
+ */
+export const RawTsoftProduct = z.looseObject({
+  id,
+  name: z.string(),
+  /** The shop's stock code. */
+  code: z.string().min(1),
+  /** Unit price without VAT, in currency_target. Left out for products out of stock (see below). */
+  sale_price: price.nullish(),
+  /** Unit price with VAT, in currency_target: what the page shows. Left out like sale_price. */
+  total_sale_price: price.nullish(),
+  /** Price with VAT before any discount. */
+  total_base_price: price.nullish(),
+  /** VAT rate in percent. */
+  vat: z.number().nonnegative(),
+  /** Units in stock. Shops enter 99999 for "plenty" (see TSOFT_UNCOUNTED_STOCK). */
+  quantity: z.number(),
+  /** Only some shops send it (Direnç.net does, Robotistan does not). */
+  available: z.boolean().nullish(),
+  /** Path of the product page, with or without a leading slash. */
+  url: z.string().min(1),
+  /** The product's own base currency; prices are already converted to currency_target. */
+  currency: z.string().nullish(),
+  /** The currency prices are in: "TL", "USD", "EUR". */
+  currency_target: z.string().min(1),
+  brand: z.string().nullish(),
+  model: z.string().nullish(),
+  category: z.string().nullish(),
+  category_path: z.string().nullish(),
+});
 export type RawTsoftProduct = z.infer<typeof RawTsoftProduct>;
+
+/** A product in stock without both prices. */
+export const unpricedInStock = (product: RawTsoftProduct): boolean =>
+  product.quantity > 0 && (product.sale_price == null || product.total_sale_price == null);
 
 /** Stock figures at or above this are a placeholder shops type for "in stock", not a count. */
 export const TSOFT_UNCOUNTED_STOCK = 99999;

@@ -1,8 +1,8 @@
 import { ProviderSchemaError } from "@/core/errors.js";
 import { type ProductPageShape, readProductPage } from "@/providers/details.js";
-import { parseItems } from "@/providers/schema.js";
+import { parseItems, schemaWarning } from "@/providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
-import { decodeJsString, PRODUCT_DATA_MARKER, PRODUCT_DATA_PUSH, RawTsoftProduct, TSOFT_UNCOUNTED_STOCK } from "./api.js";
+import { decodeJsString, PRODUCT_DATA_MARKER, PRODUCT_DATA_PUSH, RawTsoftProduct, TSOFT_UNCOUNTED_STOCK, unpricedInStock } from "./api.js";
 
 export interface TsoftShop {
   meta: ProviderMeta;
@@ -117,7 +117,19 @@ export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
         const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${new URLSearchParams({ q: query })}`, {
           headers: { accept: "text/html", "accept-language": "tr" },
         });
-        const { items, warnings } = parseItems(shop.meta.id, "search result product", RawTsoftProduct, extractProducts(shop.meta.id, body));
+        const parsed = parseItems(shop.meta.id, "search result product", RawTsoftProduct, extractProducts(shop.meta.id, body));
+        const warnings = [...parsed.warnings];
+        // A product in stock the shop has not priced is not for sale; it is left out. When no
+        // product in stock on the page has a price, the format changed instead.
+        const unpriced = parsed.items.filter(unpricedInStock);
+        const inStock = parsed.items.filter((item) => item.quantity > 0);
+        if (unpriced.length > 0 && unpriced.length === inStock.length) {
+          const issues = (["sale_price", "total_sale_price"] as const)
+            .filter((field) => unpriced.some((item) => item[field] == null))
+            .map((field) => `[].${field}: expected a price on some product in stock`);
+          warnings.push(schemaWarning("provider_schema_changed", shop.meta.id, "search result product", issues, unpriced.length));
+        }
+        const items = parsed.items.filter((item) => !unpricedInStock(item));
         const fetchedAt = now().toISOString();
         return { offers: items.slice(0, limit).map((item) => toTsoftOffer(shop, item, fetchedAt)), warnings };
       },
