@@ -9,7 +9,7 @@
 #   runtime  the image that runs (default target)
 
 # --- deps -------------------------------------------------------------------
-FROM node:24-alpine AS deps
+FROM node:25-alpine AS deps
 
 WORKDIR /app
 
@@ -51,7 +51,7 @@ RUN pnpm prune --prod
 
 
 # --- runtime ----------------------------------------------------------------
-FROM node:24-alpine AS runtime
+FROM node:25-alpine AS runtime
 
 ENV NODE_ENV=production
 ENV RUNNING_IN_CONTAINER=true
