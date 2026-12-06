@@ -1,0 +1,17 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- Search for parts across 109 Turkish distributors and maker shops through the HTTP API or the MCP `part_search` tool. Searches support provider selection, a per-provider result limit and a stock filter.
+- Compare offers using the shop’s currency, quantity price breaks, VAT basis and stock information. Look up a product’s description and technical specifications with `get_product`.
+- Robiz searches include the shop’s model and quantity prices when present in its product file.
+- Choose compact or full search results. Provider errors and format-change warnings appear alongside the offers from shops that answered. Warnings link to a prefilled issue form.
+- Use the Docker image to run the HTTP server or MCP over stdio. The HTTP server also supports Streamable HTTP and exposes an OpenAPI description.
+
+### Fixed
+
+- Robotistan and Motorobit model searches prioritize matching boards before the result limit, including Raspberry Pi capacity variants.
+- Özdisan searches follow exact product redirects.
+- Search results recognize PlatinMarket price-on-request cards. A timeout while reading a shop’s response is reported as a provider error.

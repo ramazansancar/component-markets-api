@@ -138,12 +138,7 @@ A search gives names, prices and stock. To tell products apart, the MCP tool `ge
 
 ### Coming
 
-Found while surveying Turkish shops that sell development boards, sensors and components, grouped by the e-commerce platform they run on, since one platform adapter serves every shop on it:
-
-| Platform | Shops |
-| --- | --- |
-| Not identified yet | Bayrak Elektronik, Malzemeiste, Robotik Programlama, Sinepar Elektronik, Robotronik, BBC Elektronik |
-| Official APIs | Mouser, DigiKey, LCSC (global) |
+Mouser, DigiKey and LCSC are planned global providers. See the [project plan](docs/PLAN.md).
 
 Your shop is missing? Open an issue, or add it: a shop on a supported platform is a provider of a few lines (see [src/platforms](src/platforms/README.md) and [src/providers/_template](src/providers/_template/index.ts)).
 
@@ -237,12 +232,14 @@ PROVIDERS=pilpaketi,filamentmarketim,voltpilbatarya,yapibahce,pilevreni
 
 | Endpoint | |
 | --- | --- |
+| `GET /` | Service version, endpoint directory, providers and cache statistics |
 | `GET /health` | Liveness probe, never authenticated |
 | `GET /providers` | Installed providers, whether each is configured, region, customs model, price basis |
 | `GET /search?q=&providers=&limit=&inStock=` | Search across providers in parallel; `inStock=1` leaves out offers the shop says are sold out |
 | `GET /product?provider=&url=` | One product's description and technical data, from a search result's address |
 | `GET /cache`, `DELETE /cache` | Response cache statistics, and emptying it |
 | `GET /openapi.json` | OpenAPI 3.1 description |
+| `POST /log` | Relay an MCP server log entry. Send JSON with a nonempty `message` and optional `source` and `level` fields |
 | `POST /mcp` | MCP over Streamable HTTP |
 
 A provider that fails is listed with its error; the others still answer. Providers that need keys and have none are listed under `skipped` with the variables to set.
@@ -296,6 +293,8 @@ docker compose -f docker-compose.dev.yml run --rm contract   # live format check
 To add a provider, copy [src/providers/_template](src/providers/_template/index.ts) and follow the steps at its top.
 
 To report a wrong price or a failing shop, or to suggest a shop, open an issue with one of the [issue forms](.github/ISSUE_TEMPLATE).
+
+User-visible changes are listed in the [changelog](CHANGELOG.md).
 
 ## License
 
