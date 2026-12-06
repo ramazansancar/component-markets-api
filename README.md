@@ -55,7 +55,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `enerjiburada` | [Enerji Burada](https://www.enerjiburada.com) | Distributor | TR | OpenCart | Search page | None | Not shown | [enerjiburada.md](docs/providers/enerjiburada.md) |
 | `enerjimar` | [Enerjimar](https://enerjimar.com) | Distributor | TR | akıllıticaret | Search page | None | Count | [enerjimar.md](docs/providers/enerjimar.md) |
 | `enerjipaneli` | [Enerji Paneli](https://www.enerjipaneli.com) | Distributor | TR | PlatinMarket | Search page | None | In stock only | [enerjipaneli.md](docs/providers/enerjipaneli.md) |
-| `entegreci` | [Entegreci](https://www.entegreci.com) | Distributor | TR | WooCommerce | Store API | None | Count, or in stock | [entegreci.md](docs/providers/entegreci.md) |
+| `entegreci` | [Entegreci](https://www.entegreci.com) | Distributor | TR | WooCommerce | Search pages | None | Count | [entegreci.md](docs/providers/entegreci.md) |
 | `entegredunyasi` | [Entegre Dünyası](https://www.entegredunyasi.com.tr) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [entegredunyasi.md](docs/providers/entegredunyasi.md) |
 | `f1depo` | [F1Depo](https://www.f1depo.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [f1depo.md](docs/providers/f1depo.md) |
 | `faznotralgotur` | [Faz Nötr](https://www.faznotralgotur.net) | Distributor | TR | OpenCart | Search page | None | Not shown | [faznotralgotur.md](docs/providers/faznotralgotur.md) |

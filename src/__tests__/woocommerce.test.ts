@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import { isNoBrand } from "@/core/brand.js";
 import { decodeEntities } from "@/core/html.js";
 import { HttpClient } from "@/core/http.js";
+import { createWooProvider } from "@/platforms/woocommerce/index.js";
 import { entegreciProvider } from "@/providers/entegreci/index.js";
 import { robotelektronikProvider } from "@/providers/robotelektronik/index.js";
 import { robotikdevreProvider } from "@/providers/robotikdevre/index.js";
@@ -12,6 +13,7 @@ import { watelotomasyonProvider } from "@/providers/watelotomasyon/index.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-08T10:00:00.000Z");
+const entegreciStoreApiFixture = createWooProvider({ meta: entegreciProvider.meta, baseUrl: entegreciProvider.meta.homepage });
 const list = (name: string): Record<string, unknown>[] =>
   JSON.parse(readFileSync(new URL(`./fixtures/woocommerce/${name}`, import.meta.url), "utf8"));
 
@@ -21,8 +23,8 @@ const shopWith = (module: ProviderModule, body: unknown) => {
 };
 
 describe("WooCommerce platform", () => {
-  it("reads Entegreci through the Store API: prices in minor units with VAT, stock from the order limit", async () => {
-    const { provider, calls } = shopWith(entegreciProvider, list("entegreci-products-arduino.json"));
+  it("reads the recorded Store API prices in minor units with VAT and stock from the order limit", async () => {
+    const { provider, calls } = shopWith(entegreciStoreApiFixture, list("entegreci-products-arduino.json"));
     const answer = await provider.search("arduino", { limit: 10 });
 
     assert.equal(calls[0]!.url, "https://www.entegreci.com/wp-json/wc/store/v1/products?search=arduino&per_page=10");
@@ -81,7 +83,7 @@ describe("WooCommerce platform", () => {
   });
 
   it("reads products out of stock, and decodes references in stock codes", async () => {
-    const { provider } = shopWith(entegreciProvider, list("entegreci-products-outofstock.json"));
+    const { provider } = shopWith(entegreciStoreApiFixture, list("entegreci-products-outofstock.json"));
     const [rtc] = (await provider.search("DS1339C", { limit: 10 })).offers;
     assert.equal(rtc!.sku, "DS1339C-33#T&R");
     assert.equal(rtc!.description, "DS1339C-33#T&R");
@@ -133,14 +135,14 @@ describe("WooCommerce platform", () => {
   it("skips a product whose price changed format and warns", async () => {
     const products = list("entegreci-products-arduino.json");
     (products[1]!.prices as Record<string, unknown>).price = "156,46";
-    const { provider } = shopWith(entegreciProvider, products);
+    const { provider } = shopWith(entegreciStoreApiFixture, products);
     const answer = await provider.search("arduino", { limit: 10 });
     assert.equal(answer.offers.length, 3);
     assert.deepEqual(answer.warnings[0]!.issues, ["[].prices.price: expected an amount in minor units, digits only"]);
   });
 
   it("calls a response that is not a product list a format change", async () => {
-    const { provider } = shopWith(entegreciProvider, { code: "rest_no_route", message: "No route was found" });
+    const { provider } = shopWith(entegreciStoreApiFixture, { code: "rest_no_route", message: "No route was found" });
     await assert.rejects(
       provider.search("arduino", { limit: 5 }),
       (error: { code?: string; subject?: string }) => error.code === "provider_schema_changed" && error.subject === "product list"

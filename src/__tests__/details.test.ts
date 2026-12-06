@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import { decodeEntities } from "@/core/html.js";
 import { HttpClient } from "@/core/http.js";
 import { elementMatching, elementsMatching, htmlToText, specsFromText, structuredProduct } from "@/core/product-page.js";
+import { createWooProvider } from "@/platforms/woocommerce/index.js";
 import { acilkomponentProvider } from "@/providers/acilkomponent/index.js";
 import { devremarktProvider } from "@/providers/devremarkt/index.js";
 import { direncProvider } from "@/providers/direnc/index.js";
@@ -25,6 +26,7 @@ import { createService } from "@/service/service.js";
 import { configFor, fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-09T10:00:00.000Z");
+const entegreciStoreApiFixture = createWooProvider({ meta: entegreciProvider.meta, baseUrl: entegreciProvider.meta.homepage });
 const page = (name: string) => readFileSync(new URL(`./fixtures/details/${name}`, import.meta.url), "utf8");
 
 const read = async (module: ProviderModule, fixture: string, url: string) => {
@@ -296,7 +298,7 @@ describe("get_product by platform", () => {
       },
     ];
     const { impl, calls } = fakeFetch(() => Response.json(body));
-    const provider = entegreciProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+    const provider = entegreciStoreApiFixture.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
     const { product } = await provider.getProduct!("https://www.entegreci.com/urun/e3f1-sens%C3%B6r/");
     ProductDetailsSchema.parse(product);
 
@@ -313,7 +315,7 @@ describe("get_product by platform", () => {
 
   it("WooCommerce: says so when the address matches no product", async () => {
     const { impl } = fakeFetch(() => Response.json([]));
-    const provider = entegreciProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+    const provider = entegreciStoreApiFixture.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
     await assert.rejects(provider.getProduct!("https://www.entegreci.com/urun/yok/"), /No product at/);
   });
 
