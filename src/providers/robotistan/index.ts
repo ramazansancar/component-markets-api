@@ -17,4 +17,9 @@ export const meta: ProviderMeta = {
   contract: { query: "arduino uno" },
 };
 
-export const robotistanProvider = createTsoftProvider({ meta, baseUrl: "https://www.robotistan.com", preferExactSearchMatches: true });
+export const robotistanProvider = createTsoftProvider({
+  meta,
+  baseUrl: "https://www.robotistan.com",
+  preferExactSearchMatches: true,
+  searchPagination: "ps",
+});

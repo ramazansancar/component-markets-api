@@ -21,4 +21,5 @@ export const robolinkmarketProvider = createTsoftProvider({
   meta,
   baseUrl: "https://www.robolinkmarket.com",
   preferExactSearchMatches: true,
+  searchPagination: "pg",
 });

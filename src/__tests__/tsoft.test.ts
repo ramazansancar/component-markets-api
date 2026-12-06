@@ -8,6 +8,7 @@ import { extractProducts } from "@/platforms/tsoft/index.js";
 import { direncProvider } from "@/providers/direnc/index.js";
 import { eKomponentProvider } from "@/providers/e-komponent/index.js";
 import { motorobitProvider } from "@/providers/motorobit/index.js";
+import { robo90Provider } from "@/providers/robo90/index.js";
 import { robotistanProvider } from "@/providers/robotistan/index.js";
 import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { createService } from "@/service/service.js";
@@ -141,6 +142,41 @@ describe("T-Soft platform", () => {
   it("recognises the older themes' declaration (var PRODUCT_DATA = [], seen on Robo90)", () => {
     const html = `<script>var PRODUCT_DATA = [] , CATEGORY_DATA = {};</script><script>PRODUCT_DATA.push(JSON.parse('{\\"id\\":\\"1\\"}'));</script>`;
     assert.deepEqual(extractProducts("robo90", html), [{ id: "1" }]);
+  });
+
+  it("reads Robotistan's next page when the total exceeds the offers read so far", async () => {
+    const { impl, calls } = fakeFetch(
+      () => new Response(page("robotistan-esp32-1.html")),
+      () => new Response(page("robotistan-esp32-2.html"))
+    );
+    const provider = robotistanProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+    const answer = await provider.search("esp32", { limit: 2 });
+
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 2);
+    assert.equal(new Set(answer.offers.map((offer) => offer.extra.productId)).size, 2);
+    assert.deepEqual(
+      calls.map(({ url }) => url),
+      ["https://www.robotistan.com/arama?q=esp32", "https://www.robotistan.com/arama?q=esp32&ps=2"]
+    );
+  });
+
+  it("follows Robo90's pager and stops at the last page or the requested limit", async () => {
+    const { impl, calls } = fakeFetch(
+      () => new Response(page("robo90-esp32-1.html")),
+      () => new Response(page("robo90-esp32-2.html"))
+    );
+    const provider = robo90Provider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
+    const answer = await provider.search("esp32", { limit: 5 });
+
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(answer.offers.length, 2);
+    assert.equal(calls.length, 2);
+    assert.equal(calls[1]!.url, "https://www.robo90.com/arama?q=esp32&pg=2");
+
+    const first = shopWith(robo90Provider, page("robo90-esp32-1.html"));
+    assert.equal((await first.provider.search("esp32", { limit: 1 })).offers.length, 1);
+    assert.equal(first.calls.length, 1);
   });
 
   it("calls a page without the product data declaration a format change", async () => {

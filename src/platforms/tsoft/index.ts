@@ -1,8 +1,11 @@
+import { foldBrand } from "@/core/brand.js";
 import { ProviderSchemaError } from "@/core/errors.js";
+import { decodeEntities } from "@/core/html.js";
+import { elementMatching, htmlToText } from "@/core/product-page.js";
 import { exactSearchMatch, rankByPriority, searchTitle } from "@/core/rank.js";
 import { type ProductPageShape, readProductPage } from "@/providers/details.js";
 import { parseItems, schemaWarning } from "@/providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
+import type { Offer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning } from "@/providers/types.js";
 import { decodeJsString, PRODUCT_DATA_MARKER, PRODUCT_DATA_PUSH, RawTsoftProduct, TSOFT_UNCOUNTED_STOCK, unpricedInStock } from "./api.js";
 
 export interface TsoftShop {
@@ -15,6 +18,8 @@ export interface TsoftShop {
   preferExactSearchMatches?: boolean;
   /** Also prefer titles that start with the query phrase in these shop categories. */
   preferTitlePrefixesInCategories?: readonly string[];
+  /** How this shop's search theme moves to the next page. */
+  searchPagination?: "pg" | "ps";
   /**
    * false for a shop whose quantity is only an in-stock flag (e-komponent
    * sends 1 for every product): stock is then null and extra.inStock says
@@ -64,6 +69,33 @@ export const extractProducts = (provider: string, html: string): unknown[] => {
       return text;
     }
   });
+};
+
+const nextSearchPage = (id: string, pagination: "pg" | "ps", html: string, url: URL, seen: number): URL | null => {
+  const page = Number(url.searchParams.get(pagination) ?? 1);
+  if (pagination === "ps") {
+    const info = htmlToText(elementMatching(html, "pagination-info-bar") ?? "");
+    const total = /^Toplam ([\d.]+) ürün bulunmaktadır\.$/.exec(info)?.[1];
+    if (!total || Number(total.replaceAll(".", "")) <= seen) return null;
+    const next = new URL(url);
+    next.searchParams.set("ps", String(page + 1));
+    return next;
+  }
+
+  const link = /<a\b[^>]*\bclass="(?:[^"]*\s)?pagination-next(?=\s|")[^"]*"[^>]*>/i.exec(html)?.[0];
+  const href = decodeEntities(/\bhref="([^"]+)"/.exec(link ?? "")?.[1] ?? "");
+  if (!href) return null;
+  const next = URL.canParse(href, url.href) ? new URL(href, url.href) : null;
+  if (
+    !next ||
+    next.origin !== url.origin ||
+    next.pathname !== url.pathname ||
+    foldBrand(next.searchParams.get("q") ?? "") !== foldBrand(url.searchParams.get("q") ?? "") ||
+    Number(next.searchParams.get("pg")) !== page + 1
+  ) {
+    throw new ProviderSchemaError(id, "search page", ["pagination-next: expected the next page on the same storefront search"]);
+  }
+  return next;
 };
 
 export const toTsoftOffer = (shop: TsoftShop, raw: RawTsoftProduct, fetchedAt: string): Offer => {
@@ -133,22 +165,36 @@ export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
       meta: withDetails,
       getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
       async search(query, { limit }) {
-        const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/arama?${new URLSearchParams({ q: query })}`, {
-          headers: { accept: "text/html", "accept-language": "tr" },
-        });
-        const parsed = parseItems(shop.meta.id, "search result product", RawTsoftProduct, extractProducts(shop.meta.id, body));
-        const warnings = [...parsed.warnings];
+        let url: URL | null = new URL(`/arama?${new URLSearchParams({ q: query })}`, shop.baseUrl);
+        const products: RawTsoftProduct[] = [];
+        const seen = new Set<string>();
+        const warnings: ProviderWarning[] = [];
+        let offerCount = 0;
+        while (url) {
+          const { body } = await http.text(shop.meta.id, url.href, { headers: { accept: "text/html", "accept-language": "tr" } });
+          const parsed = parseItems(shop.meta.id, "search result product", RawTsoftProduct, extractProducts(shop.meta.id, body));
+          warnings.push(...parsed.warnings);
+          const size = seen.size;
+          for (const product of parsed.items) {
+            if (size > 0 && seen.has(product.id)) continue;
+            seen.add(product.id);
+            products.push(product);
+            if (!unpricedInStock(product)) offerCount++;
+          }
+          if (!shop.searchPagination || offerCount >= limit || seen.size === size) break;
+          url = nextSearchPage(shop.meta.id, shop.searchPagination, body, url, seen.size);
+        }
         // A product in stock the shop has not priced is not for sale; it is left out. When no
-        // product in stock on the page has a price, the format changed instead.
-        const unpriced = parsed.items.filter(unpricedInStock);
-        const inStock = parsed.items.filter((item) => item.quantity > 0);
+        // product in stock has a price, the format changed instead.
+        const unpriced = products.filter(unpricedInStock);
+        const inStock = products.filter((item) => item.quantity > 0);
         if (unpriced.length > 0 && unpriced.length === inStock.length) {
           const issues = (["sale_price", "total_sale_price"] as const)
             .filter((field) => unpriced.some((item) => item[field] == null))
             .map((field) => `[].${field}: expected a price on some product in stock`);
           warnings.push(schemaWarning("provider_schema_changed", shop.meta.id, "search result product", issues, unpriced.length));
         }
-        const items = parsed.items.filter((item) => !unpricedInStock(item));
+        const items = products.filter((item) => !unpricedInStock(item));
         const ranked =
           shop.preferExactSearchMatches || preferredCategories.size > 0 ? rankSearchProducts(query, items, preferredCategories) : items;
         const fetchedAt = now().toISOString();

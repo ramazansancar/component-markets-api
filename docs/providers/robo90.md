@@ -4,7 +4,7 @@ Turkish electronics and maker shop, <https://www.robo90.com>. Id: `robo90`. Runs
 
 ## Access
 
-No API. The adapter reads the search result page, `/arama?q=<query>`, and takes the product data the page embeds (`PRODUCT_DATA.push(...)`). `robots.txt` disallows `/srv/`, `ajax.php` and pagination (`&pg=`) for crawlers. Only the first result page is read. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-08.
+No API. The adapter reads `/arama?q=<query>` and takes the product data the page embeds (`PRODUCT_DATA.push(...)`). It follows the storefront's `pg` next-page link when it needs more offers for the requested limit. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-12-07. [Second search page](https://www.robo90.com/arama?q=esp32&pg=2)
 
 ## Prices and stock
 

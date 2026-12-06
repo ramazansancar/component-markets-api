@@ -6,7 +6,7 @@ Turkish maker and robotics shop, <https://www.robotistan.com>. Id: `robotistan`.
 
 No API. The adapter reads the search result page, `/arama?q=<query>`, which `robots.txt` allows, and takes the product data the page embeds for its own analytics (`PRODUCT_DATA.push(...)`). The storefront's JSON service (`/srv/service/`) and `ajax.php` are disallowed in `robots.txt` and are not used. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-08.
 
-Only the first result page is read.
+The adapter uses the storefront's displayed result count to request `ps=2` and subsequent result pages when it needs more offers for the requested limit. Checked 2026-12-07. [Second search page](https://www.robotistan.com/arama?q=esp32&ps=2)
 
 Exact SKU or model matches come first, followed by exact titles and titles consisting of the query plus a memory or storage capacity (such as `16 GB`). The search limit applies after this ordering. Products with the same match priority stay in the shop's order.
 

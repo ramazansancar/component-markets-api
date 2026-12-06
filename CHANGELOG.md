@@ -19,5 +19,6 @@
 - Entegreci searches the current public catalogue and returns the displayed stock counts, quantity prices and product details.
 - Maker Fabrika search reads Qukasoft product cards that also carry a shop-specific CSS class.
 - Komponent Store reads its current search and product pages, including VAT-inclusive prices and availability.
+- Robotistan, Robo90 and Robolink Market read additional T-Soft search pages when the requested offer limit requires them.
 - Özdisan searches follow exact product redirects.
 - Search results recognize PlatinMarket price-on-request cards. A timeout while reading a shop’s response is reported as a provider error.

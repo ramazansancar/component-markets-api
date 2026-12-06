@@ -93,16 +93,16 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `robiduck` | [Robiduck](https://www.robiduck.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robiduck.md](docs/providers/robiduck.md) |
 | `robitshop` | [Robitshop](https://www.robitshop.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robitshop.md](docs/providers/robitshop.md) |
 | `robiz` | [Robiz](https://robiz.net) | Maker shop | TR | OpenCart | Shop's product file | None | In stock only | [robiz.md](docs/providers/robiz.md) |
-| `robo90` | [Robo90](https://www.robo90.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robo90.md](docs/providers/robo90.md) |
+| `robo90` | [Robo90](https://www.robo90.com) | Maker shop | TR | T-Soft | Search pages | None | Count | [robo90.md](docs/providers/robo90.md) |
 | `robocombo` | [Robocombo](https://robocombo.com) | Maker shop | TR | ikas | Storefront API | None | Count | [robocombo.md](docs/providers/robocombo.md) |
-| `robolinkmarket` | [Robolink Market](https://www.robolinkmarket.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robolinkmarket.md](docs/providers/robolinkmarket.md) |
+| `robolinkmarket` | [Robolink Market](https://www.robolinkmarket.com) | Maker shop | TR | T-Soft | Search pages | None | Count | [robolinkmarket.md](docs/providers/robolinkmarket.md) |
 | `robomil` | [Robomil](https://www.robomil.com.tr) | Maker shop | TR | softtr | Search page | None | In stock only | [robomil.md](docs/providers/robomil.md) |
 | `robotdepom` | [RobotDepom](https://www.robotdepom.com) | Maker shop | TR | Qukasoft | Every search page | None | In stock only | [robotdepom.md](docs/providers/robotdepom.md) |
 | `robotelektronik` | [Robot Elektronik](https://robotelektronik.com) | Maker shop | TR | WooCommerce | Store API | None | Count, or in stock | [robotelektronik.md](docs/providers/robotelektronik.md) |
 | `robotikdepo` | [RobotikDepo](https://robotikdepo.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robotikdepo.md](docs/providers/robotikdepo.md) |
 | `robotikdevre` | [Robotik Devre](https://robotikdevre.com) | Maker shop | TR | WooCommerce | Store API | None | Count, or in stock | [robotikdevre.md](docs/providers/robotikdevre.md) |
 | `robotikprogramlama` | [Robotik Programlama](https://www.robotikprogramlama.com) | Maker shop | TR | Own software | Search page | None | In stock only | [robotikprogramlama.md](docs/providers/robotikprogramlama.md) |
-| `robotistan` | [Robotistan](https://www.robotistan.com) | Maker shop | TR | T-Soft | Search page | None | Count | [robotistan.md](docs/providers/robotistan.md) |
+| `robotistan` | [Robotistan](https://www.robotistan.com) | Maker shop | TR | T-Soft | Search pages | None | Count | [robotistan.md](docs/providers/robotistan.md) |
 | `robotnom` | [Robotnom](https://www.robotnom.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robotnom.md](docs/providers/robotnom.md) |
 | `robotronik` | [Robotronik](https://www.robotronik.com.tr) | Maker shop | TR | softtr | Search page | None | In stock only | [robotronik.md](docs/providers/robotronik.md) |
 | `robotzade` | [Robotzade](https://www.robotzade.com) | Maker shop | TR | IdeaSoft | Suggestions + product pages | None | Count | [robotzade.md](docs/providers/robotzade.md) |
