@@ -296,6 +296,8 @@ To add a provider, copy [src/providers/_template](src/providers/_template/index.
 
 To report a wrong price or a failing shop, or to suggest a shop, open an issue with one of the [issue forms](.github/ISSUE_TEMPLATE).
 
+[Contribution guide](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+
 User-visible changes are listed in the [changelog](CHANGELOG.md).
 
 ## License
