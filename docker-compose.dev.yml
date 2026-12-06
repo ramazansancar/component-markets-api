@@ -26,6 +26,8 @@ x-dev: &dev
   volumes:
     - ./src:/app/src
     - ./docs/providers:/app/docs/providers:ro
+    - ./docs/providers.md:/app/docs/providers.md
+    - ./README.md:/app/README.md:ro
     - ./biome.json:/app/biome.json:ro
 
 services:
@@ -43,7 +45,7 @@ services:
 
   check:
     <<: *dev
-    command: ["sh", "-c", "pnpm typecheck && pnpm lint && pnpm test"]
+    command: ["sh", "-c", "pnpm typecheck && pnpm lint && pnpm providers:check && pnpm test"]
 
   test:
     <<: *dev

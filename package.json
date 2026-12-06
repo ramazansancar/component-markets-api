@@ -17,6 +17,8 @@
     "mcp": "node --env-file-if-exists=.env dist/mcp/stdio.js",
     "mcp:dev": "tsx --env-file-if-exists=.env src/mcp/stdio.ts",
     "contract": "tsx --env-file-if-exists=.env src/contract/run.ts",
+    "providers:docs": "tsx scripts/write-providers-doc.mjs",
+    "providers:check": "tsx scripts/write-providers-doc.mjs --check",
     "test": "tsx --test src/__tests__/*.test.ts",
     "typecheck": "tsc --project tsconfig.test.json",
     "lint": "biome check",

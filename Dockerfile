@@ -29,6 +29,7 @@ COPY tsconfig.json tsconfig.test.json biome.json ./
 COPY scripts ./scripts
 # Provider docs: the tests check every registered provider has one.
 COPY docs/providers ./docs/providers
+COPY docs/providers.md ./docs/providers.md
 # The README lists every provider; a test checks it against the registry.
 COPY README.md ./
 COPY src ./src
@@ -39,6 +40,7 @@ FROM source AS check
 
 RUN pnpm typecheck
 RUN pnpm lint
+RUN pnpm providers:check
 RUN pnpm test
 
 

@@ -18,6 +18,8 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 
 ## Providers
 
+[Provider capabilities by storefront](docs/providers.md)
+
 ### Supported
 
 | Id | Provider | Kind | Region | Platform | Access | Keys | Stock | Guide |

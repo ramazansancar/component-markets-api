@@ -23,10 +23,13 @@ docker compose -f docker-compose.dev.yml up --build dev
 3. Describe the raw fields the adapter uses in `api.ts` with Zod. Use `parseEnvelope` and `parseItems` to surface response changes. Map the result to `Offer`, which uses `null` for unknown fields and preserves the original currency and VAT basis. Add `getProduct` for public product details. [Provider types](src/providers/types.ts) · [Validation helpers](src/providers/schema.ts)
 4. Save trimmed real responses in `src/__tests__/fixtures/<id>/` or the shared platform's fixture directory. Remove credentials, cookies and personal data. Test the search mapping, relevant price and stock cases, product details and changed response shapes.
 5. Register the provider alphabetically and update the README table and counts. Add `docs/providers/<id>.md` with access, pricing, VAT, stock, and any limits, using official source links and check dates. Set `meta.contract.query` to a search expected to keep finding products. List any new configuration variables in `.env.example` with placeholder values.
-6. Run the local checks and one live contract check for the provider. In your pull request, give the reason for the change and the verification results. Keep commits focused and use Conventional Commits. [PR template](.github/pull_request_template.md) · [Conventional Commits](https://www.conventionalcommits.org/)
+6. Regenerate `docs/providers.md` with `pnpm providers:docs` and include the generated changes. Run the local checks and one live contract check for the provider. In your pull request, give the reason for the change and the verification results. Keep commits focused and use Conventional Commits. [PR template](.github/pull_request_template.md) · [Conventional Commits](https://www.conventionalcommits.org/)
+
+Generate the table and run the contract check with Docker.
 
 ```sh
 docker build --target source -t component-markets-api:dev .
+docker compose -f docker-compose.dev.yml run --rm check pnpm providers:docs
 docker compose -f docker-compose.dev.yml run --rm contract <provider-id>
 ```
 
