@@ -23,4 +23,10 @@ export const meta: ProviderMeta = {
   contract: { query: "raspberry pi" },
 };
 
-export const sammProvider = createIkasProvider({ meta, baseUrl: "https://market.samm.com", preferExactSearchMatches: true });
+export const sammProvider = createIkasProvider({
+  meta,
+  baseUrl: "https://market.samm.com",
+  preferExactSearchMatches: true,
+  // Samm indexes the Pi 5 board capacities with a space, while its SSDs and kits can use a joined capacity.
+  storefrontQuery: (query) => query.replace(/^(raspberry pi 5 \d+)(gb)$/i, "$1 $2"),
+});

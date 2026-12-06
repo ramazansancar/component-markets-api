@@ -8,6 +8,8 @@ No API of its own. The shop's pages load products in the browser from the ikas s
 
 The adapter reads up to 50 products from the first result page in one request. It promotes exact stock codes, exact titles and plain capacity variants before applying the requested offer limit. Equal matches keep the API's order.
 
+For a standalone Raspberry Pi 5 capacity search, the adapter sends `8 GB` when the query says `8GB`. Samm's storefront indexes those boards with a space before the unit. It uses joined spellings for some kits and SSDs. Checked 2026-12-07.
+
 ## Prices and stock
 
 - One price per variant, no quantity breaks, in TRY, with VAT: what the shop shows. The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`); the product page shows the same figure ("+ KDV").

@@ -94,6 +94,22 @@ describe("ikas platform", () => {
     assert.equal(calls.length, 2);
   });
 
+  it("spaces Samm's Pi 5 board capacities and preserves other search terms", async () => {
+    const fixture = "samm-search-raspberry-pi-5.json";
+    const { provider, calls } = shopWith(sammProvider, shopSite("samm-search-page.html", fixture, fixture, fixture, fixture));
+    const cases = [
+      ["Raspberry Pi 5 8GB", "Raspberry Pi 5 8 GB"],
+      ["raspberry pi 5 8gb kombo set", "raspberry pi 5 8gb kombo set"],
+      ["raspberry pi ssd 512gb", "raspberry pi ssd 512gb"],
+      ["MP02570", "MP02570"],
+    ] as const;
+    for (const [query] of cases) await provider.search(query, { limit: 1 });
+    assert.deepEqual(
+      calls.slice(1).map(({ init }) => sentBody(init).variables.input.query),
+      cases.map(([, expected]) => expected)
+    );
+  });
+
   it("reads Robocombo at base prices, with a discount and a product without stock entries", async () => {
     const { provider, calls } = shopWith(robocomboProvider, shopSite("robocombo-search-page.html", "robocombo-search-arduino-uno.json"));
     const answer = await provider.search("arduino uno", { limit: 4 });
