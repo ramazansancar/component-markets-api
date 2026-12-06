@@ -7,6 +7,7 @@ import { decodeJsString } from "@/platforms/tsoft/api.js";
 import { extractProducts } from "@/platforms/tsoft/index.js";
 import { direncProvider } from "@/providers/direnc/index.js";
 import { eKomponentProvider } from "@/providers/e-komponent/index.js";
+import { motorobitProvider } from "@/providers/motorobit/index.js";
 import { robotistanProvider } from "@/providers/robotistan/index.js";
 import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { createService } from "@/service/service.js";
@@ -96,6 +97,28 @@ describe("T-Soft platform", () => {
       const answer = await provider.search(query, { limit: 1 });
       assert.equal(answer.offers[0]?.sku, sku, query);
     }
+  });
+
+  it("puts Motorobit's Pico models before expansion boards and cases at the search limit", async () => {
+    const { provider } = shopWith(motorobitProvider, page("motorobit-search-raspberry-pi-pico.html"), 2);
+    const boards = await provider.search("raspberry pi pico", { limit: 2 });
+    assert.deepEqual(boards.warnings, []);
+    assert.deepEqual(
+      boards.offers.map((offer) => offer.sku),
+      ["RSP.MDL.01.000015", "RSP.MDL.01.000014"]
+    );
+
+    const accessory = await provider.search("raspberry pi pico klemens shield / screw expansion", { limit: 1 });
+    assert.equal(accessory.offers[0]?.sku, "RSP.AKS.01.000011");
+  });
+
+  it("uses both the category and the leading phrase when promoting Motorobit titles", async () => {
+    const { provider } = shopWith(motorobitProvider, page("motorobit-search-raspberry-pi.html"));
+    const answer = await provider.search("raspberry pi", { limit: 5 });
+    assert.deepEqual(
+      answer.offers.map((offer) => offer.sku),
+      ["RSP.MDL.01.000015", "RSP.MDL.01.000011", "RSP.MUH.01.000021", "RSP.ELK.01.000033", "RSP.MDL.01.000013"]
+    );
   });
 
   it("treats e-komponent's quantity as an in-stock flag, not a count", async () => {

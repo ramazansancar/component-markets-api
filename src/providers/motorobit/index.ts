@@ -17,4 +17,8 @@ export const meta: ProviderMeta = {
   contract: { query: "arduino" },
 };
 
-export const motorobitProvider = createTsoftProvider({ meta, baseUrl: "https://www.motorobit.com" });
+export const motorobitProvider = createTsoftProvider({
+  meta,
+  baseUrl: "https://www.motorobit.com",
+  preferTitlePrefixesInCategories: ["Raspberry Pi Modelleri"],
+});

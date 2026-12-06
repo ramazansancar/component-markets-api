@@ -13,6 +13,8 @@ export interface TsoftShop {
   intervalMs?: number;
   /** Put exact codes, titles and plain capacity variants before the other results. */
   preferExactSearchMatches?: boolean;
+  /** Also prefer titles that start with the query phrase in these shop categories. */
+  preferTitlePrefixesInCategories?: readonly string[];
   /**
    * false for a shop whose quantity is only an in-stock flag (e-komponent
    * sends 1 for every product): stock is then null and extra.inStock says
@@ -40,16 +42,20 @@ const searchTitle = (value: string): string =>
     .trim()
     .replace(/\b(\d+) (gb|tb)\b/g, "$1$2");
 
-const preferExactMatches = (query: string, products: RawTsoftProduct[]): RawTsoftProduct[] => {
+const rankSearchProducts = (query: string, products: RawTsoftProduct[], preferredCategories: ReadonlySet<string>): RawTsoftProduct[] => {
   const identifier = foldBrand(query);
   const title = searchTitle(query);
+  const prefix = `${title} `;
+  const isPhrase = title.includes(" ");
   const priority = (product: RawTsoftProduct): number => {
-    if (identifier && (identifier === foldBrand(product.code) || identifier === foldBrand(product.model ?? ""))) return 3;
+    if (identifier && (identifier === foldBrand(product.code) || identifier === foldBrand(product.model ?? ""))) return 4;
     if (!title) return 0;
     const name = searchTitle(product.name);
-    if (name === title) return 2;
+    if (name === title) return 3;
+    if (!name.startsWith(prefix)) return 0;
     // A capacity alone identifies a model variant. Cases and kits add other words.
-    if (name.startsWith(`${title} `) && /^\d+(gb|tb)$/.test(name.slice(title.length + 1))) return 1;
+    if (/^\d+(gb|tb)$/.test(name.slice(prefix.length))) return 2;
+    if (isPhrase && product.category && preferredCategories.has(product.category)) return 1;
     return 0;
   };
 
@@ -135,6 +141,7 @@ const PRODUCT_PAGE: ProductPageShape = { description: [/^tab-features-\d+$/, "pr
  */
 export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
   const withDetails: ProviderMeta = { ...shop.meta, platform: "T-Soft", capabilities: { ...shop.meta.capabilities, details: "yes" } };
+  const preferredCategories = new Set(shop.preferTitlePrefixesInCategories);
   return {
     meta: withDetails,
     hostIntervals: { [new URL(shop.baseUrl).host]: shop.intervalMs ?? 1500 },
@@ -158,7 +165,8 @@ export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
           warnings.push(schemaWarning("provider_schema_changed", shop.meta.id, "search result product", issues, unpriced.length));
         }
         const items = parsed.items.filter((item) => !unpricedInStock(item));
-        const ranked = shop.preferExactSearchMatches ? preferExactMatches(query, items) : items;
+        const ranked =
+          shop.preferExactSearchMatches || preferredCategories.size > 0 ? rankSearchProducts(query, items, preferredCategories) : items;
         const fetchedAt = now().toISOString();
         return { offers: ranked.slice(0, limit).map((item) => toTsoftOffer(shop, item, fetchedAt)), warnings };
       },
