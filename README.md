@@ -72,7 +72,7 @@ Existing tools cover one shop, or only the big global distributors. Here every m
 | `karakoyelektronik` | [Karaköy Elektronik](https://www.karakoyelektronik.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [karakoyelektronik.md](docs/providers/karakoyelektronik.md) |
 | `kartalotomasyon` | [Kartal Otomasyon](https://www.kartalotomasyon.com.tr) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [kartalotomasyon.md](docs/providers/kartalotomasyon.md) |
 | `komponentci` | [Komponentci](https://www.komponentci.net) | Distributor | TR | PlatinMarket | Search page | None | In stock only | [komponentci.md](docs/providers/komponentci.md) |
-| `komponentstore` | [Komponent Store](https://www.komponentstore.com) | Distributor | TR | IdeaSoft | Suggestions + product pages | None | Count | [komponentstore.md](docs/providers/komponentstore.md) |
+| `komponentstore` | [Komponent Store](https://www.komponentstore.com) | Distributor | TR | Own software | Search page | None | In stock only | [komponentstore.md](docs/providers/komponentstore.md) |
 | `ledurunleri` | [LED Ürünleri](https://www.ledurunleri.com) | Distributor | TR | OpenCart | Search page | None | In stock only | [ledurunleri.md](docs/providers/ledurunleri.md) |
 | `lityummarket` | [Lityum Market](https://www.lityummarket.com) | Distributor | TR | Qukasoft | Every search page | None | In stock only | [lityummarket.md](docs/providers/lityummarket.md) |
 | `makerfabrika` | [Maker Fabrika](https://www.makerfabrika.com) | Maker shop | TR | Qukasoft | Every search page | None | In stock only | [makerfabrika.md](docs/providers/makerfabrika.md) |

@@ -52,7 +52,7 @@ Generated from the provider registry. Run `pnpm providers:docs` to regenerate th
 | `karakoyelektronik` | Karaköy Elektronik | IdeaSoft | TR (TRY) | `search`, `details` | None | [Guide](providers/karakoyelektronik.md) |
 | `kartalotomasyon` | Kartal Otomasyon | IdeaSoft | TR (TRY) | `search`, `details` | None | [Guide](providers/kartalotomasyon.md) |
 | `komponentci` | Komponentci | PlatinMarket | TR (TRY) | `search`, `details` | None | [Guide](providers/komponentci.md) |
-| `komponentstore` | Komponent Store | IdeaSoft | TR (TRY) | `search`, `details` | None | [Guide](providers/komponentstore.md) |
+| `komponentstore` | Komponent Store | Own software | TR (TRY) | `search`, `details` | None | [Guide](providers/komponentstore.md) |
 | `ledurunleri` | LED Ürünleri | OpenCart | TR (TRY) | `search`, `details` | None | [Guide](providers/ledurunleri.md) |
 | `lityummarket` | Lityum Market | Qukasoft | TR (TRY) | `search`, `details` | None | [Guide](providers/lityummarket.md) |
 | `makerfabrika` | Maker Fabrika | Qukasoft | TR (TRY) | `search`, `details` | None | [Guide](providers/makerfabrika.md) |

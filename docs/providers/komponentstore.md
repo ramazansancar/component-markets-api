@@ -1,17 +1,17 @@
 # Komponent Store
 
-Turkish electronic components shop, <https://www.komponentstore.com>. Id: `komponentstore`. Runs on IdeaSoft, read through the [IdeaSoft platform adapter](../../src/platforms/ideasoft/api.ts).
+Turkish electronic components shop. Id `komponentstore`. The shop's own catalogue replaced the former IdeaSoft storefront. [Storefront](https://www.komponentstore.com/) · [Adapter](../../src/providers/komponentstore/index.ts)
 
 ## Access
 
-No API. A search reads the search box's suggestion list, `/catalog/search?q=<query>` (JSON, up to ten products with their stock), then the product pages of the best matching ones, which declare the product's prices for the shop's own scripts (`pageParams`). `robots.txt` (the IdeaSoft template) disallows only account, cart and checkout pages. Up to five product pages are read per search, spaced at least 1 s apart and sent with this project's User-Agent. Checked 2026-11-08.
+The public search form sends `GET /arama?q=<query>`. The adapter reads the search cards and follows the next-page link until it reaches the requested limit or the last page. Product details come from `/urun/<slug>`. The former `/catalog/search` endpoint returned 404 on 2026-12-07. Requests use the project's User-Agent and at least 1.5 seconds of spacing. The search and API paths are disallowed for indexing. [Search example](https://www.komponentstore.com/arama?q=lm358) · [robots.txt](https://www.komponentstore.com/robots.txt)
 
 ## Prices and stock
 
-- One price per product, no quantity breaks, in TRY. `unitPriceExVat` is `priceWithCurrency - discountWithCurrency`, `unitPriceIncVat` is `salePrice` (what the page shows), `vat.rate` is the shop's own rate (`source: "provider"`). The adapter checks that the three agree. A discounted product carries its price before the discount in `extra.listPriceWithVat`.
-- Stock is the shop's count from the suggestion list.
-- No manufacturer part numbers: `mpn` is `null`; search by product name.
+- Search prices are in TRY including VAT. The adapter uses the standard VAT rate for the corresponding price without VAT in search and reads the two stated prices in product details. `Fiyat bilgisi yok` is returned as `extra.priceNotShown`.
+- Cards provide availability. The order control identifies items in stock, and cards linking to details in its place correspond to products marked `Stokta yok` on their pages. The shop publishes availability without a count.
+- The product page gives the shop's stock code, brand and description. [Product example](https://www.komponentstore.com/urun/kalp-nabiz-sensoru-max30102-max30100)
 
 ## Shipping
 
-Ships from Turkey within Turkey. Deliveries abroad: not known.
+The store states free shipping above its 2,500 TL threshold, calculated on the product total including VAT. Checked 2026-12-07. [Storefront](https://www.komponentstore.com/)

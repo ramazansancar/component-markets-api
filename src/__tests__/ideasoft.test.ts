@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import { HttpClient } from "@/core/http.js";
 import { rankByQuery } from "@/core/rank.js";
 import { objectLiteralToJson, pageParamsLiteral } from "@/platforms/ideasoft/api.js";
-import { extractPageProduct } from "@/platforms/ideasoft/index.js";
+import { createIdeasoftProvider, extractPageProduct } from "@/platforms/ideasoft/index.js";
 import { hatfonelektronikProvider } from "@/providers/hatfonelektronik/index.js";
 import { kartalotomasyonProvider } from "@/providers/kartalotomasyon/index.js";
 import { komponentstoreProvider } from "@/providers/komponentstore/index.js";
@@ -96,7 +96,11 @@ describe("IdeaSoft platform", () => {
   });
 
   it("keeps out-of-stock products with their price", async () => {
-    const { provider } = shopWith(komponentstoreProvider, shopSite("komponentstore", "komponentstore-catalog-sensor.json"));
+    const recordedStore = createIdeasoftProvider({
+      meta: { ...komponentstoreProvider.meta, priceBasis: { vat: "excluded", duties: "n/a" } },
+      baseUrl: komponentstoreProvider.meta.homepage,
+    });
+    const { provider } = shopWith(recordedStore, shopSite("komponentstore", "komponentstore-catalog-sensor.json"));
     const answer = await provider.search("ultrasonik sis sensör", { limit: 10 });
     assert.deepEqual(answer.warnings, []);
     const [mist] = answer.offers;
