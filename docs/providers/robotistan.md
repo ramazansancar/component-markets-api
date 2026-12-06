@@ -8,6 +8,8 @@ No API. The adapter reads the search result page, `/arama?q=<query>`, which `rob
 
 Only the first result page is read.
 
+Exact SKU or model matches come first, followed by exact titles and titles consisting of the query plus a memory or storage capacity (such as `16 GB`). The search limit applies after this ordering. Products with the same match priority stay in the shop's order.
+
 ## Prices and stock
 
 - One price per product, no quantity breaks, in TRY. Both views come from the page itself: `unitPriceExVat` is `sale_price`, `unitPriceIncVat` is `total_sale_price` (what the page shows), and `vat.rate` is the shop's own rate (`source: "provider"`). `unitPrice` is the price without VAT, matching `priceBasis.vat: "excluded"`.

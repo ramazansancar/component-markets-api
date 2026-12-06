@@ -9,14 +9,17 @@ import { direncProvider } from "@/providers/direnc/index.js";
 import { eKomponentProvider } from "@/providers/e-komponent/index.js";
 import { robotistanProvider } from "@/providers/robotistan/index.js";
 import { OfferSchema, type ProviderModule } from "@/providers/types.js";
-import { fakeFetch, noSleep } from "./helpers.js";
+import { createService } from "@/service/service.js";
+import { configFor, fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-08T10:00:00.000Z");
 const page = (name: string) => readFileSync(new URL(`./fixtures/tsoft/${name}`, import.meta.url), "utf8");
 
-const shopWith = (module: ProviderModule, html: string) => {
-  const { impl, calls } = fakeFetch(() => new Response(html, { headers: { "content-type": "text/html" } }));
-  return { provider: module.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW }), calls };
+const shopWith = (module: ProviderModule, html: string, requests = 1) => {
+  const respond = () => new Response(html, { headers: { "content-type": "text/html" } });
+  const { impl, calls } = fakeFetch(...Array.from({ length: requests }, () => respond));
+  const http = new HttpClient({ fetch: impl, sleep: noSleep });
+  return { provider: module.create({ http, credentials: {}, now: NOW }), http, calls };
 };
 
 describe("T-Soft platform", () => {
@@ -56,6 +59,43 @@ describe("T-Soft platform", () => {
     assert.equal(first!.stock, 25);
     assert.equal(first!.extra.inStock, true);
     assert.match(String(first!.extra.category), /Geliştirme Kartları > Arduino/);
+  });
+
+  it("puts plain board variants before accessories and kits at the search limit", async () => {
+    const { http, calls } = shopWith(robotistanProvider, page("robotistan-search-raspberry-pi-5.html"), 2);
+    const service = createService(configFor(), { http, providers: [robotistanProvider] });
+    const query = "raspberry pi 5";
+
+    const answer = await service.search({ query });
+    const first = answer.results[0]!;
+    assert.ok(first.ok);
+    assert.deepEqual(
+      first.offers.map((offer) => offer.sku),
+      ["23323", "24115", "23116", "22561", "22562", "23146", "22919", "23492", "22769", "22771"]
+    );
+    assert.deepEqual(answer.warnings, []);
+    assert.equal(calls.length, 1);
+
+    const inStock = await service.search({ query, inStockOnly: true });
+    const available = inStock.results[0]!;
+    assert.ok(available.ok);
+    assert.equal(available.offers[0]?.sku, "23323");
+    assert.equal(available.offers.length, 10);
+    assert.equal(available.soldOutHidden, 5);
+    assert.equal(calls.length, 2);
+  });
+
+  it("finds exact accessory titles, capacities and stock codes before the limit", async () => {
+    const cases = [
+      ["raspberry pi 5 fanlı muhafaza kutusu kırmızı beyaz", "24142"],
+      ["raspberry pi 5 8 GB", "22562"],
+      ["22561", "22561"],
+    ] as const;
+    const { provider } = shopWith(robotistanProvider, page("robotistan-search-raspberry-pi-5.html"), cases.length);
+    for (const [query, sku] of cases) {
+      const answer = await provider.search(query, { limit: 1 });
+      assert.equal(answer.offers[0]?.sku, sku, query);
+    }
   });
 
   it("treats e-komponent's quantity as an in-stock flag, not a count", async () => {

@@ -1,3 +1,4 @@
+import { foldBrand } from "@/core/brand.js";
 import { ProviderSchemaError } from "@/core/errors.js";
 import { type ProductPageShape, readProductPage } from "@/providers/details.js";
 import { parseItems, schemaWarning } from "@/providers/schema.js";
@@ -10,6 +11,8 @@ export interface TsoftShop {
   baseUrl: string;
   /** Spacing between requests to the shop, in ms. Search pages are heavy; default 1500. */
   intervalMs?: number;
+  /** Put exact codes, titles and plain capacity variants before the other results. */
+  preferExactSearchMatches?: boolean;
   /**
    * false for a shop whose quantity is only an in-stock flag (e-komponent
    * sends 1 for every product): stock is then null and extra.inStock says
@@ -30,6 +33,31 @@ const currencyCode = (value: string): string => {
 };
 
 const nonEmpty = (value: string | null | undefined): string | null => (value?.trim() ? value.trim() : null);
+
+const searchTitle = (value: string): string =>
+  foldBrand(value)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\b(\d+) (gb|tb)\b/g, "$1$2");
+
+const preferExactMatches = (query: string, products: RawTsoftProduct[]): RawTsoftProduct[] => {
+  const identifier = foldBrand(query);
+  const title = searchTitle(query);
+  const priority = (product: RawTsoftProduct): number => {
+    if (identifier && (identifier === foldBrand(product.code) || identifier === foldBrand(product.model ?? ""))) return 3;
+    if (!title) return 0;
+    const name = searchTitle(product.name);
+    if (name === title) return 2;
+    // A capacity alone identifies a model variant. Cases and kits add other words.
+    if (name.startsWith(`${title} `) && /^\d+(gb|tb)$/.test(name.slice(title.length + 1))) return 1;
+    return 0;
+  };
+
+  return products
+    .map((product) => ({ product, priority: priority(product) }))
+    .sort((a, b) => b.priority - a.priority)
+    .map(({ product }) => product);
+};
 
 /** Products from a search page, each decoded on its own; one that will not decode is kept as text so the schema reports it. */
 export const extractProducts = (provider: string, html: string): unknown[] => {
@@ -130,8 +158,9 @@ export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
           warnings.push(schemaWarning("provider_schema_changed", shop.meta.id, "search result product", issues, unpriced.length));
         }
         const items = parsed.items.filter((item) => !unpricedInStock(item));
+        const ranked = shop.preferExactSearchMatches ? preferExactMatches(query, items) : items;
         const fetchedAt = now().toISOString();
-        return { offers: items.slice(0, limit).map((item) => toTsoftOffer(shop, item, fetchedAt)), warnings };
+        return { offers: ranked.slice(0, limit).map((item) => toTsoftOffer(shop, item, fetchedAt)), warnings };
       },
     }),
   };
