@@ -14,5 +14,6 @@
 
 - Robotistan and Motorobit model searches prioritize matching boards before the result limit, including Raspberry Pi capacity variants.
 - Robo90, Robolink Market, Ankarobot and Samm Market promote exact titles and plain capacity variants before the result limit.
+- Compact HTTP and MCP searches rank exact code and title matches across providers.
 - Özdisan searches follow exact product redirects.
 - Search results recognize PlatinMarket price-on-request cards. A timeout while reading a shop’s response is reported as a provider error.

@@ -146,7 +146,7 @@ export const buildOpenApiDocument = (serverUrl: string, version: string) => ({
             in: "query",
             required: false,
             description:
-              "full (default): every field of every offer, as described below. compact: what the MCP tool returns by default - a flat offers list (provider, name, price with VAT, stock or inStock, url, extra flags), per-shop facts once in shops, and noOffers.",
+              "full (default): every field of every offer, as described below. compact: the MCP default, with offers ranked across shops by exact code, exact title and plain capacity variants, per-shop facts once in shops, and noOffers.",
             schema: { type: "string", enum: ["full", "compact"], default: "full" },
           },
         ],

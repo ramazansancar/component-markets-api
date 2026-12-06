@@ -1,3 +1,4 @@
+import { exactSearchMatch, rankByPriority } from "@/core/rank.js";
 import type { Offer, ProviderMeta, ShopTerms } from "@/providers/types.js";
 import type { ProviderInfo, SearchResult } from "./service.js";
 
@@ -90,7 +91,7 @@ export interface CompactSearchResult {
 }
 
 export const compactSearch = (result: SearchResult): CompactSearchResult => {
-  const offers: CompactOffer[] = [];
+  const offers: Offer[] = [];
   const shops: Record<string, CompactShop> = {};
   const noOffers: string[] = [];
   const unmatched: string[] = [];
@@ -114,14 +115,16 @@ export const compactSearch = (result: SearchResult): CompactSearchResult => {
       ...(entry.terms ? { terms: entry.terms } : {}),
       ...(entry.soldOutHidden ? { soldOutHidden: entry.soldOutHidden } : {}),
     };
-    offers.push(...entry.offers.map(compactOffer));
+    offers.push(...entry.offers);
   }
+  const exactMatch = exactSearchMatch(result.query);
+  const ranked = rankByPriority(offers, (offer) => exactMatch(offer.description ?? "", offer.sku, offer.mpn));
   return {
     query: result.query,
     limit: result.limit,
     inStockOnly: result.inStockOnly,
     detail: "compact",
-    offers,
+    offers: ranked.map(compactOffer),
     shops,
     noOffers,
     ...(unmatched.length > 0 ? { unmatched } : {}),

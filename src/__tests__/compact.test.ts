@@ -104,4 +104,27 @@ describe("compact answers", () => {
     const compact = JSON.stringify(compactSearch(result)).length;
     assert.ok(compact < full / 5, `compact ${compact} vs full ${full}`);
   });
+
+  it("ranks exact codes, titles and plain capacity variants across shops", () => {
+    const accessory = offerFor("a", { description: "Raspberry Pi 5 - 4 GB Case" });
+    const variant = offerFor("a", { description: "Raspberry Pi 5 - 4 GB", sku: "MP02569" });
+    const exact = offerFor("b", { description: "Raspberry Pi 5" });
+    const result: SearchResult = {
+      query: "raspberry pi 5",
+      limit: 5,
+      inStockOnly: false,
+      keepUnmatched: false,
+      skipped: [],
+      warnings: [],
+      results: [
+        { provider: "a", ok: true, cached: false, offers: [accessory, variant] },
+        { provider: "b", ok: true, cached: false, offers: [exact] },
+      ],
+    };
+
+    assert.deepEqual(compactSearch(result).offers, [exact, variant, accessory].map(compactOffer));
+    assert.deepEqual(compactSearch({ ...result, query: "mp02569" }).offers, [variant, accessory, exact].map(compactOffer));
+    assert.deepEqual(compactSearch({ ...result, query: "raspberry pi 5 4gb case" }).offers, [accessory, variant, exact].map(compactOffer));
+    assert.deepEqual(result.results[0], { provider: "a", ok: true, cached: false, offers: [accessory, variant] });
+  });
 });
