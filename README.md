@@ -4,7 +4,7 @@
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
-![Three store catalogs feed into one MCP search for LM358, followed by an example comparison of prices and stock](docs/assets/readme-search-flow.png)
+![Three store catalogs feed into one MCP search for LM358, followed by an example comparison of prices and stock](./docs/assets/readme-search-flow.png)
 
 > **Status:** early development. The HTTP API, MCP server, provider contract and format-change checks are in place, and the Turkish providers below work; more are being added. See [docs/PLAN.md](docs/PLAN.md).
 
