@@ -1,6 +1,6 @@
 import { ProviderSchemaError } from "@/core/errors.js";
 import { decodeEntities } from "@/core/html.js";
-import { rankByQuery } from "@/core/rank.js";
+import { exactSearchMatch, rankByPriority, rankByQuery } from "@/core/rank.js";
 import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "@/core/vat.js";
 import { type ProductPageShape, readProductPage } from "@/providers/details.js";
 import { parseItems } from "@/providers/schema.js";
@@ -15,6 +15,8 @@ export interface QukasoftShop {
   intervalMs?: number;
   /** How the shop writes amounts. Default "tr" (1.234,56 TL). */
   numberFormat?: NumberFormat;
+  /** Put exact titles and plain capacity variants before the usual ranking. */
+  preferExactSearchMatches?: boolean;
 }
 
 /** The first tab of the product page holds the description; its numbered class is on layout columns too, hence the pair. */
@@ -180,7 +182,9 @@ export const createQukasoftProvider = (shop: QukasoftShop): ProviderModule => {
           }
         }
         const { items, warnings } = parseItems(shop.meta.id, "search result card", card, cards);
-        const ranked = rankByQuery(query, items, (card) => ({ text: card.name, available: card.inStock !== false }));
+        const byRelevance = rankByQuery(query, items, (card) => ({ text: card.name, available: card.inStock !== false }));
+        const exactMatch = exactSearchMatch(query);
+        const ranked = shop.preferExactSearchMatches ? rankByPriority(byRelevance, (card) => exactMatch(card.name)) : byRelevance;
         const fetchedAt = now().toISOString();
         return { offers: ranked.slice(0, limit).map((card) => toQukasoftOffer(shop, card, fetchedAt)), warnings };
       },

@@ -17,4 +17,4 @@ export const meta: ProviderMeta = {
   contract: { query: "esp32" },
 };
 
-export const robo90Provider = createTsoftProvider({ meta, baseUrl: "https://www.robo90.com" });
+export const robo90Provider = createTsoftProvider({ meta, baseUrl: "https://www.robo90.com", preferExactSearchMatches: true });

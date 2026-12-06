@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import { HttpClient } from "@/core/http.js";
 import { akimlaProvider } from "@/providers/akimla/index.js";
 import { alpgenroboticsProvider } from "@/providers/alpgenrobotics/index.js";
+import { ankarobotProvider } from "@/providers/ankarobot/index.js";
 import { pilpaketiProvider } from "@/providers/pilpaketi/index.js";
 import { robotdepomProvider } from "@/providers/robotdepom/index.js";
 import { voltajProvider } from "@/providers/voltaj/index.js";
@@ -147,6 +148,20 @@ describe("Qukasoft platform", () => {
     const { offers } = await provider.search("arduino", { limit: 10 });
     assert.equal(offers[0]!.stock, null);
     assert.equal(offers[0]!.extra.inStock, true);
+  });
+
+  it("prioritizes Ankarobot's exact title before truncating, including when an accessory is in stock", async () => {
+    const html = page("akimla-search-arduino.html")
+      .replaceAll("Beetle BLE - Arduino Bluetooth 4.0 Modül (BLE)", "Raspberry Pi Pico")
+      .replaceAll("Neo-m8n Arduino Shield Mini Gps Modülü", "Raspberry Pi Pico Shield");
+    const board = await shopWith(ankarobotProvider, html).provider.search("raspberry pi pico", { limit: 1 });
+    const accessory = await shopWith(ankarobotProvider, html).provider.search("raspberry pi pico shield", { limit: 1 });
+
+    assert.deepEqual(board.warnings, []);
+    assert.deepEqual(accessory.warnings, []);
+    assert.equal(board.offers[0]?.description, "Raspberry Pi Pico");
+    assert.equal(board.offers[0]?.stock, 0);
+    assert.equal(accessory.offers[0]?.description, "Raspberry Pi Pico Shield");
   });
 
   it("finds nothing on a page of the platform with no cards", async () => {

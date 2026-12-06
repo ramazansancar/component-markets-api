@@ -23,4 +23,4 @@ export const meta: ProviderMeta = {
   contract: { query: "arduino" },
 };
 
-export const ankarobotProvider = createQukasoftProvider({ meta, baseUrl: "https://www.ankarobot.com" });
+export const ankarobotProvider = createQukasoftProvider({ meta, baseUrl: "https://www.ankarobot.com", preferExactSearchMatches: true });

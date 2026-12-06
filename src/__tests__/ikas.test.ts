@@ -50,7 +50,7 @@ describe("ikas platform", () => {
     assert.deepEqual(variables.input, {
       query: "raspberry pi 5",
       page: 1,
-      perPage: 10,
+      perPage: 50,
       salesChannelId: "c5be4476-f3cc-4896-8fa5-20fa1d289890",
       priceListId: "e587ef45-0673-4015-9e1f-ea2c55026ee3",
       locale: "tr",
@@ -74,6 +74,24 @@ describe("ikas platform", () => {
     assert.equal(pi500!.extra.category, "Raspberry Pi Modeller");
     assert.equal(answer.offers[1]!.stock, 0);
     assert.equal(answer.offers[1]!.extra.inStock, false);
+  });
+
+  it("promotes Samm's matching model from beyond the requested limit", async () => {
+    const results = JSON.parse(file("samm-search-raspberry-pi-5.json"));
+    const products = results.data.searchProducts.results;
+    const [first] = products;
+    products.push({ ...first, name: "Raspberry Pi 5 - 4 GB", variants: [{ ...first.variants[0], sku: "MP02569" }] });
+    const { provider, calls } = shopWith(sammProvider, shopSite("samm-search-page.html", { status: 200, body: results }));
+
+    const answer = await provider.search("raspberry pi 5", { limit: 1 });
+
+    assert.deepEqual(answer.warnings, []);
+    assert.deepEqual(
+      answer.offers.map((offer) => offer.sku),
+      ["MP02569"]
+    );
+    assert.equal(sentBody(calls[1]!.init).variables.input.perPage, 50);
+    assert.equal(calls.length, 2);
   });
 
   it("reads Robocombo at base prices, with a discount and a product without stock entries", async () => {

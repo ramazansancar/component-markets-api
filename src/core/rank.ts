@@ -1,5 +1,32 @@
 import { foldBrand } from "./brand.js";
 
+export const searchTitle = (value: string): string =>
+  foldBrand(value)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\b(\d+) (gb|tb)\b/g, "$1$2");
+
+/** Exact codes and titles outrank plain capacity variants of that title. */
+export const exactSearchMatch = (query: string) => {
+  const identifier = foldBrand(query);
+  const title = searchTitle(query);
+  const prefix = `${title} `;
+  return (name: string, ...codes: (string | null | undefined)[]): number => {
+    if (identifier && codes.some((code) => code && foldBrand(code) === identifier)) return 4;
+    if (!title) return 0;
+    const normalized = searchTitle(name);
+    if (normalized === title) return 3;
+    return normalized.startsWith(prefix) && /^\d+(gb|tb)$/.test(normalized.slice(prefix.length)) ? 2 : 0;
+  };
+};
+
+/** Keep the existing order for equal priorities. */
+export const rankByPriority = <T>(items: readonly T[], priorityOf: (item: T) => number): T[] =>
+  items
+    .map((item) => ({ item, priority: priorityOf(item) }))
+    .sort((a, b) => b.priority - a.priority)
+    .map(({ item }) => item);
+
 /**
  * Orders a shop's results by how much of the query their text mentions, then
  * by whether they can be bought, then in the shop's own order. Shops list

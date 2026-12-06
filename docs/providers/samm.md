@@ -6,7 +6,7 @@ Turkish distributor of single-board computers and modules (an approved Raspberry
 
 No API of its own. The shop's pages load products in the browser from the ikas storefront API (`https://api.myikas.com/api/sf/graphql`), and the adapter asks it the same way: it reads the storefront's public client settings from a page of the shop (`__NEXT_DATA__`, kept for 12 hours), then sends `searchProducts` with the public storefront key every visitor's browser sends. `robots.txt` (the ikas template) disallows admin, cart, checkout and account pages and `/_next/data/`, none of which is used. Requests are sent with this project's User-Agent. Checked 2026-11-08.
 
-Only the first result page is read (up to 50 results), in the API's relevance order.
+The adapter reads up to 50 products from the first result page in one request. It promotes exact stock codes, exact titles and plain capacity variants before applying the requested offer limit. Equal matches keep the API's order.
 
 ## Prices and stock
 

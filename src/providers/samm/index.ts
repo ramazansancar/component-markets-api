@@ -23,4 +23,4 @@ export const meta: ProviderMeta = {
   contract: { query: "raspberry pi" },
 };
 
-export const sammProvider = createIkasProvider({ meta, baseUrl: "https://market.samm.com" });
+export const sammProvider = createIkasProvider({ meta, baseUrl: "https://market.samm.com", preferExactSearchMatches: true });

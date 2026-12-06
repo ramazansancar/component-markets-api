@@ -1,4 +1,5 @@
 import { ProviderApiError, ProviderSchemaError } from "@/core/errors.js";
+import { exactSearchMatch, rankByPriority } from "@/core/rank.js";
 import { priceBreak, TR_STANDARD_VAT } from "@/core/vat.js";
 import { type ProductPageShape, readProductPage } from "@/providers/details.js";
 import { parseEnvelope, parseItems, schemaWarning } from "@/providers/schema.js";
@@ -20,6 +21,8 @@ export interface IkasShop {
   baseUrl: string;
   /** Spacing between requests to the shop's own pages, in ms. Default 1500. */
   intervalMs?: number;
+  /** Read a full first page so exact matches can be ranked before the caller's limit. */
+  preferExactSearchMatches?: boolean;
 }
 
 /** The storefront settings change rarely; the page that carries them weighs over a megabyte. */
@@ -198,7 +201,7 @@ export const createIkasProvider = (shop: IkasShop): ProviderModule => ({
       meta: { ...shop.meta, platform: "ikas", capabilities: { ...shop.meta.capabilities, details: "yes" } },
       getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
       async search(query, { limit }) {
-        const perPage = Math.min(limit, MAX_PER_PAGE);
+        const perPage = shop.preferExactSearchMatches ? MAX_PER_PAGE : Math.min(limit, MAX_PER_PAGE);
         let settings = await config();
         let answer = await ask(settings, query, perPage);
         const codes = (answer.errors ?? []).map((error) => error.extensions?.code ?? "UNKNOWN");
@@ -246,7 +249,11 @@ export const createIkasProvider = (shop: IkasShop): ProviderModule => ({
             )
           );
         }
-        return { offers: offers.slice(0, limit), warnings };
+        const exactMatch = exactSearchMatch(query);
+        const ranked = shop.preferExactSearchMatches
+          ? rankByPriority(offers, (offer) => exactMatch(offer.description ?? "", offer.sku))
+          : offers;
+        return { offers: ranked.slice(0, limit), warnings };
       },
     };
   },

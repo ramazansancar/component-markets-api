@@ -1,5 +1,5 @@
-import { foldBrand } from "@/core/brand.js";
 import { ProviderSchemaError } from "@/core/errors.js";
+import { exactSearchMatch, rankByPriority, searchTitle } from "@/core/rank.js";
 import { type ProductPageShape, readProductPage } from "@/providers/details.js";
 import { parseItems, schemaWarning } from "@/providers/schema.js";
 import type { Offer, ProviderContext, ProviderMeta, ProviderModule } from "@/providers/types.js";
@@ -36,33 +36,17 @@ const currencyCode = (value: string): string => {
 
 const nonEmpty = (value: string | null | undefined): string | null => (value?.trim() ? value.trim() : null);
 
-const searchTitle = (value: string): string =>
-  foldBrand(value)
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim()
-    .replace(/\b(\d+) (gb|tb)\b/g, "$1$2");
-
 const rankSearchProducts = (query: string, products: RawTsoftProduct[], preferredCategories: ReadonlySet<string>): RawTsoftProduct[] => {
-  const identifier = foldBrand(query);
+  const exactMatch = exactSearchMatch(query);
   const title = searchTitle(query);
   const prefix = `${title} `;
   const isPhrase = title.includes(" ");
-  const priority = (product: RawTsoftProduct): number => {
-    if (identifier && (identifier === foldBrand(product.code) || identifier === foldBrand(product.model ?? ""))) return 4;
-    if (!title) return 0;
-    const name = searchTitle(product.name);
-    if (name === title) return 3;
-    if (!name.startsWith(prefix)) return 0;
-    // A capacity alone identifies a model variant. Cases and kits add other words.
-    if (/^\d+(gb|tb)$/.test(name.slice(prefix.length))) return 2;
-    if (isPhrase && product.category && preferredCategories.has(product.category)) return 1;
+  return rankByPriority(products, (product) => {
+    const exact = exactMatch(product.name, product.code, product.model);
+    if (exact > 0) return exact;
+    if (isPhrase && product.category && preferredCategories.has(product.category) && searchTitle(product.name).startsWith(prefix)) return 1;
     return 0;
-  };
-
-  return products
-    .map((product) => ({ product, priority: priority(product) }))
-    .sort((a, b) => b.priority - a.priority)
-    .map(({ product }) => product);
+  });
 };
 
 /** Products from a search page, each decoded on its own; one that will not decode is kept as text so the schema reports it. */
