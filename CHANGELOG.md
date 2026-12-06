@@ -17,5 +17,6 @@
 - Compact HTTP and MCP searches rank exact code and title matches across providers.
 - Samm Market finds Raspberry Pi 5 boards when the capacity is entered without a space, such as `8GB`.
 - Entegreci searches the current public catalogue and returns the displayed stock counts, quantity prices and product details.
+- Maker Fabrika search reads Qukasoft product cards that also carry a shop-specific CSS class.
 - Özdisan searches follow exact product redirects.
 - Search results recognize PlatinMarket price-on-request cards. A timeout while reading a shop’s response is reported as a provider error.

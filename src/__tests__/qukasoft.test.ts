@@ -5,6 +5,7 @@ import { HttpClient } from "@/core/http.js";
 import { akimlaProvider } from "@/providers/akimla/index.js";
 import { alpgenroboticsProvider } from "@/providers/alpgenrobotics/index.js";
 import { ankarobotProvider } from "@/providers/ankarobot/index.js";
+import { makerfabrikaProvider } from "@/providers/makerfabrika/index.js";
 import { pilpaketiProvider } from "@/providers/pilpaketi/index.js";
 import { robotdepomProvider } from "@/providers/robotdepom/index.js";
 import { voltajProvider } from "@/providers/voltaj/index.js";
@@ -20,6 +21,17 @@ const shopWith = (module: ProviderModule, html: string) => {
 };
 
 describe("Qukasoft platform", () => {
+  it("reads a Maker Fabrika outer card with a theme class and skips its inner container", async () => {
+    const { provider } = shopWith(makerfabrikaProvider, page("makerfabrika-search-filament.html"));
+    const { offers, warnings } = await provider.search("filament", { limit: 10 });
+
+    assert.deepEqual(warnings, []);
+    assert.equal(offers.length, 1);
+    assert.equal(offers[0]?.extra.productId, "1932");
+    assert.equal(offers[0]?.priceBreaks[0]?.unitPrice, 1089.87);
+    assert.equal(offers[0]?.extra.listPrice, 1362.6);
+  });
+
   it("reads Akımla's cards: a discount, a disabled cart button, prices with VAT", async () => {
     const { provider, calls } = shopWith(akimlaProvider, page("akimla-search-arduino.html"));
     const answer = await provider.search("arduino", { limit: 10 });

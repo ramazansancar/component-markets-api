@@ -36,7 +36,8 @@ import { z } from "zod";
  * Product pages have a schema.org Product.
  */
 
-export const CARD_START = /<div class="(?:card-product|product-card)"[\s>]/g;
+/** Match the card class as a whole token, including shops with additional theme classes. */
+export const CARD_START = /<div\b[^>]*\sclass="(?:[^"]*\s)?(card-product|product-card)(?=\s|")[^"]*"[^>]*>/g;
 
 /** In every page's asset addresses, with results or without: a page without it is not this platform's. */
 export const PLATFORM_MARK = "/template/smart";

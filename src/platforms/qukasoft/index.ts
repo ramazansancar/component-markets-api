@@ -80,16 +80,16 @@ export const nextPageUrl = (html: string, page: number): string | null => {
 
 /** Each card's fields as found; a card missing something is still returned, so the schema can say what changed. */
 export const extractCards = (provider: string, html: string): unknown[] => {
-  const starts = [...html.matchAll(CARD_START)].map((match) => match.index);
+  const starts = [...html.matchAll(CARD_START)];
   if (starts.length === 0 && !html.includes(PLATFORM_MARK)) {
     throw new ProviderSchemaError(provider, "search page", [
       "card-product: no cards, and this is not a page of the platform's templates; the shop has probably changed",
     ]);
   }
   return starts.map((start, index) => {
-    const card = html.slice(start, starts[index + 1] ?? start + 6000);
+    const card = html.slice(start.index, starts[index + 1]?.index ?? start.index + 6000);
     // Its style sheet follows each card and names classes of its own (old-price, add-btn:disabled).
-    if (card.startsWith('<div class="product-card"')) return ownTemplateCard(card.split(/<style\b/)[0]!);
+    if (start[1] === "product-card") return ownTemplateCard(card.split(/<style\b/)[0]!);
     const link = /<a\b[^>]*\bhref="(https?:[^"]+)"[^>]*\bclass="c-p-i-link"[^>]*\btitle="([^"]*)"/.exec(card);
     // A link on some themes, a button on others (Pil Paketi); a button may be disabled by its attribute.
     const button = /<(?:a|button)\b[^>]*\bclass="([^"]*\bbtn-cart\b[^"]*)"[^>]*>/.exec(card);
