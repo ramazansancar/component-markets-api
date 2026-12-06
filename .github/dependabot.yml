@@ -7,6 +7,10 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    ignore:
+      # Match the Node 24 runtime used in Docker.
+      - dependency-name: "@types/node"
+        versions: [">=25"]
 
   - package-ecosystem: github-actions
     directory: /
@@ -17,3 +21,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Review changes to the Node 24 runtime major separately.
+      - dependency-name: node
+        versions: [">=25"]
