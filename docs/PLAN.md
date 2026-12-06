@@ -50,7 +50,7 @@ Raw schemas are loose about additions (`z.looseObject`) and strict about the fie
 
 Every warning carries `reportIssueUrl`, a pre-filled `provider-change` issue. With `GITHUB_TOKEN` set, the MCP tool `issue_report` files it: dry run by default, duplicate check by title, filed only on a second call with `dryRun: false` after the user agrees.
 
-`pnpm contract` runs each provider's `meta.contract.query` live and fails on errors, empty results or warnings. It is not part of the Docker check because it needs the network and the providers' goodwill; it is meant for a scheduled workflow.
+`pnpm contract` runs each provider's `meta.contract.query` live and fails on errors, empty results or warnings. The Docker check uses saved fixtures. GitHub's weekly provider contract workflow runs the live check and also accepts a provider ID for manual runs. [Workflow](../.github/workflows/provider-contract.yml)
 
 ### Comparing offers (Phase 3)
 
