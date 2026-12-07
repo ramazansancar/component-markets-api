@@ -25,8 +25,7 @@ x-dev: &dev
     CHOKIDAR_USEPOLLING: "true"
   volumes:
     - ./src:/app/src
-    - ./docs/providers:/app/docs/providers:ro
-    - ./docs/providers.md:/app/docs/providers.md
+    - ./docs/providers:/app/docs/providers
     - ./README.md:/app/README.md:ro
     - ./biome.json:/app/biome.json:ro
 

@@ -11,7 +11,7 @@ body:
     id: provider
     attributes:
       label: Provider id
-      description: As in providers_list or the README table, e.g. robotistan, voltaj.
+      description: As in providers_list or the provider directory, e.g. robotistan, voltaj.
     validations:
       required: true
   - type: dropdown

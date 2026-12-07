@@ -29,8 +29,7 @@ COPY tsconfig.json tsconfig.test.json biome.json ./
 COPY scripts ./scripts
 # Provider docs: the tests check every registered provider has one.
 COPY docs/providers ./docs/providers
-COPY docs/providers.md ./docs/providers.md
-# The README lists every provider; a test checks it against the registry.
+# Tests check the provider badges and directory link in the README.
 COPY README.md ./
 COPY src ./src
 

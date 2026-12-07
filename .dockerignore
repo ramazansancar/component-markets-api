@@ -15,7 +15,6 @@ Dockerfile
 .mcp.json
 docs
 !docs/providers
-!docs/providers.md
 LICENSE
 x
 .pnpm-store
