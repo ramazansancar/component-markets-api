@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://market.ionbatech.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Every search page", stock: "In stock only" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://market.ionbatech.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

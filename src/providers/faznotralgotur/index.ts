@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.faznotralgotur.net",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search page", stock: "Not shown" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.faznotralgotur.net" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

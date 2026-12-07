@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://solaravm.com",
   kind: "distributor",
   access: "public-endpoints",
+  documentation: { access: "Instant search API", stock: "Not shown" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://solaravm.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

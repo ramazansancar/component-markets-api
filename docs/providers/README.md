@@ -6,7 +6,7 @@ The tests refuse a registered provider without its guide.
 
 ## Supported
 
-Run `pnpm providers:docs` to refresh the table from the provider registry. Keep the Access and Stock cells in sync with the individual guides.
+Run `pnpm providers:docs` to refresh the table from the provider registry. Access and Stock come from `meta.documentation` in each provider's `index.ts`.
 
 <!-- BEGIN PROVIDER TABLE -->
 

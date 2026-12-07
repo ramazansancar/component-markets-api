@@ -41,6 +41,7 @@ export const metaFor = (id: string, overrides: Partial<ProviderMeta> = {}): Prov
   homepage: `https://${id}.test`,
   kind: "distributor",
   access: "public-endpoints",
+  documentation: { access: "Public endpoints", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: `https://${id}.test` }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

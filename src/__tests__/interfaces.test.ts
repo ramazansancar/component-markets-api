@@ -36,6 +36,8 @@ describe("HTTP API", () => {
 
     const providers = (await (await app.request("http://localhost/providers")).json()) as ProviderInfo[];
     assert.equal(providers[0]!.id, "demo");
+    assert.equal(providers[0]!.access, "public-endpoints");
+    assert.ok(!Object.hasOwn(providers[0]!, "documentation"));
 
     const search = (await (await app.request("http://localhost/search?q=NE555&limit=2")).json()) as SearchResult;
     assert.equal(search.query, "NE555");

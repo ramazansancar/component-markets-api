@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://solarsepet.com",
   kind: "distributor",
   access: "public-endpoints",
+  documentation: { access: "Store API", stock: "Count, or in stock" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://solarsepet.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

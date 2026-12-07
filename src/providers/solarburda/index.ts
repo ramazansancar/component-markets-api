@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.solarburda.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Suggestions + product pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.solarburda.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

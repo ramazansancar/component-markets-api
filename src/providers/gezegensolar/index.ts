@@ -14,6 +14,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.gezegensolar.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search page", stock: "In stock only" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.gezegensolar.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

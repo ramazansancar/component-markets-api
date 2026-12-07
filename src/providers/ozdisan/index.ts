@@ -10,6 +10,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.ozdisan.com",
   kind: "distributor",
   access: "public-endpoints",
+  documentation: { access: "Site endpoints", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.ozdisan.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

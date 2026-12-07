@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.gunesdukkan.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search page", stock: "Not shown" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.gunesdukkan.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

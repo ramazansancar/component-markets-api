@@ -14,6 +14,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.turkiyesolarmarket.com.tr",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search list + search pages", stock: "In stock only" },
   platform: "estorepark",
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.turkiyesolarmarket.com.tr" }],

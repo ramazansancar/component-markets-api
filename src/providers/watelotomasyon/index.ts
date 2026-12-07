@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://watelotomasyon.com.tr",
   kind: "distributor",
   access: "public-endpoints",
+  documentation: { access: "Store API", stock: "Count, or in stock" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://watelotomasyon.com.tr" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

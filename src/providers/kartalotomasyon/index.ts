@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.kartalotomasyon.com.tr",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Suggestions + product pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.kartalotomasyon.com.tr" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.robolinkmarket.com",
   kind: "maker-shop",
   access: "scrape",
+  documentation: { access: "Search pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.robolinkmarket.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.tuncenerji.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Every search page", stock: "In stock only" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.tuncenerji.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

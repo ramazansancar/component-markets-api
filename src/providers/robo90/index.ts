@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.robo90.com",
   kind: "maker-shop",
   access: "scrape",
+  documentation: { access: "Search pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.robo90.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

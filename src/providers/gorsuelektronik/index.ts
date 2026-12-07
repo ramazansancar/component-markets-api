@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://gorsuelektronik.com",
   kind: "maker-shop",
   access: "scrape",
+  documentation: { access: "Search page", stock: "Count, or in stock" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://gorsuelektronik.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

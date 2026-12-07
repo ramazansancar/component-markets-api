@@ -161,6 +161,11 @@ export const ProviderMetaSchema = z.object({
   homepage: z.url(),
   kind: z.enum(PROVIDER_KINDS),
   access: z.enum(PROVIDER_ACCESS),
+  /** Directory descriptions of the access method and the stock information the adapter reads. */
+  documentation: z.object({
+    access: z.string().trim().min(1),
+    stock: z.string().trim().min(1),
+  }),
   /** Variables that enable this provider; empty when it works without any. Read as one group. */
   env: z.array(
     z.object({

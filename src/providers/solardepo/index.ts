@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.solardepo.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Every search page", stock: "Not shown" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.solardepo.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

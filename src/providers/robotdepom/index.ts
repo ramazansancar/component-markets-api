@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.robotdepom.com",
   kind: "maker-shop",
   access: "scrape",
+  documentation: { access: "Every search page", stock: "In stock only" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.robotdepom.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

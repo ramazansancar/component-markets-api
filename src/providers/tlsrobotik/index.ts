@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.tlsrobotik.com",
   kind: "maker-shop",
   access: "public-endpoints",
+  documentation: { access: "Product list API", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.tlsrobotik.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

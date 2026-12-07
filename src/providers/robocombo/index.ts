@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://robocombo.com",
   kind: "maker-shop",
   access: "public-endpoints",
+  documentation: { access: "Storefront API", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://robocombo.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

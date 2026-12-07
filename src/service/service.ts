@@ -33,7 +33,7 @@ export const isSoldOut = (offer: Offer): boolean => offer.stock === 0 || offer.e
 /** Descriptions change rarely, and each read is a whole page from the shop. */
 const PRODUCT_TTL_MS = 24 * 60 * 60_000;
 
-export interface ProviderInfo extends Omit<ProviderMeta, "env" | "contract"> {
+export interface ProviderInfo extends Omit<ProviderMeta, "env" | "contract" | "documentation"> {
   /** Ready to query: needs no variables, or has all of them. */
   configured: boolean;
   /** Left out: not among PROVIDERS when that is set, or in DISABLED_PROVIDERS. */
@@ -177,7 +177,7 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
 
   const providers = (): ProviderInfo[] =>
     allModules.map(({ meta }) => {
-      const { env, contract: _contract, ...rest } = meta;
+      const { env, contract: _contract, documentation: _documentation, ...rest } = meta;
       const disabled = isOff(meta.id);
       const values = config.credentials[meta.id];
       return {

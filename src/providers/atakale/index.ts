@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.atakale.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search page", stock: "Not shown" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.atakale.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

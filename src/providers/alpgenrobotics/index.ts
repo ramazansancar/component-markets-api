@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.alpgenrobotics.com",
   kind: "maker-shop",
   access: "scrape",
+  documentation: { access: "Every search page", stock: "Not shown" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.alpgenrobotics.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

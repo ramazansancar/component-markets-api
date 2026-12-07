@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://arkotekelektronik.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search page", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://arkotekelektronik.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

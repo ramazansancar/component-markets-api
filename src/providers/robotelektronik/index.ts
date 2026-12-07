@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://robotelektronik.com",
   kind: "maker-shop",
   access: "public-endpoints",
+  documentation: { access: "Store API", stock: "Count, or in stock" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://robotelektronik.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

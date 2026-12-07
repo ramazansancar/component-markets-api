@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://devremarketi.com",
   kind: "maker-shop",
   access: "scrape",
+  documentation: { access: "Search page", stock: "In stock only" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://devremarketi.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

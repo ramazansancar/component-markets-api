@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://enerjimar.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search page", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://enerjimar.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

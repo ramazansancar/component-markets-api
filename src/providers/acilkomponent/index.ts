@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.acilkomponent.com",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search page", stock: "In stock only" },
   env: [],
   storefronts: [{ country: "TR", currency: "USD", url: "https://www.acilkomponent.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

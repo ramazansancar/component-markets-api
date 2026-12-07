@@ -12,6 +12,7 @@ export const meta: ProviderMeta = {
   homepage: BASE_URL,
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: BASE_URL }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

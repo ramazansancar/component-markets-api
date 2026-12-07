@@ -21,6 +21,7 @@ export const meta: ProviderMeta = {
   homepage: "https://parts.example.com",
   kind: "distributor",
   access: "official-api",
+  documentation: { access: "Official API", stock: "Count" },
   env: [{ name: "EXAMPLE_API_KEY", secret: true, description: "API key from https://parts.example.com/account/api" }],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://parts.example.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: { min: 1, max: 3 } },

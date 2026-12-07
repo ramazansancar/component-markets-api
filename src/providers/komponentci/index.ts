@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.komponentci.net",
   kind: "distributor",
   access: "scrape",
+  documentation: { access: "Search page", stock: "In stock only" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.komponentci.net" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

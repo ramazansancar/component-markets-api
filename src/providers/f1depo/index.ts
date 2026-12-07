@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.f1depo.com",
   kind: "maker-shop",
   access: "scrape",
+  documentation: { access: "Suggestions + product pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.f1depo.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

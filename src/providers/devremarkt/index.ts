@@ -14,6 +14,7 @@ export const meta: ProviderMeta = {
   homepage: BASE_URL,
   kind: "maker-shop",
   access: "scrape",
+  documentation: { access: "Search page", stock: "In stock only" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: BASE_URL }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

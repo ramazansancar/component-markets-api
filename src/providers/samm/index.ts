@@ -7,6 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://market.samm.com",
   kind: "distributor",
   access: "public-endpoints",
+  documentation: { access: "Storefront API", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://market.samm.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },

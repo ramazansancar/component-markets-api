@@ -14,6 +14,7 @@ export const meta: ProviderMeta = {
   homepage: "https://robiz.net",
   kind: "maker-shop",
   access: "official-api",
+  documentation: { access: "Shop's product file", stock: "In stock only" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://robiz.net" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
