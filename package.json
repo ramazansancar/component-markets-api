@@ -52,7 +52,7 @@
   "packageManager": "pnpm@10.6.1",
   "dependencies": {
     "@hono/node-server": "^2.1.11",
-    "@modelcontextprotocol/sdk": "^1.31.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "hono": "^4.13.23",
     "zod": "^4.6.5"
   },
