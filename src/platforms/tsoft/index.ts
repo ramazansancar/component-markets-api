@@ -172,8 +172,9 @@ export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
     create: ({ http, now = () => new Date() }: ProviderContext) => ({
       meta: withDetails,
       getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
-      async search(query, { limit }) {
-        let url: URL | null = new URL(`/arama?${new URLSearchParams({ q: query })}`, shop.baseUrl);
+      async search(query, { limit, inStockOnly }) {
+        const params = new URLSearchParams({ q: query, ...(inStockOnly ? { stock: "1" } : {}) });
+        let url: URL | null = new URL(`/arama?${params}`, shop.baseUrl);
         const products: RawTsoftProduct[] = [];
         const seen = new Set<string>();
         const warnings: ProviderWarning[] = [];

@@ -145,7 +145,7 @@ MCP answers are compact by default, sized for a model's context: each offer give
 
 Compact search ranks offers across shops by exact product code, exact title and title with only a capacity suffix, in that order. Ties keep their existing order. The result limit applies to each provider before the offers are combined.
 
-With `inStockOnly`, offers whose stock the shop does not state are kept, and each provider's `soldOutHidden` says how many it left out. Qukasoft shops are asked for their in-stock list directly, which reads fewer pages.
+With `inStockOnly`, the service keeps offers with unknown stock and drops offers marked as sold out. It also asks T-Soft and Qukasoft shops for their in-stock lists where available. Each provider's `soldOutHidden` counts only the offers the service removed after receiving the results. Products already hidden by a shop are excluded from that count.
 
 Some shops answer a search that finds nothing with unrelated products (their newest, or the same few on every query). When not one of a shop's offers mentions the query in its name, codes, brand or address, that shop's answer is left out, counted in `unmatchedHidden` and listed under `unmatched` in compact answers; a shop where even one offer mentions it is kept whole. `keepUnmatched: true` (HTTP `unmatched=1`) keeps every answer. Words that count are those with a letter that are not a number with a unit (`8gb`, `100w`), and numbers of three digits or more (`18650`); long words match without their last two letters, so Turkish endings still match.
 

@@ -89,6 +89,7 @@ describe("T-Soft platform", () => {
     assert.equal(available.offers.length, 10);
     assert.equal(available.soldOutHidden, 5);
     assert.equal(calls.length, 2);
+    assert.equal(calls[1]!.url, "https://www.robotistan.com/arama?q=raspberry+pi+5&stock=1");
   });
 
   it("finds exact accessory titles, capacities and stock codes before the limit", async () => {
@@ -224,6 +225,25 @@ describe("T-Soft platform", () => {
       const { provider, calls } = shopWith(eKomponentProvider, page("robo90-esp32-1.html").replace("/arama?q=esp32&amp;pg=2", href));
       await assert.rejects(provider.search("esp32", { limit: 5 }), { code: "provider_schema_changed" });
       assert.equal(calls.length, 1);
+    }
+  });
+
+  it("keeps the stock filter across linked and infinite-scroll pages even when the link omits it", async () => {
+    for (const [shop, param] of [
+      [robo90Provider, "pg"],
+      [robotistanProvider, "ps"],
+    ] as const) {
+      const { impl, calls } = fakeFetch(
+        () => new Response(page(`${shop.meta.id}-esp32-1.html`)),
+        () => new Response(page(`${shop.meta.id}-esp32-2.html`))
+      );
+      const provider = shop.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {} });
+      const answer = await provider.search("esp32", { limit: 2, inStockOnly: true });
+      assert.equal(answer.offers.length, 2);
+      assert.deepEqual(
+        calls.map(({ url }) => url),
+        [`${shop.meta.homepage}/arama?q=esp32&stock=1`, `${shop.meta.homepage}/arama?q=esp32&stock=1&${param}=2`]
+      );
     }
   });
 
