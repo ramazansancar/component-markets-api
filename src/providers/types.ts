@@ -261,6 +261,8 @@ export interface ProviderContext {
 /** What each provider folder exports and the registry lists. */
 export interface ProviderModule {
   meta: ProviderMeta;
+  /** Use node:https for GETs to the shop's primary host on Linux. */
+  linuxHttpsGet?: boolean;
   /** Minimum spacing between requests per host, in ms. Scraped shops need one. */
   hostIntervals?: Record<string, number>;
   create(context: ProviderContext): Provider;

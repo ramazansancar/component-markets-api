@@ -146,7 +146,11 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
   const modules = (deps.providers ?? PROVIDERS).filter((module) => !isOff(module.meta.id));
   const allModules = deps.providers ?? PROVIDERS;
   const redactor = new Redactor(config.secrets);
-  const http = deps.http ?? new HttpClient({ redactor, hostIntervals: hostIntervalsOf(modules) });
+  const httpsGetHosts =
+    process.platform === "linux"
+      ? modules.filter((module) => module.linuxHttpsGet).map((module) => new URL(module.meta.homepage).host)
+      : [];
+  const http = deps.http ?? new HttpClient({ redactor, hostIntervals: hostIntervalsOf(modules), httpsGetHosts });
   const cache = new ResponseCache(config.cacheTtlMs, config.cacheMaxEntries);
   const productCache = new ResponseCache(config.cacheTtlMs > 0 ? PRODUCT_TTL_MS : 0, config.cacheMaxEntries);
 

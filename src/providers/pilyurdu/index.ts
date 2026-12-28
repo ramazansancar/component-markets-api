@@ -24,4 +24,7 @@ export const meta: ProviderMeta = {
   contract: { query: "lifepo4" },
 };
 
-export const pilyurduProvider = createWooProvider({ meta, baseUrl: "https://pilyurdu.com" });
+export const pilyurduProvider = {
+  ...createWooProvider({ meta, baseUrl: meta.homepage }),
+  linuxHttpsGet: true,
+};

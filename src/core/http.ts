@@ -1,4 +1,5 @@
 import { ProviderApiError } from "./errors.js";
+import { httpsGet } from "./https-get.js";
 import { REPO_URL, SERVICE_NAME } from "./project.js";
 import { Redactor } from "./redact.js";
 
@@ -33,6 +34,8 @@ export interface RequestOptions extends Omit<RequestInit, "signal"> {
 
 export interface HttpClientOptions {
   fetch?: typeof fetch;
+  /** Use Node HTTPS for public GETs on these exact hosts. An injected fetch always takes precedence. */
+  httpsGetHosts?: readonly string[];
   redactor?: Redactor;
   /** Minimum spacing between requests to one host, in ms. */
   minIntervalMs?: number;
@@ -73,6 +76,7 @@ export const parseRetryAfter = (value: string | null, now = Date.now()): number 
  */
 export class HttpClient {
   private readonly fetchImpl: typeof fetch;
+  private readonly httpsGetHosts: ReadonlySet<string>;
   private readonly redactor: Redactor;
   private readonly sleep: (ms: number) => Promise<void>;
   private readonly minIntervalMs: number;
@@ -83,6 +87,7 @@ export class HttpClient {
 
   constructor(options: HttpClientOptions = {}) {
     this.fetchImpl = options.fetch ?? fetch;
+    this.httpsGetHosts = new Set(options.fetch ? [] : options.httpsGetHosts);
     this.redactor = options.redactor ?? new Redactor();
     this.sleep = options.sleep ?? defaultSleep;
     this.minIntervalMs = options.minIntervalMs ?? 0;
@@ -116,19 +121,19 @@ export class HttpClient {
     const { timeoutMs, retries, headers, okStatuses, ...init } = options;
     const method = (init.method ?? "GET").toUpperCase();
     const maxRetries = retries ?? (IDEMPOTENT_METHODS.has(method) ? 3 : 0);
-    const host = new URL(url).host;
+    const { host, protocol } = new URL(url);
+    const native = method === "GET" && protocol === "https:" && this.httpsGetHosts.has(host);
 
     for (let attempt = 0; ; attempt++) {
       await this.throttle(host);
 
       let response: Response;
       try {
-        response = await this.fetchImpl(url, {
-          ...init,
-          method,
-          headers: { "user-agent": USER_AGENT, ...headers },
-          signal: AbortSignal.timeout(timeoutMs ?? this.defaultTimeoutMs),
-        });
+        const requestHeaders = { "user-agent": USER_AGENT, ...headers };
+        const signal = AbortSignal.timeout(timeoutMs ?? this.defaultTimeoutMs);
+        response = native
+          ? await httpsGet(url, requestHeaders, signal)
+          : await this.fetchImpl(url, { ...init, method, headers: requestHeaders, signal });
       } catch (error) {
         if (attempt < maxRetries) {
           await this.sleep(this.backoff(attempt));

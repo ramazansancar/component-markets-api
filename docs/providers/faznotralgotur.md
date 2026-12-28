@@ -2,7 +2,7 @@
 
 Turkish shop for industrial electrics and automation (Siemens, Gemo), <https://www.faznotralgotur.net>. Id: `faznotralgotur`. Runs on OpenCart, read through the [OpenCart platform adapter](../../src/platforms/opencart/api.ts).
 
-On 2026-12-28 the same [relay search](https://www.faznotralgotur.net/index.php?route=product%2Fsearch&search=role&limit=40) returned a Cloudflare HTTP 403 in Linux Docker and worked with native Node.js on Windows. Both used this project's User-Agent. The cause is unknown. The adapter reports the denial to callers. For a local check on Windows, run `pnpm contract faznotralgotur` directly.
+On 2026-12-28 the [relay search](https://www.faznotralgotur.net/index.php?route=product%2Fsearch&search=role&limit=40) and product details worked with Node's HTTPS client on Linux and with `fetch` on Windows. The service selects the client before sending a request. Both clients use the same project User-Agent, TLS verification and rate limits. HTTP 403 is reported without retrying.
 
 ## Access
 

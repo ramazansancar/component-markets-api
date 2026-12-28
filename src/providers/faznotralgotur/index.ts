@@ -17,4 +17,7 @@ export const meta: ProviderMeta = {
   contract: { query: "role" },
 };
 
-export const faznotralgoturProvider = createOpenCartProvider({ meta, baseUrl: "https://www.faznotralgotur.net" });
+export const faznotralgoturProvider = {
+  ...createOpenCartProvider({ meta, baseUrl: meta.homepage }),
+  linuxHttpsGet: true,
+};
