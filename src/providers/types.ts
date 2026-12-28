@@ -231,6 +231,8 @@ export interface ProviderWarning {
 export interface ProviderAnswer {
   offers: Offer[];
   warnings: ProviderWarning[];
+  /** A returned product's longer description mentions the query. Keep the evidence local to this search. */
+  matchedInDescription?: boolean;
 }
 
 export interface ProductAnswer {

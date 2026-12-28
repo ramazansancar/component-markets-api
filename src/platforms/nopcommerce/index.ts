@@ -1,4 +1,5 @@
-import { rankByQuery } from "@/core/rank.js";
+import { htmlToText } from "@/core/product-page.js";
+import { rankByQuery, searchTitle } from "@/core/rank.js";
 import { priceBreak, TR_STANDARD_VAT, UNKNOWN_VAT } from "@/core/vat.js";
 import { type ProductPageShape, readProductPage } from "@/providers/details.js";
 import { parseEnvelope, parseItems } from "@/providers/schema.js";
@@ -72,8 +73,23 @@ export const createNopProvider = (shop: NopShop): ProviderModule => {
           text: `${product.Name} ${product.Sku ?? ""}`,
           available: !product.ProductPrice.DisableBuyButton,
         }));
+        const selected = ranked.slice(0, limit);
+        // A specification such as MPPT can occur only in the description. Require the entire
+        // phrase as words in visible text, and never put the shop's HTML into the search result.
+        const phrase = searchTitle(query);
+        const matchedInDescription =
+          phrase.length >= 3 &&
+          selected.some((product) =>
+            [product.ShortDescription, product.FullDescription].some(
+              (html) => html && ` ${searchTitle(htmlToText(html))} `.includes(` ${phrase} `)
+            )
+          );
         const fetchedAt = now().toISOString();
-        return { offers: ranked.slice(0, limit).map((product) => toNopOffer(shop, product, fetchedAt)), warnings };
+        return {
+          offers: selected.map((product) => toNopOffer(shop, product, fetchedAt)),
+          warnings,
+          ...(matchedInDescription ? { matchedInDescription } : {}),
+        };
       },
     }),
   };

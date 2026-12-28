@@ -4,7 +4,8 @@ import { describe, it } from "node:test";
 import { HttpClient } from "@/core/http.js";
 import { solaravmProvider } from "@/providers/solaravm/index.js";
 import { OfferSchema } from "@/providers/types.js";
-import { fakeFetch, noSleep } from "./helpers.js";
+import { createService } from "@/service/service.js";
+import { configFor, fakeFetch, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-09T10:00:00.000Z");
 const answer = (): Record<string, unknown> =>
@@ -16,6 +17,38 @@ const shopWith = (body: unknown) => {
 };
 
 describe("nopCommerce platform", () => {
+  it("keeps a technical term found only in a description without returning the HTML", async () => {
+    const data = JSON.parse(readFileSync(new URL("./fixtures/nopcommerce/solaravm-description.json", import.meta.url), "utf8"));
+    const { impl, calls } = fakeFetch(() => Response.json(data));
+    const service = createService(configFor({ cacheTtlMs: 60000 }), {
+      http: new HttpClient({ fetch: impl, sleep: noSleep }),
+      providers: [solaravmProvider],
+    });
+    for (const cached of [false, true]) {
+      const result = await service.search({ query: "mppt", limit: 1 });
+      const shop = result.results[0]!;
+      assert.ok(shop.ok);
+      assert.equal(shop.cached, cached);
+      assert.equal(shop.offers[0]?.sku, "milen-EB70");
+      assert.equal(shop.unmatchedHidden, undefined);
+      assert.doesNotMatch(JSON.stringify(result), /FullDescription|Yenilikçi|matchedInDescription/);
+    }
+    assert.equal(calls.length, 1);
+  });
+
+  it("ignores scripts, markup, partial words and matches outside the requested limit", async () => {
+    const data = JSON.parse(readFileSync(new URL("./fixtures/nopcommerce/solaravm-description.json", import.meta.url), "utf8"));
+    const product = data.Products[0];
+    data.Products.unshift({ ...product, FullDescription: '<p class="mppt">XMPPT</p><script>MPPT</script>', ShortDescription: null });
+    const { impl } = fakeFetch(() => Response.json(data));
+    const service = createService(configFor(), { http: new HttpClient({ fetch: impl, sleep: noSleep }), providers: [solaravmProvider] });
+    const result = await service.search({ query: "mppt", limit: 1 });
+    const shop = result.results[0]!;
+    assert.ok(shop.ok);
+    assert.equal(shop.unmatchedHidden, 1);
+    assert.deepEqual(shop.offers, []);
+  });
+
   it("reads SolarAVM's instant search: name, code, price as the shop writes it", async () => {
     const { provider, calls } = shopWith(answer());
     const result = await provider.search("mppt", { limit: 10 });

@@ -1,0 +1,19 @@
+{
+  "Products": [
+    {
+      "Id": 2648,
+      "Name": "Bluetti EB70 Taşınabilir Güç Kaynağı",
+      "Sku": "milen-EB70",
+      "FullDescription": "<p>Yenilikçi MPPT şarj teknolojisi</p>",
+      "ProductPrice": {
+        "Price": "43.301,82 TL",
+        "OldPrice": null,
+        "DisableBuyButton": false
+      },
+      "CustomProperties": {
+        "Url": "/bluetti-eb70-tasinabilir-guc-kaynagi"
+      }
+    }
+  ],
+  "TotalProducts": 75
+}

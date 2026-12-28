@@ -196,7 +196,7 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
       const checked = checkOffers(module.meta.id, raw.offers);
       const warnings = [...raw.warnings, ...checked.warnings];
       for (const warning of warnings) onWarning(warning);
-      return { offers: checked.offers, warnings };
+      return { offers: checked.offers, warnings, matchedInDescription: raw.matchedInDescription && !checked.warnings.length };
     });
     return { ...answer, cached: cache.stats().hits > before };
   };
@@ -266,7 +266,7 @@ export const createService = (config: Config, deps: ServiceDeps = {}) => {
         warnings.push(...outcome.value.warnings);
         const { terms } = chosen[index]!.meta;
         // Judged on everything the shop answered, before sold-out offers are left out.
-        const unmatched = !keepUnmatched && isUnmatchedAnswer(keywords, outcome.value.offers);
+        const unmatched = !keepUnmatched && !outcome.value.matchedInDescription && isUnmatchedAnswer(keywords, outcome.value.offers);
         const inStock = inStockOnly ? outcome.value.offers.filter((offer) => !isSoldOut(offer)) : outcome.value.offers;
         const offers = unmatched ? [] : inStock;
         return {

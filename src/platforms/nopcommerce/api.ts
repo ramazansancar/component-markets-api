@@ -41,6 +41,7 @@ export const RawNopProduct = z.looseObject({
   Name: z.string().min(1),
   Sku: z.string().nullish(),
   ShortDescription: z.string().nullish(),
+  FullDescription: z.string().nullish(),
   ProductPrice: z.looseObject({
     Price: shownPrice,
     OldPrice: shownPrice.nullish(),
