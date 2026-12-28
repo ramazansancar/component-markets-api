@@ -10,6 +10,10 @@
 - Choose compact or full search results. Provider errors and format-change warnings appear alongside the offers from shops that answered. Warnings link to a prefilled issue form.
 - Use the Docker image to run the HTTP server or MCP over stdio. The HTTP server also supports Streamable HTTP and exposes an OpenAPI description.
 
+### Changed
+
+- Running the API locally requires Node.js 22.12 or later for Hono 5 and its Node.js adapter. The Docker image continues to use Node.js 24.
+
 ### Fixed
 
 - Robotistan and Motorobit model searches prioritize matching boards before the result limit, including Raspberry Pi capacity variants.

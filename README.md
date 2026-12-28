@@ -1,6 +1,6 @@
 # component-markets-api
 
-[![Providers](https://img.shields.io/badge/providers-109-2ea44f)](docs/providers/README.md#supported) [![Distributors](https://img.shields.io/badge/distributors-70-1f6feb)](docs/providers/README.md#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-39-1f6feb)](docs/providers/README.md#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](docs/providers/README.md#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-13-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](docs/providers/README.md#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.9-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
+[![Providers](https://img.shields.io/badge/providers-109-2ea44f)](docs/providers/README.md#supported) [![Distributors](https://img.shields.io/badge/distributors-70-1f6feb)](docs/providers/README.md#supported) [![Maker shops](https://img.shields.io/badge/maker%20shops-39-1f6feb)](docs/providers/README.md#supported) [![Marketplaces](https://img.shields.io/badge/marketplaces-0-lightgrey)](docs/providers/README.md#supported) [![Platform adapters](https://img.shields.io/badge/platform%20adapters-13-orange)](src/platforms/README.md) [![Countries](https://img.shields.io/badge/countries-1-informational)](docs/providers/README.md#supported) [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Node](https://img.shields.io/badge/node-%3E%3D22.12-339933)](package.json) [![MCP](https://img.shields.io/badge/MCP-stdio%20%7C%20Streamable%20HTTP-8a2be2)](#run-with-docker)
 
 HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops in parallel, and compare price and stock side by side.
 
@@ -51,7 +51,7 @@ The running HTTP server also speaks MCP over Streamable HTTP at `POST /mcp`.
 
 ## Run with Node
 
-Node 22.9 or later. Any package manager works; the repository tracks pnpm's lockfile.
+Node 22.12 or later. Any package manager works. The repository tracks pnpm's lockfile.
 
 ```sh
 pnpm install && pnpm build && pnpm start     # or: npm install && npm run build && npm start

@@ -4,7 +4,7 @@
   "description": "HTTP API and MCP server for electronic component markets: search parts across distributors and maker shops, and compare price and stock side by side.",
   "type": "module",
   "engines": {
-    "node": ">=22.9"
+    "node": ">=22.12"
   },
   "files": [
     "dist",
@@ -51,9 +51,9 @@
   ],
   "packageManager": "pnpm@10.6.1",
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
-    "@modelcontextprotocol/sdk": "^1.31.0",
-    "hono": "^4.13.23",
+    "@hono/node-server": "^2.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "hono": "^5.0.5",
     "zod": "^4.6.5"
   },
   "devDependencies": {
