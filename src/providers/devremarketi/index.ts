@@ -18,4 +18,4 @@ export const meta: ProviderMeta = {
   contract: { query: "role" },
 };
 
-export const devremarketiProvider = createWooPageProvider({ meta, baseUrl: "https://devremarketi.com" });
+export const devremarketiProvider = createWooPageProvider({ meta, baseUrl: "https://devremarketi.com", currency: "TRY" });

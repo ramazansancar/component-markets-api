@@ -22,7 +22,7 @@ describe("WooCommerce search page reader", () => {
     const { provider, calls } = shopWith(fixture("devremarketi-search-arduino.html"));
     const answer = await provider.search("arduino", { limit: 10 });
 
-    assert.equal(calls[0]!.url, "https://devremarketi.com/?s=arduino&post_type=product");
+    assert.equal(calls[0]!.url, "https://devremarketi.com/?s=arduino&post_type=product&currency=TRY");
     assert.deepEqual(answer.warnings, []);
     assert.equal(answer.offers.length, 3);
     for (const offer of answer.offers) OfferSchema.parse(offer);
@@ -39,6 +39,22 @@ describe("WooCommerce search page reader", () => {
     assert.equal(board.extra.hasVariations, true);
     assert.equal(board.stock, null);
     assert.equal(board.extra.inStock, true);
+  });
+
+  it("preserves the actual currency when the storefront returns a trailing dollar sign", async () => {
+    const { provider } = shopWith(fixture("devremarketi-search-usd.html"));
+    const { offers, warnings } = await provider.search("role", { limit: 5 });
+    assert.deepEqual(warnings, []);
+    assert.equal(offers.length, 2);
+    assert.equal(offers[0]?.priceBreaks[0]?.currency, "USD");
+    assert.deepEqual(offers[0]?.extra.priceRange, { min: 0.47, max: 2.33 });
+  });
+
+  it("rejects mixed currencies in one range", async () => {
+    const { provider } = shopWith(fixture("devremarketi-search-usd.html").replace(/<bdi>0,47.*?<\/bdi>/, "<bdi>₺ 50,00</bdi>"));
+    const { offers, warnings } = await provider.search("role", { limit: 5 });
+    assert.equal(offers.length, 1);
+    assert.equal(warnings[0]?.skipped, 1);
   });
 
   it("finds nothing on a page saying so", async () => {
@@ -69,8 +85,10 @@ describe("WooCommerce search page reader", () => {
   });
 
   it("get_product: description, attributes, each variation's code, price and stock", async () => {
-    const { provider } = shopWith(fixture("devremarketi-product.html"));
+    const { provider, calls } = shopWith(fixture("devremarketi-product.html"));
     const { product, warnings } = await provider.getProduct!("https://devremarketi.com/urun/sinyal-izolasyon-karti/");
+    assert.equal(calls[0]!.url, "https://devremarketi.com/urun/sinyal-izolasyon-karti/?currency=TRY");
+    assert.equal(product.url, "https://devremarketi.com/urun/sinyal-izolasyon-karti/");
     ProductDetailsSchema.parse(product);
     assert.deepEqual(warnings, []);
     assert.match(product.description!, /Sinyal İzolasyon Kartı/);

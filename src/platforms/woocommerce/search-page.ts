@@ -18,6 +18,8 @@ export interface WooPageShop {
   meta: ProviderMeta;
   /** Origin of the storefront, e.g. https://devremarketi.com */
   baseUrl: string;
+  /** Request a consistent display currency from shops with a currency selector. */
+  currency?: string;
   /** Spacing between requests to the shop, in ms. Default 1500. */
   intervalMs?: number;
 }
@@ -152,7 +154,9 @@ export const createWooPageProvider = (shop: WooPageShop): ProviderModule => {
     create: ({ http, now = () => new Date() }: ProviderContext) => ({
       meta,
       async getProduct(url) {
-        const { body } = await http.text(shop.meta.id, url, { headers: { accept: "text/html", "accept-language": "tr" } });
+        const pageUrl = new URL(url);
+        if (shop.currency) pageUrl.searchParams.set("currency", shop.currency);
+        const { body } = await http.text(shop.meta.id, pageUrl.href, { headers: { accept: "text/html", "accept-language": "tr" } });
         const page = detailsFromPage(shop.meta, url, body, PRODUCT_PAGE, now().toISOString());
         const { items, warnings } = variationsIn(shop.meta.id, body);
         const brand = page.manufacturer;
@@ -160,6 +164,7 @@ export const createWooPageProvider = (shop: WooPageShop): ProviderModule => {
       },
       async search(query, { limit }) {
         const params = new URLSearchParams({ s: query, post_type: "product" });
+        if (shop.currency) params.set("currency", shop.currency);
         const { body } = await http.text(shop.meta.id, `${shop.baseUrl}/?${params}`, {
           headers: { accept: "text/html", "accept-language": "tr" },
         });

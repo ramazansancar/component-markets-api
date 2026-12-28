@@ -78,9 +78,11 @@ export type RawWooDetails = z.infer<typeof RawWooDetails>;
 
 const CURRENCY_SYMBOLS: Record<string, string> = { "₺": "TRY", TL: "TRY", $: "USD", "€": "EUR" };
 
-/** "₺ 1.187,68" as a search page writes it. */
+/** Devre Marketi puts the lira sign before the amount and the dollar sign after it. */
 const pagePrice = z.string().transform((text, context) => {
-  const match = /^(₺|TL|\$|€)\s*(\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:,\d+)?)$/.exec(text.trim());
+  const value = text.trim();
+  const normalized = value.endsWith("$") ? `$${value.slice(0, -1).trim()}` : value;
+  const match = /^(₺|TL|\$|€)\s*(\d{1,3}(?:\.\d{3})*(?:,\d+)?|\d+(?:,\d+)?)$/.exec(normalized);
   if (!match) {
     context.addIssue({ code: "custom", message: "expected a price with its currency, written like ₺ 1.234,56" });
     return z.NEVER;
@@ -89,19 +91,24 @@ const pagePrice = z.string().transform((text, context) => {
 });
 
 /** One card of a shop's search page, as read by the extractor. */
-export const RawWooCard = z.object({
-  id: z.string().regex(/^\d+$/, "expected the product's number"),
-  name: z.string().min(1),
-  url: z.url(),
-  sku: z.string().nullable(),
-  /** One price, or the lowest and highest of a product with variations. */
-  prices: z.array(pagePrice).min(1).max(2),
-  listPrices: z.array(pagePrice),
-  discountPercent: z.number().nullable(),
-  inStock: z.boolean(),
-  outOfStock: z.boolean(),
-  variable: z.boolean(),
-});
+export const RawWooCard = z
+  .object({
+    id: z.string().regex(/^\d+$/, "expected the product's number"),
+    name: z.string().min(1),
+    url: z.url(),
+    sku: z.string().nullable(),
+    /** One price, or the lowest and highest of a product with variations. */
+    prices: z.array(pagePrice).min(1).max(2),
+    listPrices: z.array(pagePrice),
+    discountPercent: z.number().nullable(),
+    inStock: z.boolean(),
+    outOfStock: z.boolean(),
+    variable: z.boolean(),
+  })
+  .refine(({ prices, listPrices }) => [...prices, ...listPrices].every((price) => price.currency === prices[0]?.currency), {
+    message: "expected all prices on a card to use one currency",
+    path: ["prices"],
+  });
 export type RawWooCard = z.infer<typeof RawWooCard>;
 
 /** One option of a variable product, from the product form's data-product_variations. */
