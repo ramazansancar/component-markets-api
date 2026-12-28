@@ -50,6 +50,19 @@ describe("OpenCart platform", () => {
     ]);
   });
 
+  it("reads Faz Nötr's undiscounted single-price cards without counting the tax line as a discount", async () => {
+    const { provider } = shopWith(faznotralgoturProvider, page("faznotralgotur-single-price.html"));
+    const { offers, warnings } = await provider.search("siemens", { limit: 5 });
+    assert.deepEqual(warnings, []);
+    assert.deepEqual(
+      offers.map(({ sku, priceBreaks, extra }) => [sku, priceBreaks[0]?.unitPriceExVat, priceBreaks[0]?.unitPriceIncVat, extra.listPrice]),
+      [
+        ["5SL6116-6YA", 435, 522, undefined],
+        ["3UG5511-1BR20", 9718, 11661.6, undefined],
+      ]
+    );
+  });
+
   it("reads Faz Nötr: prices marked without VAT, the price before a discount, model and brand", async () => {
     const { provider } = shopWith(faznotralgoturProvider, page("faznotralgotur-search-role.html"));
     const { offers, warnings } = await provider.search("role", { limit: 10 });
