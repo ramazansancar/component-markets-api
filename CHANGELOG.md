@@ -20,5 +20,8 @@
 - Maker Fabrika search reads Qukasoft product cards that also carry a shop-specific CSS class.
 - Komponent Store reads its current search and product pages, including VAT-inclusive prices and availability.
 - T-Soft shops read additional search pages when needed to fill the offer limit and request in-stock results directly for stock-only searches.
+- Akımla reads stock and discounts from its current cards. Pil Paketi returns coming-soon products without a price.
+- SolarAVM keeps exact technical terms found in product descriptions, including MPPT.
+- Tunç Enerji reads its new Cube Entegre catalogue and product pages.
 - Özdisan searches follow exact product redirects.
 - Search results recognize PlatinMarket price-on-request cards. A timeout while reading a shop’s response is reported as a provider error.

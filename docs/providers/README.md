@@ -114,7 +114,7 @@ Run `pnpm providers:docs` to refresh the table from the provider registry. Acces
 | `sunlinemarket` | [Sunline Market](https://sunlinemarket.com) | Distributor | WooCommerce | TR (TRY) | Store API | Count, or in stock | `search`, `details` | None | [Guide](sunlinemarket.md) |
 | `teknovasyonarge` | [Teknovasyon Arge](https://www.teknovasyonarge.com) | Distributor | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](teknovasyonarge.md) |
 | `tlsrobotik` | [TLS Robotik](https://www.tlsrobotik.com) | Maker shop | Ticimax | TR (TRY) | Product list API | Count | `search`, `details` | None | [Guide](tlsrobotik.md) |
-| `tuncenerji` | [Tunç Enerji](https://www.tuncenerji.com) | Distributor | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](tuncenerji.md) |
+| `tuncenerji` | [Tunç Enerji](https://tuncenerji.com) | Distributor | Cube Entegre | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](tuncenerji.md) |
 | `turkiyesolarmarket` | [Türkiye Solar Market](https://www.turkiyesolarmarket.com.tr) | Distributor | estorepark | TR (TRY) | Search list + search pages | In stock only | `search`, `details` | None | [Guide](turkiyesolarmarket.md) |
 | `ulutaselektronik` | [Ulutaş Elektronik](https://www.ulutaselektronik.com) | Distributor | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](ulutaselektronik.md) |
 | `voltaj` | [Voltaj](https://www.voltaj.net) | Maker shop | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](voltaj.md) |
