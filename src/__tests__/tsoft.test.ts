@@ -14,6 +14,7 @@ import { motorobitProvider } from "@/providers/motorobit/index.js";
 import { robo90Provider } from "@/providers/robo90/index.js";
 import { robotikdepoProvider } from "@/providers/robotikdepo/index.js";
 import { robotistanProvider } from "@/providers/robotistan/index.js";
+import { sammProvider } from "@/providers/samm/index.js";
 import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { createService } from "@/service/service.js";
 import { configFor, fakeFetch, noSleep } from "./helpers.js";
@@ -245,6 +246,66 @@ describe("T-Soft platform", () => {
         [`${shop.meta.homepage}/arama?q=esp32&stock=1`, `${shop.meta.homepage}/arama?q=esp32&stock=1&${param}=2`]
       );
     }
+  });
+
+  it("finds Samm's standalone Pi 5 boards and keeps the shop's prices even for sold-out boards", async () => {
+    const { provider, calls } = shopWith(sammProvider, page("samm-pi5-gb.html"));
+    const answer = await provider.search("raspberry pi 5", { limit: 5 });
+    assert.equal(provider.meta.platform, "T-Soft");
+    assert.deepEqual(answer.warnings, []);
+    assert.deepEqual(
+      calls.map(({ url }) => url),
+      ["https://market.samm.com/arama?q=raspberry+pi+5+gb"]
+    );
+    assert.deepEqual(
+      answer.offers.map((o) => o.sku),
+      ["MP03152", "MP02570", "MP02569", "MP03014", "MP03786"]
+    );
+    for (const offer of answer.offers) {
+      OfferSchema.parse(offer);
+      assert.equal(offer.stock, 0);
+      assert.equal(offer.extra.inStock, false);
+    }
+    const board = answer.offers[1]!;
+    assert.deepEqual(board.vat, { rate: 20, source: "provider" });
+    assert.equal(board.priceBasis.vat, "excluded");
+    assert.deepEqual(board.priceBreaks, [
+      { quantity: 1, unitPrice: 10624.91066, unitPriceExVat: 10624.91066, unitPriceIncVat: 12749.89, currency: "TRY" },
+    ]);
+  });
+
+  it("fills the remaining places from Samm's original search and ignores unrelated products from the narrower search", async () => {
+    const { impl, calls } = fakeFetch(
+      () => new Response(page("samm-pi5-8gb.html")),
+      () => new Response(page("samm-pi5.html"))
+    );
+    const provider = sammProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {} });
+    const answer = await provider.search("Raspberry Pi 5", { limit: 3 });
+    assert.deepEqual(
+      answer.offers.map((o) => o.sku),
+      ["MP02570", "MP03289", "MP03258"]
+    );
+    assert.equal(calls[1]!.url, "https://market.samm.com/arama?q=Raspberry+Pi+5");
+  });
+
+  it("keeps the original query for a specific capacity, accessory or SKU on Samm", async () => {
+    const { provider, calls } = shopWith(sammProvider, page("samm-pi5-8gb.html"), 4);
+    for (const query of ["Raspberry Pi 5 8GB", "raspberry pi 5 8 gb", "MP02570", "raspberry pi 5 8gb kombo set"]) {
+      const answer = await provider.search(query, { limit: 1 });
+      assert.equal(answer.offers[0]!.sku, query.endsWith("set") ? "MP03062" : "MP02570");
+      assert.equal(new URL(calls.at(-1)!.url).searchParams.get("q"), query);
+    }
+  });
+
+  it("falls back to the original in-stock search when Samm has no standalone boards left", async () => {
+    const { impl, calls } = fakeFetch(
+      () => new Response(page("robotistan-search-empty.html")),
+      () => new Response(page("samm-pi5.html"))
+    );
+    const provider = sammProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {} });
+    const answer = await provider.search("raspberry pi 5", { limit: 2, inStockOnly: true });
+    assert.equal(answer.offers.length, 2);
+    assert.ok(calls.every(({ url }) => new URL(url).searchParams.get("stock") === "1"));
   });
 
   it("calls a page without the product data declaration a format change", async () => {

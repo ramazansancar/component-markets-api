@@ -1,4 +1,4 @@
-import { createIkasProvider } from "@/platforms/ikas/index.js";
+import { createTsoftProvider } from "@/platforms/tsoft/index.js";
 import type { ProviderMeta } from "@/providers/types.js";
 
 export const meta: ProviderMeta = {
@@ -6,28 +6,28 @@ export const meta: ProviderMeta = {
   name: "Samm Market",
   homepage: "https://market.samm.com",
   kind: "distributor",
-  access: "public-endpoints",
-  documentation: { access: "Storefront API", stock: "Count" },
+  access: "scrape",
+  documentation: { access: "Search pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://market.samm.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
-  // ikas shows prices with VAT; the price without VAT is worked out at the standard rate.
-  priceBasis: { vat: "included", duties: "n/a" },
+  priceBasis: { vat: "excluded", duties: "n/a" },
   capabilities: { search: "yes" },
   terms: {
     freeShippingFrom: { amount: 1500, currency: "TRY" },
     flatShippingFee: null,
     source: "https://market.samm.com",
-    checkedAt: "2026-11-08",
+    checkedAt: "2026-12-28",
   },
   docs: "docs/providers/samm.md",
   contract: { query: "raspberry pi" },
 };
 
-export const sammProvider = createIkasProvider({
+export const sammProvider = createTsoftProvider({
   meta,
   baseUrl: "https://market.samm.com",
   preferExactSearchMatches: true,
-  // Samm indexes the Pi 5 board capacities with a space, while its SSDs and kits can use a joined capacity.
-  storefrontQuery: (query) => query.replace(/^(raspberry pi 5 \d+)(gb)$/i, "$1 $2"),
+  searchPagination: "pg",
+  // The standalone boards can be many pages behind cases and displays in the broad search.
+  priorityQuery: (query) => (/^raspberry pi 5$/i.test(query) ? `${query} gb` : null),
 });

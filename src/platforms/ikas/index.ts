@@ -17,14 +17,12 @@ import {
 
 export interface IkasShop {
   meta: ProviderMeta;
-  /** Origin of the storefront, e.g. https://market.samm.com */
+  /** Origin of the storefront, e.g. https://robocombo.com */
   baseUrl: string;
   /** Spacing between requests to the shop's own pages, in ms. Default 1500. */
   intervalMs?: number;
   /** Read a full first page so exact matches can be ranked before the caller's limit. */
   preferExactSearchMatches?: boolean;
-  /** Adapt the query to a storefront's search spelling. */
-  storefrontQuery?: (query: string) => string;
 }
 
 /** The storefront settings change rarely; the page that carries them weighs over a megabyte. */
@@ -137,7 +135,7 @@ const PRODUCT_PAGE: ProductPageShape = { description: ["prose", "tab-content"], 
  * A provider for one ikas storefront. The shop's provider folder only passes
  * its meta and address:
  *
- *   export const sammProvider = createIkasProvider({ meta, baseUrl: "https://market.samm.com" });
+ *   export const robocomboProvider = createIkasProvider({ meta, baseUrl: "https://robocombo.com" });
  */
 export const createIkasProvider = (shop: IkasShop): ProviderModule => ({
   meta: { ...shop.meta, platform: "ikas", capabilities: { ...shop.meta.capabilities, details: "yes" } },
@@ -204,14 +202,13 @@ export const createIkasProvider = (shop: IkasShop): ProviderModule => ({
       getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
       async search(query, { limit }) {
         const perPage = shop.preferExactSearchMatches ? MAX_PER_PAGE : Math.min(limit, MAX_PER_PAGE);
-        const storefrontQuery = shop.storefrontQuery?.(query) ?? query;
         let settings = await config();
-        let answer = await ask(settings, storefrontQuery, perPage);
+        let answer = await ask(settings, query, perPage);
         const codes = (answer.errors ?? []).map((error) => error.extensions?.code ?? "UNKNOWN");
         if (codes.some((code) => AUTH_CODES.has(code))) {
           // The storefront key may have been rotated: read the settings again, once.
           settings = await config(true);
-          answer = await ask(settings, storefrontQuery, perPage);
+          answer = await ask(settings, query, perPage);
         }
         if (answer.errors?.length) {
           const validation = answer.errors.filter((error) => error.extensions?.code === "GRAPHQL_VALIDATION_FAILED");

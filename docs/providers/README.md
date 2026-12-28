@@ -94,7 +94,7 @@ Run `pnpm providers:docs` to refresh the table from the provider registry. Acces
 | `robotnom` | [Robotnom](https://www.robotnom.com) | Maker shop | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](robotnom.md) |
 | `robotronik` | [Robotronik](https://www.robotronik.com.tr) | Maker shop | softtr | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](robotronik.md) |
 | `robotzade` | [Robotzade](https://www.robotzade.com) | Maker shop | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](robotzade.md) |
-| `samm` | [Samm Market](https://market.samm.com) | Distributor | ikas | TR (TRY) | Storefront API | Count | `search`, `details` | None | [Guide](samm.md) |
+| `samm` | [Samm Market](https://market.samm.com) | Distributor | T-Soft | TR (TRY) | Search pages | Count | `search`, `details` | None | [Guide](samm.md) |
 | `sersateknoloji` | [Sersa Teknoloji](https://www.sersateknoloji.com) | Maker shop | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](sersateknoloji.md) |
 | `sineparelektronik` | [Sinepar Elektronik](https://www.sineparelektronik.com) | Maker shop | Own software | TR (TRY) | Search page | Not shown | `search`, `details` | None | [Guide](sineparelektronik.md) |
 | `solarakumarket` | [Solar Akü Market](https://solarakumarket.com) | Distributor | WooCommerce | TR (TRY) | Store API | Count, or in stock | `search`, `details` | None | [Guide](solarakumarket.md) |

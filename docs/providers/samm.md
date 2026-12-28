@@ -1,23 +1,19 @@
 # Samm Market
 
-Turkish distributor of single-board computers and modules (an approved Raspberry Pi reseller in Turkey), <https://market.samm.com>. Id: `samm`. Runs on ikas, read through the [ikas platform adapter](../../src/platforms/ikas/api.ts).
+Turkish distributor of single-board computers and modules, <https://market.samm.com>. Id: `samm`. The storefront moved from ikas to [T-Soft](../../src/platforms/tsoft/api.ts).
 
 ## Access
 
-No API of its own. The shop's pages load products in the browser from the ikas storefront API (`https://api.myikas.com/api/sf/graphql`), and the adapter asks it the same way: it reads the storefront's public client settings from a page of the shop (`__NEXT_DATA__`, kept for 12 hours), then sends `searchProducts` with the public storefront key every visitor's browser sends. `robots.txt` (the ikas template) disallows admin, cart, checkout and account pages and `/_next/data/`, none of which is used. Requests are sent with this project's User-Agent. Checked 2026-11-08.
+The adapter reads the public [search page](https://market.samm.com/arama?q=raspberry+pi) and its embedded `PRODUCT_DATA` entries. It requests the next `pg` page as needed to fill the offer limit. The shop returned 16 products per full page. For stock-only searches it adds `stock=1`. Requests use the project's User-Agent and are spaced at least 1.5 seconds apart. [Robots file](https://market.samm.com/robots.txt). Checked 2026-12-28.
 
-The adapter reads up to 50 products from the first result page in one request. It promotes exact stock codes, exact titles and plain capacity variants before applying the requested offer limit. Equal matches keep the API's order.
-
-For a standalone Raspberry Pi 5 capacity search, the adapter sends `8 GB` when the query says `8GB`. Samm's storefront indexes those boards with a space before the unit. It uses joined spellings for some kits and SSDs. Checked 2026-12-07.
+For `raspberry pi 5` alone, the first two pages contained no standalone boards. The adapter first checks [the capacity search](https://market.samm.com/arama?q=raspberry+pi+5+gb) for exact matches and plain capacity variants, then fills any remaining places from the original search, without duplicates. More specific queries go straight to the shop. Both [8GB](https://market.samm.com/arama?q=raspberry+pi+5+8gb) and [8 GB](https://market.samm.com/arama?q=raspberry+pi+5+8+gb) matched the board on 2026-12-28.
 
 ## Prices and stock
 
-- One price per variant, no quantity breaks, in TRY, with VAT: what the shop shows. The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`); the product page shows the same figure ("+ KDV").
-- Samm sells at a price list of its Turkish storefront; the adapter reads the price at that list. The base prices underneath are labelled TRY but are dollar amounts and are never used.
-- A discounted product carries its price before the discount in `extra.listPriceWithVat`.
-- Stock is the count at the storefront's stock locations. Barcodes (EAN) are in `extra.barcodes`.
-- No manufacturer part numbers in search results: `mpn` is `null`.
+- The shop quotes TRY before and after VAT. `unitPrice` and `unitPriceExVat` use `sale_price`, `unitPriceIncVat` uses `total_sale_price`, and the VAT rate comes from the shop. The previous ikas adapter used a VAT-inclusive `unitPrice` and an assumed rate.
+- The price before a discount, when present, is in `extra.listPriceWithVat`. Sold-out products may still have a price. The availability flag and non-negative stock count are independent of the price.
+- `sku` is the shop's product code. Supplier codes and internal barcode labels are not used as manufacturer part numbers. `get_product` reads the product's structured data and description tab. Checked against the [8 GB board](https://market.samm.com/raspberry-pi-5-8-gb) and [Pi 500 kit](https://market.samm.com/raspberry-pi-500-masaustu-set) on 2026-12-28.
 
 ## Shipping
 
-Ships from Turkey within Turkey; free shipping from 1500 TL (shop's banner, 2026-11-08). Deliveries abroad: not known.
+Ships within Turkey. Free shipping from 1,500 TL according to the [storefront banner](https://market.samm.com) on 2026-12-28. Deliveries abroad: not known.

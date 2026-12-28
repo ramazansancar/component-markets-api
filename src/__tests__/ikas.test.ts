@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { HttpClient } from "@/core/http.js";
+import { createIkasProvider } from "@/platforms/ikas/index.js";
 import { robocomboProvider } from "@/providers/robocombo/index.js";
-import { sammProvider } from "@/providers/samm/index.js";
+import { meta as sammMeta } from "@/providers/samm/index.js";
 import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { fakeFetch, noSleep } from "./helpers.js";
 
@@ -12,6 +13,13 @@ const NOW = () => new Date(clock);
 const file = (name: string) => readFileSync(new URL(`./fixtures/ikas/${name}`, import.meta.url), "utf8");
 
 type Answer = string | { status: number; body: unknown };
+
+// The former Samm storefront exercises ikas price lists. Its live provider now reads T-Soft.
+const sammProvider = createIkasProvider({
+  meta: { ...sammMeta, priceBasis: { vat: "included", duties: "n/a" } },
+  baseUrl: sammMeta.homepage,
+  preferExactSearchMatches: true,
+});
 
 /** The shop's page and the ikas API, answering from fixtures; API answers are taken in order. */
 const shopSite =
@@ -92,22 +100,6 @@ describe("ikas platform", () => {
     );
     assert.equal(sentBody(calls[1]!.init).variables.input.perPage, 50);
     assert.equal(calls.length, 2);
-  });
-
-  it("spaces Samm's Pi 5 board capacities and preserves other search terms", async () => {
-    const fixture = "samm-search-raspberry-pi-5.json";
-    const { provider, calls } = shopWith(sammProvider, shopSite("samm-search-page.html", fixture, fixture, fixture, fixture));
-    const cases = [
-      ["Raspberry Pi 5 8GB", "Raspberry Pi 5 8 GB"],
-      ["raspberry pi 5 8gb kombo set", "raspberry pi 5 8gb kombo set"],
-      ["raspberry pi ssd 512gb", "raspberry pi ssd 512gb"],
-      ["MP02570", "MP02570"],
-    ] as const;
-    for (const [query] of cases) await provider.search(query, { limit: 1 });
-    assert.deepEqual(
-      calls.slice(1).map(({ init }) => sentBody(init).variables.input.query),
-      cases.map(([, expected]) => expected)
-    );
   });
 
   it("reads Robocombo at base prices, with a discount and a product without stock entries", async () => {

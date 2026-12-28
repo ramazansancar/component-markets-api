@@ -77,7 +77,7 @@ Every warning carries `reportIssueUrl`, a pre-filled `provider-change` issue. Wi
 ## Phases
 
 1. **Skeleton** - core, provider contract, format-change checks, fan-out search, MCP (`providers_list`, `part_search`, `issue_report`), HTTP (`/health`, `/providers`, `/search`), Docker. Done.
-2. **Turkish providers** - Özdisan, T-Soft platform (Robotistan, Direnç.net), ikas platform (Samm Market).
+2. **Turkish providers** - Özdisan, T-Soft platform (Robotistan, Direnç.net, Samm Market), ikas platform (Robocombo).
 3. **Global providers** - Mouser, DigiKey, LCSC.
 4. **Comparison** - currency sources, `part_compare`, `bom_check`, CLI.
 5. **Open-source packaging** - contributing guide, issue and PR templates, CI with a scheduled contract check, generated provider table.

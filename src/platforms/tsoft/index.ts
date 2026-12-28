@@ -16,6 +16,8 @@ export interface TsoftShop {
   intervalMs?: number;
   /** Put exact codes, titles and plain capacity variants before the other results. */
   preferExactSearchMatches?: boolean;
+  /** Fetch exact matches from one narrower page before filling the remaining places from the original search. */
+  priorityQuery?: (query: string) => string | null;
   /** Also prefer titles that start with the query phrase in these shop categories. */
   preferTitlePrefixesInCategories?: readonly string[];
   /** How this shop's search theme moves to the next page. */
@@ -173,25 +175,44 @@ export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
       meta: withDetails,
       getProduct: readProductPage(http, shop.meta, PRODUCT_PAGE, now),
       async search(query, { limit, inStockOnly }) {
-        const params = new URLSearchParams({ q: query, ...(inStockOnly ? { stock: "1" } : {}) });
-        let url: URL | null = new URL(`/arama?${params}`, shop.baseUrl);
+        const searchUrl = (q: string) =>
+          new URL(`/arama?${new URLSearchParams({ q, ...(inStockOnly ? { stock: "1" } : {}) })}`, shop.baseUrl);
         const products: RawTsoftProduct[] = [];
         const seen = new Set<string>();
         const warnings: ProviderWarning[] = [];
         let offerCount = 0;
-        while (url) {
+        const readPage = async (url: URL) => {
           const { body } = await http.text(shop.meta.id, url.href, { headers: { accept: "text/html", "accept-language": "tr" } });
           const parsed = parseItems(shop.meta.id, "search result product", RawTsoftProduct, extractProducts(shop.meta.id, body));
           warnings.push(...parsed.warnings);
-          const size = seen.size;
-          for (const product of parsed.items) {
-            if (seen.has(product.id)) continue;
-            seen.add(product.id);
-            products.push(product);
-            if (!unpricedInStock(product)) offerCount++;
+          return { body, items: parsed.items };
+        };
+        const add = (product: RawTsoftProduct) => {
+          if (seen.has(product.id)) return;
+          seen.add(product.id);
+          products.push(product);
+          if (!unpricedInStock(product)) offerCount++;
+        };
+        const priority = shop.priorityQuery?.(query);
+        if (priority) {
+          const matches = exactSearchMatch(query);
+          const { items } = await readPage(searchUrl(priority));
+          for (const product of items) {
+            if (matches(product.name, product.code, product.model)) add(product);
           }
-          if (!shop.searchPagination || offerCount >= limit || seen.size === size) break;
-          url = nextSearchPage(shop.meta.id, shop.searchPagination, body, url, seen.size);
+        }
+        // The original search has its own page count, even if its first page overlaps the narrower query.
+        const pageIds = priority ? new Set<string>() : seen;
+        let url: URL | null = searchUrl(query);
+        while (url && offerCount < limit) {
+          const { body, items } = await readPage(url);
+          const size = pageIds.size;
+          for (const product of items) {
+            add(product);
+            pageIds.add(product.id);
+          }
+          if (!shop.searchPagination || offerCount >= limit || pageIds.size === size) break;
+          url = nextSearchPage(shop.meta.id, shop.searchPagination, body, url, pageIds.size);
         }
         // A product in stock the shop has not priced is not for sale; it is left out. When no
         // product in stock has a price, the format changed instead.

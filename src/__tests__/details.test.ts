@@ -5,6 +5,7 @@ import { decodeEntities } from "@/core/html.js";
 import { HttpClient } from "@/core/http.js";
 import { elementMatching, elementsMatching, htmlToText, specsFromText, structuredProduct } from "@/core/product-page.js";
 import { createWooProvider } from "@/platforms/woocommerce/index.js";
+import { createIkasProvider } from "@/platforms/ikas/index.js";
 import { acilkomponentProvider } from "@/providers/acilkomponent/index.js";
 import { devremarktProvider } from "@/providers/devremarkt/index.js";
 import { direncProvider } from "@/providers/direnc/index.js";
@@ -246,8 +247,16 @@ describe("get_product by platform", () => {
     assert.equal(product.extra.model, "3RU1116-0HB0");
   });
 
-  it("ikas: the longest of the theme's text blocks, not the short one before it (Samm)", async () => {
-    const { product } = await read(sammProvider, "samm--pi500.html", "https://market.samm.com/raspberry-pi-500");
+  it("T-Soft: Samm Market lists the stock code in the graph and the description in its features tab", async () => {
+    const { product } = await read(sammProvider, "samm--pi5.html", "https://market.samm.com/raspberry-pi-5-8-gb");
+    assert.equal(product.sku, "MP02570");
+    assert.equal(product.name, "Raspberry Pi 5 - 8 GB");
+    assert.match(product.description!, /Arm Cortex-A76/);
+  });
+
+  it("ikas: the longest of the theme's text blocks, not the short one before it (former Samm storefront)", async () => {
+    const oldShop = createIkasProvider({ meta: sammProvider.meta, baseUrl: sammProvider.meta.homepage });
+    const { product } = await read(oldShop, "samm--pi500.html", "https://market.samm.com/raspberry-pi-500");
     assert.equal(product.manufacturer, "Raspberry Pi");
     assert.notEqual(product.description, "SC1230");
     assert.match(product.description!, /286mm x 122mm x 23mm/);
