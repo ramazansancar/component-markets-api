@@ -14,6 +14,7 @@ Every result page is read, newest first, by following the pager's link to the ne
 - A discount keeps the price before it in `extra.listPrice`.
 - Some products are priced per unit other than a piece (nickel strip per kilogram): the unit is in `extra.salesUnit`.
 - A card's cart button says whether it is in stock: `stock: 0` when it is disabled. No count.
+- Cards labelled “Yakında” (coming soon) with a disabled coming-soon button have no purchasable price. The adapter returns an empty `priceBreaks` and keeps the label in `extra.stockText`. Two [18650 search](https://www.pilpaketi.com/arama?k=18650) examples, a [power bank enclosure](https://www.pilpaketi.com/2-pil-hazneli-powerbank-kutusu-ve-devresi) and [nickel strip](https://www.pilpaketi.com/nikel-serit-18650-5p-braketli-0.20-mm-kalinlik), showed the same label despite structured prices of zero and an in-stock flag. Checked 2026-12-28.
 - `get_product` reads the product page: the first tab's description, and the page's schema.org data.
 
 ## Shipping

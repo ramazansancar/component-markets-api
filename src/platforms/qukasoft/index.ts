@@ -61,6 +61,23 @@ const ownTemplateCard = (card: string) => {
   };
 };
 
+/** Akımla's theme puts availability in a label and uses separate elements for both prices. */
+const nvCard = (card: string) => {
+  const title = /<h3 class="nv-card-title">\s*<a\b[^>]*\bhref="(https?:[^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(card);
+  const price = /<span class="nv-price-now(?:\s[^"]*)?">([\s\S]*?)<\/span>/.exec(card)?.[1];
+  const list = /<s class="nv-price-old">([\s\S]*?)<\/s>/.exec(card)?.[1];
+  const status = /<span class="nv-stock [^"]+">([\s\S]*?)<\/span>/.exec(card)?.[1]?.trim();
+  return {
+    id: /\bdata-product-card="(\d+)"/.exec(card)?.[1] ?? null,
+    name: title ? textOf(title[2]!) : null,
+    url: title ? decodeEntities(title[1]!) : null,
+    price: price === undefined ? null : textOf(price),
+    listPrice: list === undefined ? null : textOf(list),
+    inStock: status === "Stokta" ? true : status === "Stokta yok" ? false : null,
+    unit: null,
+  };
+};
+
 /**
  * The pager's link to the page after `page`, or null on the last page. The
  * page a link leads to is the last sayfa= or pageing= in its address: Akımla
@@ -88,6 +105,7 @@ export const extractCards = (provider: string, html: string): unknown[] => {
   }
   return starts.map((start, index) => {
     const card = html.slice(start.index, starts[index + 1]?.index ?? start.index + 6000);
+    if (start[1] === "nv-card") return nvCard(card.split("</article>")[0]!);
     // Its style sheet follows each card and names classes of its own (old-price, add-btn:disabled).
     if (start[1] === "product-card") return ownTemplateCard(card.split(/<style\b/)[0]!);
     const link = /<a\b[^>]*\bhref="(https?:[^"]+)"[^>]*\bclass="c-p-i-link"[^>]*\btitle="([^"]*)"/.exec(card);
@@ -96,11 +114,13 @@ export const extractCards = (provider: string, html: string): unknown[] => {
     const soldOut = button ? /\bdisabled\b/.test(button[1]!) || /\sdisabled(?=[\s>=])/.test(button[0].replace(/"[^"]*"/g, '""')) : false;
     const sale = /<[a-z]+ class="sale-price[^"]*">([\s\S]*?)<\/[a-z]+>/.exec(card)?.[1];
     const list = /<[a-z]+ class="list-price[^"]*">([\s\S]*?)<\/[a-z]+>/.exec(card)?.[1];
+    const price = sale === undefined ? null : textOf(sale);
+    const comingSoon = soldOut && price === "Yakında" && /\bpp-price-soon\b/.test(card) && /\bpp-soon-btn\b/.test(button?.[1] ?? "");
     return {
       id: /\baddCart\((\d+)/.exec(card)?.[1] ?? /\bdata-favourite-product-id="(\d+)"/.exec(card)?.[1] ?? null,
       name: link ? decodeEntities(link[2]!).replace(/\s+/g, " ").trim() : null,
       url: link ? decodeEntities(link[1]!) : null,
-      price: sale === undefined ? null : textOf(sale),
+      price: comingSoon ? { comingSoon: true } : price,
       listPrice: list === undefined ? null : textOf(list),
       inStock: button ? !soldOut : null,
       unit: unitOf(card),
@@ -120,7 +140,7 @@ export const toQukasoftOffer = (shop: QukasoftShop, card: RawQukasoftCard, fetch
     moq: null,
     orderMultiple: null,
     packaging: null,
-    priceBreaks: card.price > 0 ? [priceBreak(1, card.price, "TRY", shop.meta.priceBasis, vat)] : [],
+    priceBreaks: card.price != null && card.price > 0 ? [priceBreak(1, card.price, "TRY", shop.meta.priceBasis, vat)] : [],
     vat,
     leadTimeDays: null,
     lifecycle: null,
@@ -131,7 +151,8 @@ export const toQukasoftOffer = (shop: QukasoftShop, card: RawQukasoftCard, fetch
     extra: {
       ...(card.id ? { productId: card.id } : {}),
       ...(card.inStock === null ? {} : { inStock: card.inStock }),
-      ...(card.listPrice && card.listPrice > card.price ? { listPrice: card.listPrice } : {}),
+      ...(card.price === null ? { stockText: "Yakında" } : {}),
+      ...(card.listPrice && card.price != null && card.listPrice > card.price ? { listPrice: card.listPrice } : {}),
       // The price is per this unit (a kilogram of nickel strip), not per piece.
       ...(card.unit ? { salesUnit: card.unit } : {}),
     },

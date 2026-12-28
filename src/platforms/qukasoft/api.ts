@@ -37,7 +37,7 @@ import { z } from "zod";
  */
 
 /** Match the card class as a whole token, including shops with additional theme classes. */
-export const CARD_START = /<div\b[^>]*\sclass="(?:[^"]*\s)?(card-product|product-card)(?=\s|")[^"]*"[^>]*>/g;
+export const CARD_START = /<(?:div|article)\b[^>]*\sclass="(?:[^"]*\s)?(card-product|product-card|nv-card)(?=\s|")[^"]*"[^>]*>/g;
 
 /** In every page's asset addresses, with results or without: a page without it is not this platform's. */
 export const PLATFORM_MARK = "/template/smart";
@@ -54,11 +54,13 @@ const MONEY: Record<NumberFormat, { pattern: RegExp; example: string; group: Reg
   en: { pattern: /^\d{1,3}(?:,\d{3})*(?:\.\d+)?\s*TL$|^\d+(?:\.\d+)?\s*TL$/, example: "1,234.56 TL", group: /,/g, decimal: "." },
 };
 
+const priceExpectation = (format: NumberFormat) => `expected an amount in TL, written like ${MONEY[format].example}`;
+
 const money = (format: NumberFormat) => {
-  const { pattern, example, group, decimal } = MONEY[format];
+  const { pattern, group, decimal } = MONEY[format];
   return z
     .string()
-    .regex(pattern, `expected an amount in TL, written like ${example}`)
+    .regex(pattern, priceExpectation(format))
     .transform((text) =>
       Number(
         text
@@ -75,7 +77,8 @@ export const qukasoftCard = (format: NumberFormat) =>
     id: z.string().nullable(),
     name: z.string().min(1),
     url: z.url(),
-    price: money(format),
+    // Only a recognised, disabled coming-soon card can have no price.
+    price: z.union([money(format), z.object({ comingSoon: z.literal(true) }).transform(() => null)], { error: priceExpectation(format) }),
     listPrice: money(format).nullable(),
     /** null: the card has no cart button, and says nothing about stock. */
     inStock: z.boolean().nullable(),

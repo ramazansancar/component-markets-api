@@ -12,7 +12,7 @@ Every result page is read, newest first, by following the pager's link to the ne
 
 - Prices are in TL with VAT: the cart states its total with VAT, and it equals the product price (checked by hand, 2026-11-09). The price without VAT is worked out at Turkey's standard rate (`vat.source: "standard-rate"`).
 - A discount keeps the price before it in `extra.listPrice`.
-- A card's cart button says whether it is in stock: `stock: 0` when it is disabled ("Stokta Yok"). No count. Almost every product was out of stock on 2026-11-09, in search results and on product pages alike; checked by hand too (a Wi-Fi adapter was in stock).
+- The current cards use explicit stock labels. “Stokta” means in stock without a count, “Stokta yok” means sold out. Other labels leave availability unknown. Checked on [Arduino](https://www.akimla.com/arama?k=arduino), [motor](https://www.akimla.com/arama?k=motor) and [wireless](https://www.akimla.com/arama?k=kablosuz) results on 2026-12-28.
 - `get_product` reads the product page: the first tab's description, and the page's schema.org data (stock code, barcode, brand).
 
 ## Shipping

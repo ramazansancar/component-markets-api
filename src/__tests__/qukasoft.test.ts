@@ -21,6 +21,47 @@ const shopWith = (module: ProviderModule, html: string) => {
 };
 
 describe("Qukasoft platform", () => {
+  it("reads Akımla's article cards, including discounts and explicit stock labels", async () => {
+    const { provider } = shopWith(akimlaProvider, page("akimla-nv.html"));
+    const { offers, warnings } = await provider.search("motor", { limit: 10 });
+    assert.deepEqual(warnings, []);
+    assert.equal(offers.length, 3);
+    const motor = offers[0]!;
+    assert.equal(motor.description, "MG90S Servo Motor");
+    assert.equal(motor.extra.productId, "9002");
+    assert.equal(motor.extra.inStock, true);
+    assert.equal(motor.url, "https://www.akimla.com/mg90s-servo-motor");
+    assert.equal(motor.priceBreaks[0]?.unitPriceIncVat, 17.6);
+    assert.equal(motor.extra.listPrice, 97.12);
+    const sold = offers.find((o) => o.extra.productId === "9340")!;
+    assert.equal(sold.stock, 0);
+    assert.equal(sold.extra.inStock, false);
+    assert.equal(sold.priceBreaks[0]?.unitPrice, 209.3);
+    assert.equal(offers.find((o) => o.extra.productId === "11009")!.priceBreaks[0]?.unitPrice, 1904.9);
+  });
+
+  it("marks Pil Paketi's disabled coming-soon cards as unavailable without inventing a price", async () => {
+    const html = page("pilpaketi-soon.html");
+    const { provider } = shopWith(pilpaketiProvider, html);
+    const { offers, warnings } = await provider.search("powerbank", { limit: 5 });
+    assert.deepEqual(warnings, []);
+    const offer = OfferSchema.parse(offers[0]);
+    assert.equal(offer.extra.stockText, "Yakında");
+    assert.equal(offer.extra.productId, "3402");
+    assert.equal(offer.stock, 0);
+    assert.equal(offer.extra.inStock, false);
+    assert.deepEqual(offer.priceBreaks, []);
+    for (const changed of [
+      html.replaceAll(" disabled", ""),
+      html.replaceAll("Yakında", "Fiyat değişti"),
+      html.replace("pp-price-soon", "unknown"),
+    ]) {
+      const invalid = await shopWith(pilpaketiProvider, changed).provider.search("powerbank", { limit: 5 });
+      assert.deepEqual(invalid.offers, []);
+      assert.equal(invalid.warnings[0]?.skipped, 1);
+    }
+  });
+
   it("reads a Maker Fabrika outer card with a theme class and skips its inner container", async () => {
     const { provider } = shopWith(makerfabrikaProvider, page("makerfabrika-search-filament.html"));
     const { offers, warnings } = await provider.search("filament", { limit: 10 });
