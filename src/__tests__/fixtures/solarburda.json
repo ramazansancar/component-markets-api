@@ -1,0 +1,74 @@
+{
+  "products": [
+    {
+      "id": "sv-sol-mppt-320d-15",
+      "active": true,
+      "published": true,
+      "name": "Solinved 20A Mppt Şarj Kontrol Cihazı",
+      "code": "sv_SOL-MPPT-320D",
+      "brand": "Solinved",
+      "description": "Solinved 20A Mppt Şarj Kontrol Cihazı",
+      "short": "Solinved 20A Mppt Şarj Kontrol Cihazı",
+      "specs": [],
+      "stock": "available",
+      "stockLabel": "Stokta",
+      "vatRate": 20,
+      "priceHidden": true
+    },
+    {
+      "id": "sv-sol-mpk60-53",
+      "active": true,
+      "published": true,
+      "name": "Solinved 60A Mppt Şarj Kontrol Cihazı 12V 24V 48V",
+      "code": "sv_SOL-MPK60",
+      "brand": "Solinved",
+      "description": "Solinved 60A Mppt Şarj Kontrol Cihazı 12V 24V 48V",
+      "short": "Solinved 60A Mppt Şarj Kontrol Cihazı 12V 24V 48V",
+      "specs": [],
+      "stock": "inquiry",
+      "stockLabel": "Stok için bilgi alın",
+      "vatRate": 20,
+      "priceHidden": true
+    },
+    {
+      "id": "e44yl733dj-15478-340",
+      "active": true,
+      "published": true,
+      "name": "40mm",
+      "code": "E44YL733DJ_15478",
+      "brand": "SOLARBURDA",
+      "description": "",
+      "short": "",
+      "specs": {
+        "Panel Kalınlığı": "40mm"
+      },
+      "stock": "inquiry",
+      "stockLabel": "Stok için bilgi alın",
+      "vatRate": 20,
+      "priceHidden": false,
+      "price": 8.5,
+      "sourcePriceEntry": 8.5,
+      "sourceCurrency": "TRY",
+      "sourcePriceVatMode": "included"
+    },
+    {
+      "id": "ts-m364-12w-541",
+      "active": true,
+      "published": true,
+      "name": "12W 12V Monokristal Güneş Paneli TS-M364-12W",
+      "code": "TS-M364-12W",
+      "brand": "TEKNİK SOLAR",
+      "description": "<h3>Teknik Solar TSM 12W 12V Monokristal Güneş Paneli 255 x 355 x 20 mm</h3>",
+      "short": "",
+      "specs": [],
+      "stock": "available",
+      "stockLabel": "Stokta",
+      "vatRate": 20,
+      "priceHidden": false,
+      "price": 1360.9,
+      "sourcePriceEntry": 22,
+      "sourceCurrency": "USD",
+      "sourcePriceVatMode": "excluded"
+    }
+  ]
+}

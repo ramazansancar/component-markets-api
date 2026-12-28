@@ -1,17 +1,19 @@
-# Solarburda
+# SolarBurda
 
-Turkish solar energy shop: panels, inverters, batteries, MPPT charge controllers and off-grid packages, <https://www.solarburda.com>. Id: `solarburda`. Runs on IdeaSoft, read through the [IdeaSoft platform adapter](../../src/platforms/ideasoft/api.ts).
+[SolarBurda](https://solarburda.com.tr/) sells solar panels, inverters, batteries, MPPT charge controllers and off-grid kits in Turkey. The provider id is `solarburda`.
 
 ## Access
 
-No API. A search reads the search box's suggestion list, `/catalog/search?q=<query>` (JSON, up to ten products with their stock), then the product pages of the best matching ones, which declare the product's prices for the shop's own scripts (`pageParams`). `robots.txt` (the IdeaSoft template) disallows only account, cart and checkout pages. Up to five product pages are read per search, spaced at least 1 s apart and sent with this project's User-Agent. Checked 2026-11-08.
+The shop moved from IdeaSoft to its own storefront. It loads a [public JSON catalogue](https://solarburda.com.tr/api/index.php?action=public) without credentials. The adapter searches published, active products by name, stock code and brand. Exact codes and names come first. Product details come from the same catalogue and include the description and specifications where available.
+
+The site's [robots.txt](https://solarburda.com.tr/robots.txt) disallows indexing the whole site. The adapter reads only the public catalogue with the project User-Agent. It shares concurrent requests, spaces reads at least 1.5 seconds apart and caches the catalogue for five minutes. Checked 2026-12-28.
 
 ## Prices and stock
 
-- One price per product, no quantity breaks, in TRY. `unitPriceExVat` is `priceWithCurrency - discountWithCurrency`, `unitPriceIncVat` is `salePrice` (what the page shows), `vat.rate` is the shop's own rate (`source: "provider"`). The adapter checks that the three agree. A discounted product carries its price before the discount in `extra.listPriceWithVat`.
-- Stock is the shop's count from the suggestion list.
-- No manufacturer part numbers: `mpn` is `null`; search by product name.
+- The main price on a [product page](https://solarburda.com.tr/urun/12w-12v-monokristal-gunes-paneli-ts-m364-12w-ts-m364-12w-541) is in TRY with VAT. The shop supplies the VAT rate. When the shop also shows a foreign-currency price, `otherCurrencyPrices` preserves its amount, currency and VAT basis. The adapter performs no currency conversion.
+- “Fiyat için bilgi alın” means the shop asks customers to contact it for a quote. These products have `extra.priceOnRequest: true` and no price breaks.
+- The storefront shows availability labels. “Stokta” sets `extra.inStock: true`, “Stokta yok” sets `stock: 0`, and “Stok için bilgi alın” leaves availability unknown. The label is in `extra.stockText`. The shop does not publish a reliable count on its product pages.
 
 ## Shipping
 
-Ships from Turkey within Turkey. Deliveries abroad: not known.
+Domestic delivery in Turkey. The current storefront's free-shipping threshold is unverified.

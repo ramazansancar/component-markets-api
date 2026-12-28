@@ -23,5 +23,6 @@
 - Akımla reads stock and discounts from its current cards. Pil Paketi returns coming-soon products without a price.
 - SolarAVM keeps exact technical terms found in product descriptions, including MPPT.
 - Tunç Enerji reads its new Cube Entegre catalogue and product pages.
+- SolarBurda uses its new public catalogue for search and product details. `unitPrice` now includes VAT in TRY. The shop's original foreign-currency price retains its own VAT basis. Products sold by quote have no price breaks. Stock inquiries leave availability unknown.
 - Özdisan searches follow exact product redirects.
 - Search results recognize PlatinMarket price-on-request cards. A timeout while reading a shop’s response is reported as a provider error.

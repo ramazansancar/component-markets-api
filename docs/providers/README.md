@@ -99,7 +99,7 @@ Run `pnpm providers:docs` to refresh the table from the provider registry. Acces
 | `sineparelektronik` | [Sinepar Elektronik](https://www.sineparelektronik.com) | Maker shop | Own software | TR (TRY) | Search page | Not shown | `search`, `details` | None | [Guide](sineparelektronik.md) |
 | `solarakumarket` | [Solar Akü Market](https://solarakumarket.com) | Distributor | WooCommerce | TR (TRY) | Store API | Count, or in stock | `search`, `details` | None | [Guide](solarakumarket.md) |
 | `solaravm` | [SolarAVM](https://solaravm.com) | Distributor | nopCommerce | TR (TRY) | Instant search API | Not shown | `search`, `details` | None | [Guide](solaravm.md) |
-| `solarburda` | [Solarburda](https://www.solarburda.com) | Distributor | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](solarburda.md) |
+| `solarburda` | [SolarBurda](https://solarburda.com.tr) | Distributor | Own software | TR (TRY) | Public JSON catalogue | Availability or inquiry | `search`, `details` | None | [Guide](solarburda.md) |
 | `solardepo` | [Solar Depo](https://www.solardepo.com) | Distributor | Qukasoft | TR (TRY) | Every search page | Not shown | `search`, `details` | None | [Guide](solardepo.md) |
 | `solarenerjipazari` | [Solar Enerji Pazarı](https://www.solarenerjipazari.com) | Distributor | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](solarenerjipazari.md) |
 | `solarfirsat` | [SolarFırsat](https://www.solarfirsat.com) | Distributor | PlatinMarket | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](solarfirsat.md) |
