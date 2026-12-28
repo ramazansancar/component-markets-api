@@ -7,7 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.elektrix.com",
   kind: "distributor",
   access: "scrape",
-  documentation: { access: "Search page", stock: "Count" },
+  documentation: { access: "Search pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.elektrix.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
@@ -18,4 +18,4 @@ export const meta: ProviderMeta = {
   contract: { query: "sensor" },
 };
 
-export const elektrixProvider = createTsoftProvider({ meta, baseUrl: "https://www.elektrix.com" });
+export const elektrixProvider = createTsoftProvider({ meta, baseUrl: "https://www.elektrix.com", searchPagination: "ps" });

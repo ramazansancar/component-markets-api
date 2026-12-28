@@ -6,7 +6,7 @@ Turkish electronic components and maker shop, <https://www.direnc.net>. Id: `dir
 
 No API. The adapter reads the search result page, `/arama?q=<query>`, which `robots.txt` allows, and takes the product data the page embeds for its own analytics (`PRODUCT_DATA.push(...)`). The storefront's JSON service (`/srv/service/`) and `ajax.php` are disallowed in `robots.txt` and are not used. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-08.
 
-Only the first result page is read.
+The adapter uses the storefront's next-page link to request `ps=2` and subsequent pages only when needed to reach the offer limit. Checked 2026-12-28. [Second search page](https://www.direnc.net/arama?q=esp32&ps=2)
 
 ## Prices and stock
 

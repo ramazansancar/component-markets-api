@@ -4,7 +4,9 @@ Turkish electronic components shop, <https://arkotekelektronik.com>. Id: `arkote
 
 ## Access
 
-No API. The adapter reads the search result page, `/arama?q=<query>`, and takes the product data the page embeds (`PRODUCT_DATA.push(...)`). `robots.txt` disallows `ajax.php` for crawlers. Only the first result page is read. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-08.
+No API. The adapter reads the search result page, `/arama?q=<query>`, and takes the product data the page embeds (`PRODUCT_DATA.push(...)`). `robots.txt` disallows `ajax.php` for crawlers. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-08.
+
+The adapter uses the displayed result count to request `ps=2` and subsequent pages only when needed to reach the offer limit. Checked 2026-12-28. [Second search page](https://arkotekelektronik.com/arama?q=led&ps=2)
 
 ## Prices and stock
 

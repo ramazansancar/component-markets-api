@@ -7,7 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://arkotekelektronik.com",
   kind: "distributor",
   access: "scrape",
-  documentation: { access: "Search page", stock: "Count" },
+  documentation: { access: "Search pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://arkotekelektronik.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
@@ -18,4 +18,4 @@ export const meta: ProviderMeta = {
   contract: { query: "arduino" },
 };
 
-export const arkotekelektronikProvider = createTsoftProvider({ meta, baseUrl: "https://arkotekelektronik.com" });
+export const arkotekelektronikProvider = createTsoftProvider({ meta, baseUrl: "https://arkotekelektronik.com", searchPagination: "ps" });

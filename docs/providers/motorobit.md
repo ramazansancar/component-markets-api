@@ -4,7 +4,9 @@ Turkish electronic components, motors and maker shop, <https://www.motorobit.com
 
 ## Access
 
-No API. The adapter reads the search result page, `/arama?q=<query>`, which `robots.txt` allows, and takes the product data the page embeds (`PRODUCT_DATA.push(...)`). `ajax.php` is disallowed in `robots.txt`; the JSON service is not used either. Only the first result page is read. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-08.
+No API. The adapter reads the search result page, `/arama?q=<query>`, which `robots.txt` allows, and takes the product data the page embeds (`PRODUCT_DATA.push(...)`). `ajax.php` is disallowed in `robots.txt`; the JSON service is not used either. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-08.
+
+The adapter uses the displayed result count to request `ps=2` and subsequent pages only when needed to reach the offer limit. Checked 2026-12-28. [Second search page](https://www.motorobit.com/arama?q=arduino&ps=2)
 
 The adapter applies the search limit after prioritizing exact codes, exact titles and titles consisting of the query plus a memory or storage capacity. It then gives priority to titles in [Raspberry Pi Modelleri](https://www.motorobit.com/raspberry-pi-modelleri) that start with the complete multi-word query, such as `raspberry pi pico`. Within each priority, the shop's order is preserved.
 

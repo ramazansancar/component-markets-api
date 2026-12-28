@@ -4,7 +4,9 @@ Turkish online market for electrical supplies, lighting and switchgear, which al
 
 ## Access
 
-No API. The adapter reads the search result page, `/arama?q=<query>`, and takes the product data the page embeds (`PRODUCT_DATA.push(...)`). `robots.txt` allows it; its header asks agents acting for a user to identify themselves truthfully and leave checkout to the buyer. Only the first result page is read. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-09.
+No API. The adapter reads the search result page, `/arama?q=<query>`, and takes the product data the page embeds (`PRODUCT_DATA.push(...)`). `robots.txt` allows it; its header asks agents acting for a user to identify themselves truthfully and leave checkout to the buyer. Requests are spaced at least 1.5 s apart and sent with this project's User-Agent. Checked 2026-11-09.
+
+The adapter uses the storefront's next-page link to request `ps=2` and subsequent pages only when needed to reach the offer limit. Checked 2026-12-28. [Second search page](https://www.elektrix.com/arama?q=kablo&ps=2)
 
 ## Prices and stock
 

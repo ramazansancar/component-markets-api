@@ -71,30 +71,38 @@ export const extractProducts = (provider: string, html: string): unknown[] => {
   });
 };
 
+/** Infinite-scroll themes show a result count instead of a link to the next page. */
+const searchTotal = (html: string): number | null => {
+  const info = htmlToText(elementMatching(html, /^(?:pagination-info-bar|ttl-pro)$/) ?? "");
+  const total =
+    /^Toplam ([\d.]+) ürün bulunmaktadır\.$/.exec(info)?.[1] ??
+    /ile ilgili\s*<span\b[^>]*>([\d.]+)<\/span>\s*ürün bulundu\s*<\/div>\s*<\/div>\s*<input\b[^>]*\bdata-toggle="product-loader"/.exec(
+      html
+    )?.[1];
+  return total ? Number(total.replaceAll(".", "")) : null;
+};
+
 const nextSearchPage = (id: string, pagination: "pg" | "ps", html: string, url: URL, seen: number): URL | null => {
   const page = Number(url.searchParams.get(pagination) ?? 1);
-  if (pagination === "ps") {
-    const info = htmlToText(elementMatching(html, "pagination-info-bar") ?? "");
-    const total = /^Toplam ([\d.]+) ürün bulunmaktadır\.$/.exec(info)?.[1];
-    if (!total || Number(total.replaceAll(".", "")) <= seen) return null;
-    const next = new URL(url);
-    next.searchParams.set("ps", String(page + 1));
-    return next;
-  }
-
-  const link = /<a\b[^>]*\bclass="(?:[^"]*\s)?pagination-next(?=\s|")[^"]*"[^>]*>/i.exec(html)?.[0];
+  const link = /<a\b[^>]*\sclass="(?:(?:[^"]*\s)?pagination-next(?=\s|")[^"]*|next)"[^>]*>/i.exec(html)?.[0];
   const href = decodeEntities(/\bhref="([^"]+)"/.exec(link ?? "")?.[1] ?? "");
-  if (!href) return null;
-  const next = URL.canParse(href, url.href) ? new URL(href, url.href) : null;
-  if (
-    !next ||
-    next.origin !== url.origin ||
-    next.pathname !== url.pathname ||
-    foldBrand(next.searchParams.get("q") ?? "") !== foldBrand(url.searchParams.get("q") ?? "") ||
-    Number(next.searchParams.get("pg")) !== page + 1
-  ) {
-    throw new ProviderSchemaError(id, "search page", ["pagination-next: expected the next page on the same storefront search"]);
+  if (href) {
+    const target = URL.canParse(href, url.href) ? new URL(href, url.href) : null;
+    if (
+      !target ||
+      target.origin !== url.origin ||
+      target.pathname !== url.pathname ||
+      foldBrand(target.searchParams.get("q") ?? "") !== foldBrand(url.searchParams.get("q") ?? "") ||
+      Number(target.searchParams.get(pagination)) !== page + 1
+    ) {
+      throw new ProviderSchemaError(id, "search page", ["pagination-next: expected the next page on the same storefront search"]);
+    }
+  } else if (pagination !== "ps" || (searchTotal(html) ?? 0) <= seen) {
+    return null;
   }
+  // Keep the original query and filters. Older themes repeat q as Arama in the pager.
+  const next = new URL(url);
+  next.searchParams.set(pagination, String(page + 1));
   return next;
 };
 
@@ -176,7 +184,7 @@ export const createTsoftProvider = (shop: TsoftShop): ProviderModule => {
           warnings.push(...parsed.warnings);
           const size = seen.size;
           for (const product of parsed.items) {
-            if (size > 0 && seen.has(product.id)) continue;
+            if (seen.has(product.id)) continue;
             seen.add(product.id);
             products.push(product);
             if (!unpricedInStock(product)) offerCount++;

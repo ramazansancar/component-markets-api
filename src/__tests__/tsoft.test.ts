@@ -5,10 +5,14 @@ import type { ProviderSchemaError } from "@/core/errors.js";
 import { HttpClient } from "@/core/http.js";
 import { decodeJsString } from "@/platforms/tsoft/api.js";
 import { extractProducts } from "@/platforms/tsoft/index.js";
+import { arkotekelektronikProvider } from "@/providers/arkotekelektronik/index.js";
 import { direncProvider } from "@/providers/direnc/index.js";
 import { eKomponentProvider } from "@/providers/e-komponent/index.js";
+import { elektrixProvider } from "@/providers/elektrix/index.js";
+import { gorsuelektronikProvider } from "@/providers/gorsuelektronik/index.js";
 import { motorobitProvider } from "@/providers/motorobit/index.js";
 import { robo90Provider } from "@/providers/robo90/index.js";
+import { robotikdepoProvider } from "@/providers/robotikdepo/index.js";
 import { robotistanProvider } from "@/providers/robotistan/index.js";
 import { OfferSchema, type ProviderModule } from "@/providers/types.js";
 import { createService } from "@/service/service.js";
@@ -177,6 +181,50 @@ describe("T-Soft platform", () => {
     const first = shopWith(robo90Provider, page("robo90-esp32-1.html"));
     assert.equal((await first.provider.search("esp32", { limit: 1 })).offers.length, 1);
     assert.equal(first.calls.length, 1);
+  });
+
+  it("recognises the search controls of the other T-Soft themes and stops at the last page", async () => {
+    const loader = `<div><div><b>esp32</b> ile ilgili <span class='text-primary font-bold text-sm'>98</span> ürün bulundu</div></div><input type="hidden" data-toggle="product-loader">`;
+    const legacy = '<a class="next" href="/arama?q=esp32&Arama=esp32&pg=2" title="İleri" rel="next">';
+    const link = '<a href="/arama?q=esp32&amp;ps=2" class="focus:outline-none pagination-next" aria-label="Sonraki">';
+    const cases = [
+      [arkotekelektronikProvider, '<div class="col-12 ttl-pro mb-2">Toplam 130 ürün bulunmaktadır.</div>', "ps"],
+      [direncProvider, link, "ps"],
+      [elektrixProvider, link, "ps"],
+      [motorobitProvider, loader, "ps"],
+      [robotikdepoProvider, loader, "ps"],
+      [eKomponentProvider, legacy, "pg"],
+      [gorsuelektronikProvider, legacy, "pg"],
+    ] as const;
+    const first = page("robo90-esp32-1.html").split("<a ")[0]!;
+    for (const [shop, pager, param] of cases) {
+      const { impl, calls } = fakeFetch(
+        () => new Response(first + pager),
+        () => new Response(page("robo90-esp32-2.html"))
+      );
+      const provider = shop.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {} });
+      const answer = await provider.search("esp32", { limit: 5 });
+      assert.deepEqual(answer.warnings, []);
+      assert.equal(answer.offers.length, 2, shop.meta.id);
+      assert.equal(calls.length, 2);
+      assert.equal(calls[1]!.url, `${shop.meta.homepage}/arama?q=esp32&${param}=2`);
+    }
+  });
+
+  it("stops on a repeated page and does not count duplicate products towards the limit", async () => {
+    const html = page("robo90-esp32-1.html");
+    const { provider, calls } = shopWith(robo90Provider, html + html, 2);
+    const answer = await provider.search("esp32", { limit: 2 });
+    assert.equal(answer.offers.length, 1);
+    assert.equal(calls.length, 2);
+  });
+
+  it("rejects next links that switch shops, queries or page numbers", async () => {
+    for (const href of ["https://example.org/arama?q=esp32&pg=2", "/arama?q=led&pg=2", "/arama?q=esp32&pg=4"]) {
+      const { provider, calls } = shopWith(eKomponentProvider, page("robo90-esp32-1.html").replace("/arama?q=esp32&amp;pg=2", href));
+      await assert.rejects(provider.search("esp32", { limit: 5 }), { code: "provider_schema_changed" });
+      assert.equal(calls.length, 1);
+    }
   });
 
   it("calls a page without the product data declaration a format change", async () => {

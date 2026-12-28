@@ -7,7 +7,7 @@ export const meta: ProviderMeta = {
   homepage: "https://robotikdepo.com",
   kind: "maker-shop",
   access: "scrape",
-  documentation: { access: "Search page", stock: "Count" },
+  documentation: { access: "Search pages", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://robotikdepo.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
@@ -18,4 +18,4 @@ export const meta: ProviderMeta = {
   contract: { query: "esp32" },
 };
 
-export const robotikdepoProvider = createTsoftProvider({ meta, baseUrl: "https://robotikdepo.com" });
+export const robotikdepoProvider = createTsoftProvider({ meta, baseUrl: "https://robotikdepo.com", searchPagination: "ps" });

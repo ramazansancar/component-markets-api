@@ -20,7 +20,7 @@ Run `pnpm providers:docs` to refresh the table from the provider registry. Acces
 | `anka-online` | [Anka Online](https://www.anka-online.com) | Distributor | Ticimax | TR (TRY) | Product list API | Count | `search`, `details` | None | [Guide](anka-online.md) |
 | `ankarabataryapil` | [Ankara Batarya Pil](https://ankarabataryapil.com) | Distributor | OpenCart | TR (TRY) | Search page | Not shown | `search`, `details` | None | [Guide](ankarabataryapil.md) |
 | `ankarobot` | [Ankarobot](https://www.ankarobot.com) | Maker shop | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](ankarobot.md) |
-| `arkotekelektronik` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | T-Soft | TR (TRY) | Search page | Count | `search`, `details` | None | [Guide](arkotekelektronik.md) |
+| `arkotekelektronik` | [Arkotek Elektronik](https://arkotekelektronik.com) | Distributor | T-Soft | TR (TRY) | Search pages | Count | `search`, `details` | None | [Guide](arkotekelektronik.md) |
 | `atakale` | [Atakale](https://www.atakale.com) | Distributor | OpenCart | TR (TRY) | Search page | Not shown | `search`, `details` | None | [Guide](atakale.md) |
 | `bbcelektronik` | [BBC Elektronik](https://bbcelektronik.com) | Distributor | AKINSOFT | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](bbcelektronik.md) |
 | `cakirelektronik` | [Çakır Elektronik](https://www.cakirelektronik.com) | Distributor | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](cakirelektronik.md) |
@@ -29,13 +29,13 @@ Run `pnpm providers:docs` to refresh the table from the provider registry. Acces
 | `deneystore` | [Deneystore](https://www.deneystore.com) | Maker shop | PlatinMarket | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](deneystore.md) |
 | `devremarketi` | [Devre Marketi](https://devremarketi.com) | Maker shop | WooCommerce | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](devremarketi.md) |
 | `devremarkt` | [Devremarkt](https://www.devremarkt.com) | Maker shop | Own software | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](devremarkt.md) |
-| `direnc` | [Direnç.net](https://www.direnc.net) | Maker shop | T-Soft | TR (TRY) | Search page | Count, or in stock | `search`, `details` | None | [Guide](direnc.md) |
+| `direnc` | [Direnç.net](https://www.direnc.net) | Maker shop | T-Soft | TR (TRY) | Search pages | Count, or in stock | `search`, `details` | None | [Guide](direnc.md) |
 | `domirobot` | [Domirobot](https://www.domirobot.com) | Maker shop | PlatinMarket | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](domirobot.md) |
-| `e-komponent` | [e-komponent](https://www.e-komponent.com) | Distributor | T-Soft | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](e-komponent.md) |
+| `e-komponent` | [e-komponent](https://www.e-komponent.com) | Distributor | T-Soft | TR (TRY) | Search pages | In stock only | `search`, `details` | None | [Guide](e-komponent.md) |
 | `e2onlinemarket` | [E2 Online Market](https://www.e2onlinemarket.com) | Distributor | Ticimax | TR (TRY) | Product list API | Count | `search`, `details` | None | [Guide](e2onlinemarket.md) |
 | `ekomobilsolar` | [Ekomobil Solar](https://www.ekomobilsolar.com) | Distributor | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](ekomobilsolar.md) |
 | `ekonomiksolar` | [Ekonomik Solar](https://www.ekonomiksolar.com) | Distributor | WooCommerce | TR (TRY) | Store API | Count, or in stock | `search`, `details` | None | [Guide](ekonomiksolar.md) |
-| `elektrix` | [Elektrix](https://www.elektrix.com) | Distributor | T-Soft | TR (TRY) | Search page | Count | `search`, `details` | None | [Guide](elektrix.md) |
+| `elektrix` | [Elektrix](https://www.elektrix.com) | Distributor | T-Soft | TR (TRY) | Search pages | Count | `search`, `details` | None | [Guide](elektrix.md) |
 | `elektrodepo` | [Elektrodepo](https://www.elektrodepo.com) | Maker shop | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](elektrodepo.md) |
 | `elektronikport` | [Elektronikport](https://www.elektronikport.com) | Maker shop | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](elektronikport.md) |
 | `elektrovadi` | [Elektrovadi](https://www.elektrovadi.com) | Maker shop | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](elektrovadi.md) |
@@ -50,7 +50,7 @@ Run `pnpm providers:docs` to refresh the table from the provider registry. Acces
 | `filamentmarketim` | [Filament Marketim](https://www.filamentmarketim.com) | Maker shop | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](filamentmarketim.md) |
 | `gezegensolar` | [Gezegen Solar](https://www.gezegensolar.com) | Distributor | Own software | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](gezegensolar.md) |
 | `globalenerjimarketim` | [Global Enerji Marketim](https://www.globalenerjimarketim.com) | Distributor | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](globalenerjimarketim.md) |
-| `gorsuelektronik` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | T-Soft | TR (TRY) | Search page | Count, or in stock | `search`, `details` | None | [Guide](gorsuelektronik.md) |
+| `gorsuelektronik` | [Görsu Elektronik](https://gorsuelektronik.com) | Maker shop | T-Soft | TR (TRY) | Search pages | Count, or in stock | `search`, `details` | None | [Guide](gorsuelektronik.md) |
 | `grafenmarket` | [Grafen Market](https://grafenmarket.com) | Distributor | WooCommerce | TR (TRY) | Store API | Count, or in stock | `search`, `details` | None | [Guide](grafenmarket.md) |
 | `gunesdukkan` | [Güneş Dükkan](https://www.gunesdukkan.com) | Distributor | OpenCart | TR (TRY) | Search page | Not shown | `search`, `details` | None | [Guide](gunesdukkan.md) |
 | `hatfonelektronik` | [Hatfon Elektronik](https://www.hatfon.com) | Distributor | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](hatfonelektronik.md) |
@@ -69,7 +69,7 @@ Run `pnpm providers:docs` to refresh the table from the provider registry. Acces
 | `milenerjieticaret` | [Mil Enerji](https://www.milenerjieticaret.com) | Distributor | Ticimax | TR (TRY) | Product list API | Count | `search`, `details` | None | [Guide](milenerjieticaret.md) |
 | `mkselektromarket` | [MKS Elektro Market](https://mkselektromarket.com) | Distributor | OpenCart | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](mkselektromarket.md) |
 | `modulelektronik` | [Modül Elektronik](https://www.modulelektronik.com) | Maker shop | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](modulelektronik.md) |
-| `motorobit` | [Motorobit](https://www.motorobit.com) | Maker shop | T-Soft | TR (TRY) | Search page | Count | `search`, `details` | None | [Guide](motorobit.md) |
+| `motorobit` | [Motorobit](https://www.motorobit.com) | Maker shop | T-Soft | TR (TRY) | Search pages | Count | `search`, `details` | None | [Guide](motorobit.md) |
 | `ozdisan` | [Özdisan](https://www.ozdisan.com) | Distributor | Own software | TR (TRY) | Site endpoints | Count | `search`, `byMpn` (planned), `bySku` (planned), `details` | None | [Guide](ozdisan.md) |
 | `pildunyasi` | [Pil Dünyası](https://www.pildunyasi.net) | Distributor | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](pildunyasi.md) |
 | `pilevreni` | [Pil Evreni](https://www.pilevreni.com) | Distributor | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](pilevreni.md) |
@@ -87,7 +87,7 @@ Run `pnpm providers:docs` to refresh the table from the provider registry. Acces
 | `robomil` | [Robomil](https://www.robomil.com.tr) | Maker shop | softtr | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](robomil.md) |
 | `robotdepom` | [RobotDepom](https://www.robotdepom.com) | Maker shop | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](robotdepom.md) |
 | `robotelektronik` | [Robot Elektronik](https://robotelektronik.com) | Maker shop | WooCommerce | TR (TRY) | Store API | Count, or in stock | `search`, `details` | None | [Guide](robotelektronik.md) |
-| `robotikdepo` | [RobotikDepo](https://robotikdepo.com) | Maker shop | T-Soft | TR (TRY) | Search page | Count | `search`, `details` | None | [Guide](robotikdepo.md) |
+| `robotikdepo` | [RobotikDepo](https://robotikdepo.com) | Maker shop | T-Soft | TR (TRY) | Search pages | Count | `search`, `details` | None | [Guide](robotikdepo.md) |
 | `robotikdevre` | [Robotik Devre](https://robotikdevre.com) | Maker shop | WooCommerce | TR (TRY) | Store API | Count, or in stock | `search`, `details` | None | [Guide](robotikdevre.md) |
 | `robotikprogramlama` | [Robotik Programlama](https://www.robotikprogramlama.com) | Maker shop | Own software | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](robotikprogramlama.md) |
 | `robotistan` | [Robotistan](https://www.robotistan.com) | Maker shop | T-Soft | TR (TRY) | Search pages | Count | `search`, `details` | None | [Guide](robotistan.md) |
