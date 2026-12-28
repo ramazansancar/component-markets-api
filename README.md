@@ -184,7 +184,7 @@ To add a provider, copy [src/providers/_template](src/providers/_template/index.
 
 To report a wrong price or a failing shop, or to suggest a shop, open an issue with one of the [issue forms](.github/ISSUE_TEMPLATE).
 
-The live provider contract workflow checks storefront responses each Monday. You can run it manually for the full registry or a single provider ID. Failures and any prefilled provider-change links appear in the run log. [Workflow](.github/workflows/provider-contract.yml)
+The [live provider contract workflow](.github/workflows/provider-contract.yml) checks storefront responses each Monday using Docker on Ubuntu. You can run it manually for the full registry or a single provider ID. The log lists failures, prefilled provider-change links and the number of providers that passed, failed or were skipped.
 
 [Contribution guide](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 

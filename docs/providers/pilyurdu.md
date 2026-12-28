@@ -8,6 +8,8 @@ WooCommerce's public Store API, `GET /wp-json/wc/store/v1/products?search=<query
 
 Only the first result page is read (up to 50 products).
 
+The [GitHub Linux check](https://github.com/ramazansancar/component-markets-api/actions/runs/52302937855) received HTTP 403 on 2026-12-28. The same LiFePO4 search and product details worked locally on both Windows and Linux Docker. The check still fails if the store denies access.
+
 ## Prices and stock
 
 - Prices are in TL with VAT ("KDV Dahil"). The price without VAT is worked out at Turkey's standard rate.

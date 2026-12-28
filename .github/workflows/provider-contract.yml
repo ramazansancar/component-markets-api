@@ -35,6 +35,10 @@ jobs:
         run: |
           args=()
           if [[ -n "$PROVIDER_ID" ]]; then
+            if [[ ! "$PROVIDER_ID" =~ ^[a-zA-Z0-9][a-zA-Z0-9-]*$ ]]; then
+              echo "Invalid provider ID" >&2
+              exit 1
+            fi
             args+=("$PROVIDER_ID")
           fi
           docker run --rm component-markets-api:contract pnpm contract "${args[@]}"

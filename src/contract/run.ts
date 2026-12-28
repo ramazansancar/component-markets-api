@@ -33,11 +33,13 @@ const main = async (): Promise<number> => {
   }
 
   let failed = 0;
+  let skippedCount = 0;
   for (const module of targets) {
     const { id, contract } = module.meta;
     const result = await service.search({ query: contract.query, providers: [id], limit: 5 });
     const skipped = result.skipped.find((entry) => entry.provider === id);
     if (skipped) {
+      skippedCount++;
       console.log(`SKIP ${id}: ${skipped.reason}${skipped.missingEnv ? ` (set ${skipped.missingEnv.join(", ")})` : ""}`);
       continue;
     }
@@ -74,6 +76,7 @@ const main = async (): Promise<number> => {
       console.log(`OK   ${id} "${contract.query}": ${entry.ok ? entry.offers.length : 0} offer(s)${detailsNote}`);
     }
   }
+  console.log(`Contract results: ${targets.length - failed - skippedCount} passed, ${failed} failed, ${skippedCount} skipped.`);
   return failed ? 1 : 0;
 };
 

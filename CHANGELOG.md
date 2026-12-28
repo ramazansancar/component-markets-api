@@ -24,6 +24,7 @@
 - SolarAVM keeps exact technical terms found in product descriptions, including MPPT.
 - Devre Marketi requests TRY consistently and recognizes dollar prices with a trailing currency sign.
 - Faz Nötr reads undiscounted OpenCart prices from the shop's single-price cards.
+- The live contract workflow validates provider IDs and reports passed, failed and skipped counts.
 - Tunç Enerji reads its new Cube Entegre catalogue and product pages.
 - SolarBurda uses its new public catalogue for search and product details. `unitPrice` now includes VAT in TRY. The shop's original foreign-currency price retains its own VAT basis. Products sold by quote have no price breaks. Stock inquiries leave availability unknown.
 - Özdisan searches read the public category tables and use their stock codes to resolve exact product matches. Product details reuse the specifications from the search.
