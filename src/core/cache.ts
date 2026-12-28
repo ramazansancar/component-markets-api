@@ -74,8 +74,7 @@ export class ResponseCache {
 
     const promise = compute()
       .then((value) => {
-        this.store.set(key, { value, expiresAt: Date.now() + this.ttlMs });
-        this.evict();
+        this.set(key, value);
         return value;
       })
       .finally(() => {
@@ -87,6 +86,14 @@ export class ResponseCache {
     this.inFlight.set(key, promise);
 
     return promise;
+  }
+
+  /** Remember an answer that came with a different request, such as details included in a catalogue. */
+  set<T>(key: string, value: T): void {
+    if (!this.enabled) return;
+    this.store.delete(key);
+    this.store.set(key, { value, expiresAt: Date.now() + this.ttlMs });
+    this.evict();
   }
 
   /** Drops expired entries first, then the oldest, until under the ceiling. */

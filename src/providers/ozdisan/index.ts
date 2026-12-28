@@ -1,8 +1,11 @@
+import { ResponseCache } from "@/core/cache.js";
+import { ProviderSchemaError } from "@/core/errors.js";
+import { nextDataOf } from "@/core/html.js";
 import { priceBreak, TR_STANDARD_VAT } from "@/core/vat.js";
 import { readProductPage } from "@/providers/details.js";
 import { parseEnvelope, parseItems } from "@/providers/schema.js";
-import type { Offer, ProviderContext, ProviderMeta, ProviderModule, Vat } from "@/providers/types.js";
-import { type RawCategoryNode, RawCategorySearch, RawListResponse, RawVariant, REDIRECT_VARIANT_URL } from "./api.js";
+import type { Offer, ProductAnswer, ProviderContext, ProviderMeta, ProviderModule, ProviderWarning, Vat } from "@/providers/types.js";
+import { type RawCategoryNode, RawCategoryPage, RawCategorySearch, RawVariant, REDIRECT_VARIANT_URL } from "./api.js";
 
 export const meta: ProviderMeta = {
   id: "ozdisan",
@@ -10,7 +13,7 @@ export const meta: ProviderMeta = {
   homepage: "https://www.ozdisan.com",
   kind: "distributor",
   access: "public-endpoints",
-  documentation: { access: "Site endpoints", stock: "Count" },
+  documentation: { access: "Category search + product tables", stock: "Count" },
   env: [],
   storefronts: [{ country: "TR", currency: "TRY", url: "https://www.ozdisan.com" }],
   shipping: { warehouseCountry: "TR", shipsTo: ["TR"], customsModel: "LOCAL", estimatedDeliveryDays: null },
@@ -24,14 +27,15 @@ export const meta: ProviderMeta = {
 const BASE_URL = "https://www.ozdisan.com";
 const CDN_URL = "https://cdn.ozdisan.com/public";
 
-/** The list endpoint gives no VAT rate; the price-with-VAT view uses Turkey's standard rate. */
+/** The product table gives no VAT rate; the price-with-VAT view uses Turkey's standard rate. */
 const VAT: Vat = { rate: TR_STANDARD_VAT, source: "standard-rate" };
 
-/** Categories searched per query, most matches first. Each one is a request. */
+/** Categories searched per query, most matches first. */
 const MAX_CATEGORIES = 3;
 
 interface Leaf {
   sequenceId: number;
+  slug: string;
   count: number;
   path: string[];
 }
@@ -42,7 +46,9 @@ export const leafCategories = (nodes: readonly RawCategoryNode[], path: string[]
     .flatMap((node): Leaf[] => {
       const here = [...path, node.name];
       if (node.subCategories?.length) return leafCategories(node.subCategories, here);
-      return (node.productCount ?? 0) > 0 ? [{ sequenceId: node.sequenceId, count: node.productCount ?? 0, path: here }] : [];
+      return (node.productCount ?? 0) > 0
+        ? [{ sequenceId: node.sequenceId, slug: node.slug, count: node.productCount ?? 0, path: here }]
+        : [];
     })
     .sort((a, b) => b.count - a.count);
 
@@ -99,78 +105,117 @@ export const toOffer = (raw: RawVariant, category: string[], fetchedAt: string):
   };
 };
 
-/**
- * Özdisan, read through the endpoints its own site uses. A search asks for
- * the categories that hold matches, then lists the matches in the busiest
- * few of them; the list is the only endpoint with prices and stock.
- */
+// The storefront redirects a unique match to its product URL. Find that exact stock code
+// in the public family listing, without returning any of the other variants.
+const familyQueries = (query: string) => {
+  const words = query.trim().split(/\s+/);
+  if (words.length > 1) return [words.slice(0, -1).join(" ")];
+  const model = /^([a-z]{2,})(\d{3,})$/i.exec(query);
+  if (model) return [model[2]!, model[1]!];
+  return [Array.from(query).slice(0, -1).join("")];
+};
+
+const redirectStatuses = [301, 302, 307, 308];
+
 export const ozdisanProvider: ProviderModule = {
   meta,
-  // ozdisan-mcp keeps to two requests at a time; one every half second is gentler still.
-  hostIntervals: { "www.ozdisan.com": 500 },
+  hostIntervals: { "www.ozdisan.com": 1500 },
   create: ({ http, now = () => new Date() }: ProviderContext) => {
-    const post = (path: string, body: unknown) =>
-      http.json(meta.id, `${BASE_URL}${path}`, {
-        method: "POST",
-        headers: { "content-type": "application/json", "accept-language": "tr" },
-        body: JSON.stringify(body),
-        // Reads, though sent as POST: safe to retry.
-        retries: 2,
+    const details = new ResponseCache(15 * 60_000, 500);
+    const readPage = readProductPage(http, meta, { description: [] }, now);
+
+    const listing = async (slug: string, search: string, pageSize: number) => {
+      const url = new URL(`/ps/${encodeURIComponent(slug)}`, BASE_URL);
+      if (search) url.searchParams.set("s", search);
+      url.searchParams.set("pageSize", String(pageSize));
+      const response = await http.request(meta.id, url.href, {
+        headers: { accept: "text/html", "accept-language": "tr" },
+        redirect: "manual",
+        okStatuses: redirectStatuses,
       });
+      if (redirectStatuses.includes(response.status)) {
+        await response.body?.cancel();
+        const location = response.headers.get("location") ?? "";
+        const product = URL.canParse(location, BASE_URL) ? new URL(location, BASE_URL) : null;
+        const match =
+          product?.origin === BASE_URL && product.pathname.startsWith("/p/") ? REDIRECT_VARIANT_URL.exec(product.pathname.slice(3)) : null;
+        if (!match || match[1] !== slug)
+          throw new ProviderSchemaError(meta.id, "category redirect", ["expected a product in the selected category"]);
+        return { sku: match[2]!, list: null };
+      }
+      const page = parseEnvelope(
+        meta.id,
+        "product list response",
+        RawCategoryPage,
+        nextDataOf(await http.readText(meta.id, url.href, response))
+      );
+      const props = page.props.pageProps;
+      if (props.search.trim().toLowerCase() !== search.trim().toLowerCase()) {
+        throw new ProviderSchemaError(meta.id, "product list response", ["search: expected the requested filter"]);
+      }
+      return { sku: null, list: props.pageData };
+    };
 
     return {
       meta,
-      // The product page's schema.org data holds the parametric table; there is no description element to read.
-      getProduct: readProductPage(http, meta, { description: [] }, now),
+      getProduct: (url) => details.resolve(url, () => readPage(url)),
       async search(query, { limit }) {
-        const tree = parseEnvelope(
-          meta.id,
-          "category search response",
-          RawCategorySearch,
-          await post("/api/categories/categories", { filters: { search: query } })
-        );
-
-        // A search naming one product exactly is answered with that product's address instead of a tree.
+        const data = await http.json(meta.id, `${BASE_URL}/api/categories/categories`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "accept-language": "tr" },
+          body: JSON.stringify({ filters: { search: query } }),
+          retries: 2,
+        });
+        const tree = parseEnvelope(meta.id, "category search response", RawCategorySearch, data);
         const redirect = tree.redirectVariantUrl ? REDIRECT_VARIANT_URL.exec(tree.redirectVariantUrl) : null;
-        const leaves: Leaf[] = redirect
-          ? [{ sequenceId: Number(redirect[1]), count: 1, path: [] }]
-          : leafCategories(tree.categories).slice(0, MAX_CATEGORIES);
-
-        const raw: { item: unknown; category: string[] }[] = [];
-        for (const leaf of leaves) {
-          if (raw.length >= limit) break;
-          const list = parseEnvelope(
-            meta.id,
-            "product list response",
-            RawListResponse,
-            await post("/api/ps", {
-              type: "GetListData",
-              catSequenceId: String(leaf.sequenceId),
-              pagination: { currentPage: 1, pageSize: limit - raw.length },
-              sort: {},
-              currencyCode: "TRY",
-              search: query,
-            })
-          );
-          const path = leaf.path.length > 0 ? leaf.path : list.categoryTree ? [list.categoryTree.name] : [];
-          for (const item of list.variantList.data) raw.push({ item, category: path });
-        }
-
-        const { items, warnings } = parseItems(
-          meta.id,
-          "product list item",
-          RawVariant,
-          raw.map((entry) => entry.item)
-        );
-        // parseItems keeps order but drops failures, so match categories back by product code.
-        const categoryOf = new Map(raw.map((entry) => [(entry.item as { erpRefId?: unknown })?.erpRefId, entry.category] as const));
-        const fetchedAt = now().toISOString();
-        // A product listed under two matching categories is one offer.
+        const leaves = redirect ? [{ slug: redirect[1]!, path: [] }] : leafCategories(tree.categories).slice(0, MAX_CATEGORIES);
         const offers = new Map<string, Offer>();
-        for (const item of items) {
-          if (!offers.has(item.erpRefId)) offers.set(item.erpRefId, toOffer(item, categoryOf.get(item.erpRefId) ?? [], fetchedAt));
+        const warnings: ProviderWarning[] = [];
+        for (const leaf of leaves) {
+          if (offers.size >= limit) break;
+          const result = redirect ? { sku: redirect[2]!, list: null } : await listing(leaf.slug, query, limit - offers.size);
+          let list = result.list;
+          if (result.sku) {
+            for (const family of familyQueries(query)) {
+              list = (await listing(leaf.slug, family, 50)).list;
+              if (list?.variantList.data.some((item) => (item as { erpRefId?: unknown })?.erpRefId === result.sku)) break;
+            }
+          }
+          if (!list) continue;
+          const path = leaf.path.length > 0 ? leaf.path : list.categoryTree ? [list.categoryTree.name] : [];
+          const parsed = parseItems(meta.id, "product list item", RawVariant, list.variantList.data);
+          warnings.push(...parsed.warnings);
+          const labels = new Map(list.tableProperties?.map((p) => [p.propertyId, p.name]));
+          const fetchedAt = now().toISOString();
+          for (const item of parsed.items) {
+            if (result.sku && item.erpRefId !== result.sku) continue;
+            if (offers.has(item.erpRefId)) continue;
+            const offer = toOffer(item, path, fetchedAt);
+            offers.set(item.erpRefId, offer);
+            const specs = (item.properties ?? [])
+              .map((p) => ({ name: (labels.get(p.id) ?? p.key).trim(), value: p.value.trim() }))
+              .filter(({ name, value }) => name && value && value !== "-" && value !== "N/A");
+            details.set<ProductAnswer>(offer.url, {
+              product: {
+                provider: meta.id,
+                url: offer.url,
+                name: offer.mpn,
+                description: offer.description,
+                specs,
+                sku: offer.sku,
+                mpn: offer.mpn,
+                manufacturer: offer.manufacturer,
+                datasheetUrl: offer.datasheetUrl,
+                priceBreaks: offer.priceBreaks,
+                extra: {},
+                fetchedAt,
+              },
+              warnings: [],
+            });
+            if (offers.size >= limit) break;
+          }
         }
-        return { offers: [...offers.values()].slice(0, limit), warnings };
+        return { offers: [...offers.values()], warnings };
       },
     };
   },

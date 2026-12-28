@@ -1,3 +1,14 @@
+/** Next.js pages expose the data used to render the page in this script. */
+export const nextDataOf = (html: string): unknown => {
+  const match = /<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html);
+  if (!match) return null;
+  try {
+    return JSON.parse(match[1]!) as unknown;
+  } catch {
+    return match[1];
+  }
+};
+
 /** Named entities shops actually send in product names; anything else numeric is handled below. */
 const NAMED: Record<string, string> = {
   amp: "&",

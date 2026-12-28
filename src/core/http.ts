@@ -162,7 +162,7 @@ export class HttpClient {
       ...options,
       headers: { accept: "application/json", ...options.headers },
     });
-    const text = await this.readBody(provider, options, url, () => response.text());
+    const text = await this.readText(provider, url, response, options);
     try {
       return JSON.parse(text) as T;
     } catch {
@@ -172,6 +172,11 @@ export class HttpClient {
         response.status
       );
     }
+  }
+
+  /** Read UTF-8 after inspecting a response's status and headers, keeping the usual timeout errors. */
+  readText(provider: string, url: string, response: Response, options: RequestOptions = {}): Promise<string> {
+    return this.readBody(provider, options, url, () => response.text());
   }
 
   /**

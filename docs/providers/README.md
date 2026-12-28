@@ -70,7 +70,7 @@ Run `pnpm providers:docs` to refresh the table from the provider registry. Acces
 | `mkselektromarket` | [MKS Elektro Market](https://mkselektromarket.com) | Distributor | OpenCart | TR (TRY) | Search page | In stock only | `search`, `details` | None | [Guide](mkselektromarket.md) |
 | `modulelektronik` | [Modül Elektronik](https://www.modulelektronik.com) | Maker shop | IdeaSoft | TR (TRY) | Suggestions + product pages | Count | `search`, `details` | None | [Guide](modulelektronik.md) |
 | `motorobit` | [Motorobit](https://www.motorobit.com) | Maker shop | T-Soft | TR (TRY) | Search pages | Count | `search`, `details` | None | [Guide](motorobit.md) |
-| `ozdisan` | [Özdisan](https://www.ozdisan.com) | Distributor | Own software | TR (TRY) | Site endpoints | Count | `search`, `byMpn` (planned), `bySku` (planned), `details` | None | [Guide](ozdisan.md) |
+| `ozdisan` | [Özdisan](https://www.ozdisan.com) | Distributor | Own software | TR (TRY) | Category search + product tables | Count | `search`, `byMpn` (planned), `bySku` (planned), `details` | None | [Guide](ozdisan.md) |
 | `pildunyasi` | [Pil Dünyası](https://www.pildunyasi.net) | Distributor | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](pildunyasi.md) |
 | `pilevreni` | [Pil Evreni](https://www.pilevreni.com) | Distributor | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](pilevreni.md) |
 | `pilpaketi` | [Pil Paketi](https://www.pilpaketi.com) | Distributor | Qukasoft | TR (TRY) | Every search page | In stock only | `search`, `details` | None | [Guide](pilpaketi.md) |

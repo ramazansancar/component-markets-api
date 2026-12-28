@@ -8,15 +8,15 @@ import { z } from "zod";
  *
  *   POST /api/categories/categories  { filters: { search } }
  *        the category tree narrowed to the search, with product counts
- *   POST /api/ps  { type: "GetListData", catSequenceId, search, pagination, currencyCode }
- *        products in one category, with price breaks and stock;
- *        catSequenceId is required ("catSequenceId is required" otherwise)
+ *   GET /ps/<category slug>?s=<query>&pageSize=<limit>
+ *        the public category page's product table, checked 2026-12-28
  *
  * Only the fields the adapter reads are described.
  */
 
 export interface RawCategoryNode {
   sequenceId: number;
+  slug: string;
   name: string;
   productCount?: number | null;
   subCategories?: RawCategoryNode[] | null;
@@ -25,6 +25,7 @@ export interface RawCategoryNode {
 export const RawCategoryNode: z.ZodType<RawCategoryNode> = z.lazy(() =>
   z.looseObject({
     sequenceId: z.number().int(),
+    slug: z.string().regex(/^[^/?#\\\s]+-\d+$/),
     name: z.string(),
     productCount: z.number().int().nullish(),
     subCategories: z.array(RawCategoryNode).nullish(),
@@ -35,7 +36,7 @@ export const RawCategoryNode: z.ZodType<RawCategoryNode> = z.lazy(() =>
  * "<category slug>-<catSequenceId>/<product slug>-<erpRefId>", as in
  * "tek-kart-bilgisayarlar-866/raspberry-raspberry-pi-5-8gb-1199995".
  */
-export const REDIRECT_VARIANT_URL = /^[^/?]+-(\d+)\/[^/?]+-([^/?-]+)(?:\?.*)?$/;
+export const REDIRECT_VARIANT_URL = /^([^/?#\\\s]+-\d+)\/[^/?#\\]+-([^/?#\\-]+)(?:\?.*)?$/;
 
 /**
  * When a search names one product exactly ("raspberry pi 5 8gb", checked
@@ -60,8 +61,14 @@ export const RawListResponse = z.looseObject({
     // Each variant is parsed on its own with RawVariant.
     data: z.array(z.unknown()),
   }),
-  /** The category listed; its name stands in for the path the category search would give. */
+  tableProperties: z.array(z.looseObject({ propertyId: z.string(), name: z.string().min(1) })).nullish(),
   categoryTree: z.looseObject({ name: z.string() }).nullish(),
+});
+
+export const RawCategoryPage = z.looseObject({
+  props: z.looseObject({
+    pageProps: z.looseObject({ search: z.string(), pageData: RawListResponse }),
+  }),
 });
 
 export const RawPrice = z.looseObject({
@@ -92,6 +99,7 @@ export const RawVariant = z
     }),
     manufacturer: z.looseObject({ name: z.string() }).nullish(),
     medias: z.looseObject({ pdfPath: z.string().nullish() }).nullish(),
+    properties: z.array(z.looseObject({ id: z.string(), key: z.string(), value: z.string() })).nullish(),
     /** Left out of the response when availability.isShowPrice is false (seen 2026-11-08 on out-of-stock items). */
     prices: z.array(RawPrice).nullish(),
   })

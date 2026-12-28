@@ -120,14 +120,3 @@ export const RawIkasProduct = z.looseObject({
   variants: z.array(RawVariant).min(1),
 });
 export type RawIkasProduct = z.infer<typeof RawIkasProduct>;
-
-/** The JSON inside `<script id="__NEXT_DATA__">`, or null when the page has none. */
-export const nextDataOf = (html: string): unknown => {
-  const match = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html);
-  if (!match) return null;
-  try {
-    return JSON.parse(match[1]!) as unknown;
-  } catch {
-    return match[1];
-  }
-};

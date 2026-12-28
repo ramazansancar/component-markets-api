@@ -128,6 +128,16 @@ describe("HttpClient", () => {
 });
 
 describe("ResponseCache", () => {
+  it("refreshes a preloaded entry and evicts the least recently used one", async () => {
+    const cache = new ResponseCache(60_000, 2);
+    cache.set("a", 1);
+    cache.set("b", 2);
+    cache.set("a", 3);
+    cache.set("c", 4);
+    assert.equal(await cache.resolve("a", async () => 0), 3);
+    assert.equal(await cache.resolve("b", async () => 0), 0);
+  });
+
   it("shares one in-flight fetch between parallel callers", async () => {
     const cache = new ResponseCache(60_000);
     let runs = 0;

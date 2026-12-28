@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import type { ProviderSchemaError } from "@/core/errors.js";
 import { HttpClient } from "@/core/http.js";
 import { datasheetUrl, leafCategories, ozdisanProvider } from "@/providers/ozdisan/index.js";
-import { OfferSchema } from "@/providers/types.js";
+import { OfferSchema, ProductDetailsSchema } from "@/providers/types.js";
 import { fakeFetch, fixture, noSleep } from "./helpers.js";
 
 const NOW = () => new Date("2026-11-08T10:00:00.000Z");
@@ -12,9 +13,17 @@ const list = fixture("ozdisan/list-211-ne555.json") as { variantList: { data: Re
 const emptyList = { variantList: { totalCount: 0, data: [] } };
 
 const providerWith = (...bodies: unknown[]) => {
-  const { impl, calls } = fakeFetch(...bodies.map((body) => () => Response.json(body)));
+  const { impl, calls } = fakeFetch(
+    ...bodies.map((body, index) => (url: string) => {
+      if (body instanceof Response) return body;
+      if (index === 0) return Response.json(body);
+      if (typeof body === "string") return new Response(body);
+      const search = new URL(url).searchParams.get("s") ?? "";
+      return new Response(`<script id="__NEXT_DATA__">${JSON.stringify({ props: { pageProps: { search, pageData: body } } })}</script>`);
+    })
+  );
   const provider = ozdisanProvider.create({ http: new HttpClient({ fetch: impl, sleep: noSleep }), credentials: {}, now: NOW });
-  const sent = () => calls.map((call) => ({ url: call.url, body: JSON.parse(String(call.init.body)) }));
+  const sent = () => calls.map((call) => ({ url: call.url, body: call.init.body && JSON.parse(String(call.init.body)) }));
   return { provider, sent };
 };
 
@@ -26,11 +35,7 @@ describe("ozdisan", () => {
     const [tree, products] = sent();
     assert.equal(tree!.url, "https://www.ozdisan.com/api/categories/categories");
     assert.deepEqual(tree!.body, { filters: { search: "NE555" } });
-    assert.equal(products!.url, "https://www.ozdisan.com/api/ps");
-    assert.equal(products!.body.type, "GetListData");
-    assert.equal(products!.body.catSequenceId, "211");
-    assert.equal(products!.body.search, "NE555");
-    assert.equal(products!.body.pagination.pageSize, 3);
+    assert.equal(products!.url, "https://www.ozdisan.com/ps/programlanabilir-zamanlayici-ve-osilator-entegreleri-211?s=NE555&pageSize=3");
     assert.equal(sent().length, 2, "stops once it has enough");
 
     assert.deepEqual(answer.warnings, []);
@@ -72,7 +77,7 @@ describe("ozdisan", () => {
     assert.deepEqual(
       sent()
         .slice(1)
-        .map((call) => call.body.catSequenceId),
+        .map((call) => new URL(call.url).pathname.split("-").at(-1)),
       ["211", "613", "618"]
     );
     assert.equal(answer.offers.length, 3);
@@ -91,8 +96,7 @@ describe("ozdisan", () => {
 
     assert.deepEqual(answer.warnings, []);
     const [, products] = sent();
-    assert.equal(products!.body.catSequenceId, "866");
-    assert.equal(products!.body.search, "raspberry pi 5 8gb");
+    assert.equal(products!.url, "https://www.ozdisan.com/ps/tek-kart-bilgisayarlar-866?s=raspberry+pi+5&pageSize=50");
     assert.equal(answer.offers.length, 1);
     const [board] = answer.offers;
     OfferSchema.parse(board);
@@ -101,6 +105,48 @@ describe("ozdisan", () => {
     assert.equal(board!.priceBreaks[0]!.unitPriceExVat, 11006.84);
     assert.equal(board!.extra.category, "Tek Kart Bilgisayarlar");
     assert.equal(board!.url, "https://www.ozdisan.com/p/tek-kart-bilgisayarlar-866/raspberry-raspberry-pi-5-8gb-1199995");
+  });
+
+  it("matches only the redirected code and reuses the public product table's technical details", async () => {
+    const html = readFileSync(new URL("./fixtures/ozdisan/page-ch340.html", import.meta.url), "utf8");
+    const { provider, sent } = providerWith(
+      { categories: [], redirectVariantUrl: "arayuz-kontrolor-entegreleri-227/wch-ch340g-469466" },
+      html
+    );
+    const { offers, warnings } = await provider.search("CH340G", { limit: 5 });
+    assert.deepEqual(warnings, []);
+    assert.deepEqual(
+      offers.map((o) => o.sku),
+      ["469466"]
+    );
+    const { product } = await provider.getProduct!(offers[0]!.url);
+    ProductDetailsSchema.parse(product);
+    assert.equal(product.specs.find((s) => s.name === "Kılıf / Kasa")?.value, "SOIC16");
+    assert.deepEqual(product.priceBreaks, offers[0]!.priceBreaks);
+    assert.equal(sent().length, 2);
+  });
+
+  it("keeps only the selected product when the category itself redirects", async () => {
+    const redirect = new Response(null, {
+      status: 301,
+      headers: { location: "/p/programlanabilir-zamanlayici-ve-osilator-entegreleri-211/utc-ne555g-s08-r-502896?catSequenceId=211" },
+    });
+    const { provider } = providerWith(categories, redirect, list);
+    const { offers } = await provider.search("NE555G", { limit: 1 });
+    assert.deepEqual(
+      offers.map((o) => o.sku),
+      ["502896"]
+    );
+  });
+
+  it("rejects a redirect to another site and a listing that ignored the query", async () => {
+    for (const body of [
+      new Response(null, { status: 301, headers: { location: "https://example.org/p/other-1/item-12" } }),
+      '<script id="__NEXT_DATA__">{"props":{"pageProps":{"search":"","pageData":{"variantList":{"totalCount":0,"data":[]}}}}}</script>',
+    ]) {
+      const { provider } = providerWith(categories, body);
+      await assert.rejects(provider.search("NE555", { limit: 5 }), { code: "provider_schema_changed" });
+    }
   });
 
   it("calls a category answer with neither a count nor a product address a format change", async () => {
@@ -171,9 +217,9 @@ describe("ozdisan", () => {
 
   it("orders leaf categories by matches and skips empty ones", () => {
     const leaves = leafCategories([
-      { sequenceId: 1, name: "A", subCategories: [{ sequenceId: 2, name: "B", productCount: 1 }] },
-      { sequenceId: 3, name: "C", productCount: 9 },
-      { sequenceId: 4, name: "D", productCount: 0 },
+      { sequenceId: 1, slug: "slug-1", name: "A", subCategories: [{ sequenceId: 2, slug: "slug-2", name: "B", productCount: 1 }] },
+      { sequenceId: 3, slug: "slug-3", name: "C", productCount: 9 },
+      { sequenceId: 4, slug: "slug-4", name: "D", productCount: 0 },
     ]);
     assert.deepEqual(
       leaves.map((leaf) => [leaf.sequenceId, leaf.path.join(">")]),
